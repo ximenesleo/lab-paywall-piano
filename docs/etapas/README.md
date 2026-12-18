@@ -4,8 +4,8 @@ Cada etapa reproduz uma funcionalidade sem nada do Piano (ver `../decisoes.md`).
 
 | # | Etapa | Situação | Onde |
 |---|---|---|---|
-| 1 | Botão "Assine" no topo, com contador diário de pageviews e métricas no formato do tiny | v0.1 funcionou no Firefox (18/12/2026); v0.3 (modular) a conferir | `poc/README.md`, `poc/poc-botao.user.js` |
-| 2 | Ocultar o botão para quem é autorizado (Barramento) | candidata | — |
+| 1 | Botão "Assine" no topo, com contador diário de pageviews e métricas no formato do tiny | v0.3.1 conferida no Firefox (18/12/2026), com botão inteiro e tiny/Piano bloqueados; 19 testes automatizados passando | `poc/README.md`, `poc/poc-botao.user.js` |
+| 2 | Ocultar o botão para quem é autorizado (Barramento) | v0.4.3: retry único após falha de rede, 28 testes automatizados; Firefox confirmou os resultados autorizado e não autorizado; validar retry no navegador, visitante anônimo e timeout | `etapa-2-autorizacao.md` |
 | 3 | Rodapé (`.mobiliarioFooter`) | candidata | — |
 | 4 | Barreira com bloqueio de conteúdo | candidata | — |
 | 5 | Medidor no servidor | candidata | — |

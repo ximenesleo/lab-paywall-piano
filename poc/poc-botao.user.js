@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POC Botão Assine (sem Piano)
 // @description  Exibe o botão "Assine" do O Globo com motor, medidor e métricas próprios, sem depender do Piano nem do tiny
-// @version      0.3.1
+// @version      0.4.3
 // @match        https://oglobo.globo.com/*
 // @run-at       document-idle
 // @grant        none
@@ -142,6 +142,95 @@
     return { ok: true };
   }
 
+  // src/autorizacao.js
+  var ENDPOINT = "https://api.infoglobo.com.br/relacionamento/v4/autorizacao-acesso/6907/solicitacao-autorizacao?motivo-autorizado=true";
+  var TIMEOUT_MS = 15e3;
+  var RETRY_DELAY_MS = 500;
+  var MAX_TENTATIVAS = 2;
+  function descreverTimeout(ms) {
+    const segundos = ms / 1e3;
+    return Number.isInteger(segundos) ? `${segundos} s` : `${ms} ms`;
+  }
+  function aguardar(ms, signal) {
+    return new Promise((resolve) => {
+      if (signal.aborted) return resolve();
+      const concluir = () => {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", concluir);
+        resolve();
+      };
+      const timer = setTimeout(concluir, ms);
+      signal.addEventListener("abort", concluir, { once: true });
+    });
+  }
+  function normalizarMotivo(motivo) {
+    return motivo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+  async function consultarAutorizacao({
+    globoId,
+    fetch: buscar,
+    AbortController: CriarAbortController,
+    timeoutMs = TIMEOUT_MS,
+    aoRetentar
+  }) {
+    if (!globoId) throw new Error("GLOBO_ID ausente");
+    if (typeof buscar !== "function") throw new Error("fetch indisponível");
+    if (typeof CriarAbortController !== "function") throw new Error("AbortController indisponível");
+    const controller = new CriarAbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      let response;
+      const request = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "ig-consumidor": "tiny-oglobo"
+        },
+        body: JSON.stringify({ usuarioId: globoId, codigoProduto: "OG03" }),
+        signal: controller.signal
+      };
+      for (let tentativa = 1; tentativa <= MAX_TENTATIVAS; tentativa++) {
+        try {
+          response = await buscar(ENDPOINT, request);
+          break;
+        } catch (error) {
+          if (controller.signal.aborted) throw new Error(`timeout após ${descreverTimeout(timeoutMs)}`);
+          if (tentativa === MAX_TENTATIVAS) {
+            const detalhe = typeof error?.message === "string" ? error.message : "erro de rede";
+            throw new Error(`falha de rede após ${tentativa} tentativas: ${detalhe}`);
+          }
+          aoRetentar?.();
+          await aguardar(RETRY_DELAY_MS, controller.signal);
+          if (controller.signal.aborted) throw new Error(`timeout após ${descreverTimeout(timeoutMs)}`);
+        }
+      }
+      if (!response?.ok) throw new Error(`Barramento respondeu HTTP ${response?.status ?? "desconhecido"}`);
+      let dados;
+      try {
+        dados = await response.json();
+      } catch {
+        if (controller.signal.aborted) throw new Error(`timeout após ${descreverTimeout(timeoutMs)}`);
+        throw new Error("Barramento retornou JSON inválido");
+      }
+      const motivo = typeof dados?.motivo === "string" ? dados.motivo : "";
+      const motivoNormalizado = normalizarMotivo(motivo);
+      if (motivoNormalizado === "indisponivel" || motivoNormalizado === "contingencia") {
+        throw new Error(`Barramento em ${motivo}`);
+      }
+      const globoIdNaoAutenticado = motivoNormalizado === "nao_autenticado_globo_id";
+      if (typeof dados?.autorizado !== "boolean" && !globoIdNaoAutenticado) {
+        throw new Error("Barramento retornou autorização inválida");
+      }
+      return {
+        autorizado: globoIdNaoAutenticado || dados.autorizado,
+        motivo
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // src/armazenamento.js
   function criarArmazenamento(storage) {
     return {
@@ -202,6 +291,25 @@
     const m = cookies.match(new RegExp("(?:^|;\\s*)" + nome + "=([^;]*)"));
     return m ? m[1] : null;
   }
+  function extrairGloboId(token, decodificarBase64 = globalThis.atob, DecodificarTexto = globalThis.TextDecoder) {
+    if (!token) return null;
+    const payload = token.split(".")[1];
+    if (payload === void 0) return token;
+    if (typeof decodificarBase64 !== "function" || typeof DecodificarTexto !== "function") {
+      throw new Error("decodificador do token GLOBO_ID indisponível");
+    }
+    try {
+      const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64.padEnd(base64.length + (4 - base64.length % 4) % 4, "=");
+      const binary = decodificarBase64(padded);
+      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      const claims = JSON.parse(new DecodificarTexto("utf-8").decode(bytes));
+      if (typeof claims.globoId !== "string" || !claims.globoId) throw new Error("claim globoId ausente");
+      return claims.globoId;
+    } catch {
+      throw new Error("token GLOBO_ID inválido ou sem claim globoId");
+    }
+  }
   function ehMobile(win) {
     const toque = "ontouchstart" in win || win.navigator.maxTouchPoints > 0;
     return toque && win.matchMedia("(max-width: 768px)").matches;
@@ -214,6 +322,7 @@
       conteudoExclusivo: exclusivo,
       editoria: win.nomeEditoriaPiano ?? null,
       logado: Boolean(lerCookie(win.document.cookie, "GLOBO_ID")),
+      autorizado: null,
       dispositivo: ehMobile(win) ? "mobi" : "desk"
     };
   }
@@ -228,9 +337,18 @@
   }
   function textoPainel(estado, eventos, cfg) {
     const p = estado.piano;
+    const autorizacao = {
+      pendente: "aguardando",
+      consultando: "consultando Barramento",
+      anonimo: "anônimo",
+      autorizado: "autorizado",
+      nao_autorizado: "não autorizado",
+      erro: "não confirmada"
+    }[estado.autorizacao.status];
     return [
       "POC botão (sem Piano)",
       `Piano/tiny: ${p.ativo ? "ATIVO ⚠" + (p.tinyGlobal ? " tiny" : "") + (p.sdkGlobal ? " sdk" : "") : "não executou ✓"}` + (p.urls.length ? ` (${p.urls.length} tentativa(s) de carga)` : ""),
+      `autorização: ${autorizacao}`,
       `pageviews hoje: ${estado.medidor.views} (total ${estado.medidor.total})`,
       `contexto: ${estado.ctx.tipoConteudo || "?"} | ${estado.ctx.logado ? "logado" : "deslogado"} | ${estado.ctx.dispositivo}`,
       `decisão: ${estado.decisao.acoes.length ? "exibir botão" : "não exibir"} (${estado.decisao.motivo})`,
@@ -250,6 +368,7 @@
         }
         if (!el) {
           el = doc.createElement("div");
+          el.className = "poc-painel";
           el.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#111;color:#eee;font:12px/1.4 monospace;padding:8px 10px;border-radius:6px;max-width:420px;opacity:.9;pointer-events:none;white-space:pre-wrap";
           doc.body.appendChild(el);
         }
@@ -266,7 +385,7 @@
     aviso: "color:#b45309;font-weight:600",
     erro: "color:#b91c1c;font-weight:600"
   };
-  function criarLog(console, etiqueta = "POC casa") {
+  function criarLog(console, etiqueta = "POC editora") {
     const escrever = (metodo, tipo) => (titulo, ...detalhes) => {
       const args = [`%c${etiqueta}%c ${titulo}`, ESTILO_ETIQUETA, ESTILO_TIPO[tipo]];
       if (metodo === "info" && detalhes.length && console.groupCollapsed) {
@@ -314,6 +433,7 @@
 
   // src/motor.js
   var CONDICOES = {
+    autorizado: (v, ctx) => ctx.autorizado === v ? null : `autorizado ${ctx.autorizado} != ${v}`,
     viewsMin: (v, _ctx, med) => med.views >= v ? null : `views ${med.views} < ${v}`,
     viewsMax: (v, _ctx, med) => v == null || med.views <= v ? null : `views ${med.views} > ${v}`
   };
@@ -334,7 +454,7 @@
     return [
       {
         id: "botao-assine",
-        condicoes: { viewsMin: cfg.exibirAPartirDe, viewsMax: cfg.exibirAte },
+        condicoes: { autorizado: false, viewsMin: cfg.exibirAPartirDe, viewsMax: cfg.exibirAte },
         acao: {
           tipo: "exibirTemplate",
           template: "botaoAssine",
@@ -352,14 +472,22 @@
     if (win.pocBotao) return win.pocBotao;
     const doc = win.document;
     const log = criarLog(win.console);
+    const inicioMs = Date.now();
     const armazenamento = criarArmazenamento(win.localStorage);
     const configuracao = criarConfiguracao(armazenamento);
     const medidorStore = criarMedidor(armazenamento);
     const painel = criarPainel(doc);
     const ctx = coletarContexto(win);
     const medidor = medidorStore.contarPageview();
-    const decisao = decidir(ctx, medidor, regrasDaConfiguracao(configuracao.get()));
-    const estado = { ctx, medidor, decisao, piano: detectarPiano(win), exibido: false, erro: null };
+    const estado = {
+      ctx,
+      medidor,
+      decisao: { acoes: [], avaliacao: [], motivo: "aguardando autorização" },
+      autorizacao: { status: "pendente", autorizado: null, motivo: "" },
+      piano: detectarPiano(win),
+      exibido: false,
+      erro: null
+    };
     const atualizarPainel = () => painel.atualizar(textoPainel(estado, metricas.eventos, configuracao.get()), configuracao.get().mostrarPainel);
     const metricas = criarMetricas({
       enviar: () => configuracao.get().enviarGA,
@@ -367,30 +495,67 @@
       log: log.ga,
       aoRegistrar: atualizarPainel
     });
-    log.info(
-      `decisão: ${decisao.acoes.length ? decisao.acoes.map((a) => a.template).join(", ") : "nenhuma ação"} | pageview ${medidor.views} do dia | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.tipoConteudo ?? "?"}`,
-      { contexto: ctx, medidor, decisao }
-    );
     if (estado.piano.ativo) log.aviso("Piano/tiny parece ativo nesta página", estado.piano);
-    for (const acao of decisao.acoes) {
-      setTimeout(async () => {
-        const r = await aplicarAcao(acao, {
-          doc,
-          ctx,
-          config: configuracao.get,
-          metricas,
-          navegar: (url) => win.location.href = url,
-          log: log.info
-        });
-        if (r.ok) estado.exibido = true;
-        else {
-          estado.erro = r.erro;
-          log.erro(`não aplicou ${acao.template}: ${r.erro}`);
-        }
-        atualizarPainel();
-      }, acao.atrasoMs);
-    }
+    const aplicarDecisao = () => {
+      estado.decisao = decidir(ctx, medidor, regrasDaConfiguracao(configuracao.get()));
+      log.info(
+        `decisão: ${estado.decisao.acoes.length ? estado.decisao.acoes.map((a) => a.template).join(", ") : "nenhuma ação"} | pageview ${medidor.views} do dia | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.tipoConteudo ?? "?"}`,
+        { contexto: ctx, medidor, decisao: estado.decisao, autorizacao: estado.autorizacao }
+      );
+      for (const acao of estado.decisao.acoes) {
+        const atrasoRestante = Math.max(0, acao.atrasoMs - (Date.now() - inicioMs));
+        setTimeout(async () => {
+          const r = await aplicarAcao(acao, {
+            doc,
+            ctx,
+            config: configuracao.get,
+            metricas,
+            navegar: (url) => win.location.href = url,
+            log: log.info
+          });
+          if (r.ok) estado.exibido = true;
+          else {
+            estado.erro = r.erro;
+            log.erro(`não aplicou ${acao.template}: ${r.erro}`);
+          }
+          atualizarPainel();
+        }, atrasoRestante);
+      }
+      atualizarPainel();
+    };
     atualizarPainel();
+    const resolverAutorizacao = async () => {
+      const tokenGloboId = lerCookie(doc.cookie, "GLOBO_ID");
+      if (!tokenGloboId) {
+        ctx.autorizado = false;
+        estado.autorizacao = { status: "anonimo", autorizado: false, motivo: "" };
+        aplicarDecisao();
+        return;
+      }
+      estado.autorizacao.status = "consultando";
+      atualizarPainel();
+      try {
+        const globoId = extrairGloboId(tokenGloboId, win.atob.bind(win), win.TextDecoder);
+        const resultado = await consultarAutorizacao({
+          globoId,
+          fetch: typeof win.fetch === "function" ? win.fetch.bind(win) : null,
+          AbortController: win.AbortController,
+          aoRetentar: () => log.aviso("falha de rede na autorização; tentando novamente uma vez")
+        });
+        ctx.autorizado = resultado.autorizado;
+        estado.autorizacao = {
+          status: resultado.autorizado ? "autorizado" : "nao_autorizado",
+          ...resultado
+        };
+        aplicarDecisao();
+      } catch (error) {
+        estado.autorizacao.status = "erro";
+        estado.erro = error instanceof Error ? error.message : "falha desconhecida no Barramento";
+        estado.decisao = { acoes: [], avaliacao: [], motivo: "autorização não confirmada; botão omitido" };
+        log.erro(`Barramento indisponível; botão omitido: ${estado.erro}`);
+        atualizarPainel();
+      }
+    };
     setTimeout(() => {
       estado.piano = detectarPiano(win);
       atualizarPainel();
@@ -404,6 +569,7 @@
         return "medidor zerado; recarregue a página";
       }
     };
+    void resolverAutorizacao();
     return win.pocBotao;
   }
   iniciar(window);

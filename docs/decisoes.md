@@ -2,6 +2,24 @@
 
 Decisões já tomadas. Não reabrir sem falar com o responsável pelo projeto. Mais recente primeiro.
 
+## 18/12/2026: tentar novamente uma vez após falha de rede
+
+Após o `NetworkError` observado no primeiro pageview após autenticação, fazer uma nova tentativa após 500 ms, somente para falha de rede. O prazo total continua limitado a 15 s. Não repetir respostas HTTP de erro nem respostas válidas com `autorizado=false`; se a segunda tentativa falhar, manter fail-closed. Esta decisão substitui a decisão anterior de não fazer retry.
+
+## 18/12/2026: usar Globo ID derivado do cookie, sem enviar access token
+
+Manter a rota rápida do Barramento e extrair o claim `globoId` do token do cookie `GLOBO_ID` para o payload `usuarioId`. Não usar o access token armazenado pela GCOM nesta etapa, para evitar o atraso observado na barreira.
+
+## 18/12/2026: timeout do Barramento de 15 s
+
+Após o teste real ficar sem resposta até o limite inicial de 5 s, aumentar o timeout da POC para 15 s antes de abortar a chamada. Ao estourar o prazo, manter falha fechada e exibir erro.
+
+## 18/12/2026: etapa 2 consulta só o Barramento e falha fechada
+
+- A autorização da POC consulta o Barramento; a VIP list fica fora desta etapa.
+- Sem cookie `GLOBO_ID`, a POC considera o visitante anônimo e exibe o botão sem consultar o serviço.
+- Se a consulta falhar, expirar, retornar contingência ou resposta inválida, a POC não exibe o botão e mostra o erro no painel. Assim, não decide autorização sem confirmação.
+
 ## 18/12/2026: POC por etapas, sem dependência do Piano
 
 Cada etapa da POC reproduz uma funcionalidade sem usar nada do Piano. No teste, o tiny e todas as requisições ao Piano ficam bloqueados (filtros em `poc/README.md`). As regras do painel ficam de fora por enquanto: a POC usa regras simples e configuráveis.

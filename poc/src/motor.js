@@ -25,6 +25,7 @@
 // Catálogo de condições. Cada uma devolve null se passou, ou o motivo de ter falhado.
 // Uma condição nova (ex.: autorizado) entra aqui, sem mudar o resto do motor.
 export const CONDICOES = {
+  autorizado: (v, ctx) => (ctx.autorizado === v ? null : `autorizado ${ctx.autorizado} != ${v}`),
   viewsMin: (v, _ctx, med) => (med.views >= v ? null : `views ${med.views} < ${v}`),
   viewsMax: (v, _ctx, med) => (v == null || med.views <= v ? null : `views ${med.views} > ${v}`),
 }
@@ -53,7 +54,7 @@ export function regrasDaConfiguracao(cfg) {
   return [
     {
       id: 'botao-assine',
-      condicoes: { viewsMin: cfg.exibirAPartirDe, viewsMax: cfg.exibirAte },
+      condicoes: { autorizado: false, viewsMin: cfg.exibirAPartirDe, viewsMax: cfg.exibirAte },
       acao: {
         tipo: 'exibirTemplate',
         template: 'botaoAssine',

@@ -87,7 +87,7 @@ Não são usados `setContentSection`, `setContentType` nem `setCustomCookies`.
 
 | Fonte | Chamada e retorno | Variáveis | Cache |
 |---|---|---|---|
-| **Barramento** `api.infoglobo.com.br/relacionamento/v4/autorizacao-acesso/{produto}/solicitacao-autorizacao?motivo-autorizado=true` | POST `{usuarioId: globoId, codigoProduto: OG03}`, header `ig-consumidor: tiny-oglobo` → `autorizado`, `motivo`, `motivoAutorizado`, `codigoAssinatura`, `link.href` | logado, autorizado, motivo, motivoAutorizado | cookie `_utp` (base64 de JSON, 1 dia, `.globo.com`). Não grava quando o motivo é indisponivel/contingencia |
+| **Barramento** `api.infoglobo.com.br/relacionamento/v4/autorizacao-acesso/{produto}/solicitacao-autorizacao?motivo-autorizado=true` | POST `{usuarioId: globoId, codigoProduto: OG03}`, header `ig-consumidor: tiny-oglobo` → `autorizado`, `motivo`, `motivoAutorizado`, `codigoAssinatura`, `link.href`. O `globoId` vem do claim homônimo no JWT do cookie `GLOBO_ID` (cópia tiny de 18/12/2026: `fontes/tiny/2026-12-18/oglobo/tiny.pretty.js:200-213`). A claim pode ter formato de token; a POC a envia sem decodificação adicional. No Firefox, a v0.4.2 recebeu `autorizado=true` com esse fluxo | logado, autorizado, motivo, motivoAutorizado | cookie `_utp` (base64 de JSON, 1 dia, `.globo.com`). Não grava quando o motivo é indisponivel/contingencia |
 | `link.href` do Barramento | GET → `situacaoPagamento` | situacaoPagamento | cookie `_ash` (1 dia; 6 min se inadimplente) |
 | **VIP list** `vip-list.mybackstage.globo.com/vip?globoId=` | 202 `{isVip}` | autorizado=true, motivo=vip | `localStorage._skz` |
 | **Lakshmi** `validate_url` | `{code:200}` | giftUrl | só na página |

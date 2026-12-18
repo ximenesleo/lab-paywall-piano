@@ -3,8 +3,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { criarArmazenamento } from '../src/armazenamento.js'
+import { consultarAutorizacao } from '../src/autorizacao.js'
 import { criarConfiguracao, PADRAO } from '../src/configuracao.js'
-import { lerCookie } from '../src/contexto.js'
+import { extrairGloboId, lerCookie } from '../src/contexto.js'
 import { criarMedidor, diaLocal, somarPageview } from '../src/medidor.js'
 import { acaoClique, acaoExibicao, criarMetricas, montarRotulo } from '../src/metricas.js'
 import { decidir, regrasDaConfiguracao } from '../src/motor.js'
@@ -15,7 +16,122 @@ function storageFalso() {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }
 }
 
-const ctxHome = { url: 'https://oglobo.globo.com/', tipoConteudo: 'Página', conteudoExclusivo: false, editoria: '', logado: false, dispositivo: 'desk' }
+const ctxHome = {
+  url: 'https://oglobo.globo.com/',
+  tipoConteudo: 'Página',
+  conteudoExclusivo: false,
+  editoria: '',
+  logado: false,
+  autorizado: false,
+  dispositivo: 'desk',
+}
+
+test('autorização: consulta o Barramento com produto O Globo', async () => {
+  let chamada
+  const resultado = await consultarAutorizacao({
+    globoId: 'x',
+    AbortController,
+    fetch: async (...args) => {
+      chamada = args
+      return { ok: true, status: 200, json: async () => ({ autorizado: false, motivo: 'nao_autorizado' }) }
+    },
+  })
+
+  assert.equal(chamada[0], 'https://api.infoglobo.com.br/relacionamento/v4/autorizacao-acesso/6907/solicitacao-autorizacao?motivo-autorizado=true')
+  assert.equal(chamada[1].method, 'POST')
+  assert.equal(chamada[1].headers['ig-consumidor'], 'tiny-oglobo')
+  assert.deepEqual(JSON.parse(chamada[1].body), { usuarioId: 'x', codigoProduto: 'OG03' })
+  assert.deepEqual(resultado, { autorizado: false, motivo: 'nao_autorizado' })
+})
+
+test('autorização: repete uma vez falha de rede, mas não repete HTTP de erro', async () => {
+  let tentativas = 0
+  let avisos = 0
+  const resultado = await consultarAutorizacao({
+    globoId: 'x',
+    AbortController,
+    aoRetentar: () => avisos++,
+    fetch: async () => {
+      tentativas++
+      if (tentativas === 1) throw new Error('NetworkError')
+      return { ok: true, status: 200, json: async () => ({ autorizado: false, motivo: 'INEXISTENTE' }) }
+    },
+  })
+
+  assert.equal(tentativas, 2)
+  assert.equal(avisos, 1)
+  assert.deepEqual(resultado, { autorizado: false, motivo: 'INEXISTENTE' })
+
+  let tentativasHttp = 0
+  await assert.rejects(
+    consultarAutorizacao({
+      globoId: 'x',
+      AbortController,
+      fetch: async () => {
+        tentativasHttp++
+        return { ok: false, status: 503 }
+      },
+    }),
+    /HTTP 503/,
+  )
+  assert.equal(tentativasHttp, 1)
+})
+
+test('autorização: segue a regra do tiny para Globo ID não autenticado', async () => {
+  const resultado = await consultarAutorizacao({
+    globoId: 'x',
+    AbortController,
+    fetch: async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ autorizado: false, motivo: 'nao_autenticado_globo_id' }),
+    }),
+  })
+  assert.equal(resultado.autorizado, true)
+})
+
+test('autorização: contingência e timeout são erros explícitos', async () => {
+  await assert.rejects(
+    consultarAutorizacao({
+      globoId: 'x',
+      AbortController,
+      fetch: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ autorizado: true, motivo: 'contingencia' }),
+      }),
+    }),
+    /Barramento em contingencia/,
+  )
+
+  await assert.rejects(
+    consultarAutorizacao({
+      globoId: 'x',
+      AbortController,
+      timeoutMs: 1,
+      fetch: (_url, { signal }) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true })
+        }),
+    }),
+    /timeout após 1 ms/,
+  )
+
+  let tentativas = 0
+  await assert.rejects(
+    consultarAutorizacao({
+      globoId: 'x',
+      AbortController,
+      timeoutMs: 1,
+      fetch: async () => {
+        tentativas++
+        throw new Error('offline')
+      },
+    }),
+    /timeout após 1 ms/,
+  )
+  assert.equal(tentativas, 1, 'o prazo total impede a tentativa adicional')
+})
 
 // --- medidor --------------------------------------------------------------
 test('medidor: soma no mesmo dia e zera no dia seguinte, mantendo o total', () => {
@@ -58,6 +174,13 @@ test('motor: respeita viewsMin e viewsMax e explica o motivo', () => {
   assert.equal(decidir(ctxHome, { views: 3 }, regras).acoes.length, 1)
   assert.equal(decidir(ctxHome, { views: 5 }, regras).acoes.length, 1)
   assert.match(decidir(ctxHome, { views: 6 }, regras).motivo, /views 6 > 5/)
+})
+
+test('motor: só exibe o botão quando a autorização está confirmada como falsa', () => {
+  const regras = regrasDaConfiguracao(PADRAO)
+  assert.equal(decidir({ ...ctxHome, autorizado: true }, { views: 1 }, regras).acoes.length, 0)
+  assert.equal(decidir({ ...ctxHome, autorizado: false }, { views: 1 }, regras).acoes.length, 1)
+  assert.equal(decidir({ ...ctxHome, autorizado: null }, { views: 1 }, regras).acoes.length, 0)
 })
 
 test('motor: condição desconhecida não passa (falha fechada)', () => {
@@ -116,10 +239,18 @@ test('contexto: lê cookie pelo nome exato', () => {
   assert.equal(lerCookie('XGLOBO_ID=abc', 'GLOBO_ID'), null)
 })
 
+test('contexto: extrai globoId do payload JWT do cookie', () => {
+  const payload = btoa(JSON.stringify({ globoId: 'id-teste' })).replace(/=/g, '')
+  assert.equal(extrairGloboId(`header.${payload}.signature`), 'id-teste')
+  assert.equal(extrairGloboId('id-teste'), 'id-teste')
+  assert.throws(() => extrairGloboId('header.e30.signature'), /sem claim globoId/)
+  assert.throws(() => extrairGloboId('header.!!.signature'), /sem claim globoId/)
+})
+
 // --- log ------------------------------------------------------------------
 import { criarLog } from '../src/log.js'
 
-test('log: etiqueta "POC casa" com estilo; info agrupa detalhes, aviso usa warn', () => {
+test('log: etiqueta "POC editora" com estilo; info agrupa detalhes, aviso usa warn', () => {
   const chamadas = []
   const fake = {
     info: (...a) => chamadas.push(['info', ...a]),
@@ -132,7 +263,7 @@ test('log: etiqueta "POC casa" com estilo; info agrupa detalhes, aviso usa warn'
   const log = criarLog(fake)
   log.info('decisão: botaoAssine', { a: 1 })
   assert.equal(chamadas[0][0], 'group')
-  assert.equal(chamadas[0][1], '%cPOC casa%c decisão: botaoAssine')
+  assert.equal(chamadas[0][1], '%cPOC editora%c decisão: botaoAssine')
   assert.match(chamadas[0][2], /background:#6d28d9/)
   assert.deepEqual(chamadas[1], ['log', { a: 1 }])
   assert.deepEqual(chamadas[2], ['groupEnd'])

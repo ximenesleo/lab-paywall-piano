@@ -13,24 +13,26 @@ Substituir o Piano por uma solução da casa, em **todas as marcas**. Não há p
 - tiny das três marcas (oglobo, valor, revistas) baixado e comparado: mesmo núcleo, configuração diferente (`mecanismo.md`, "Outras marcas")
 - Coletor (`ferramentas/coletor.user.js`, v1.1) testado no Firefox
 - Coletas do O Globo no desktop: deslogado (home, matéria, exclusiva, medidor, newsletter), logado ex-assinante (home, matéria) e autorizado por VPN (home): `coletas/oglobo.md`
-- **POC etapa 1: botão "Assine" sem Piano** (`poc/`). A v0.1 funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados. A v0.3 separou o código em módulos (`poc/src/`, com build para o userscript) e tem 18 testes (unidade + integração). As v0.2 e v0.3 não foram conferidas no navegador.
+- **POC etapa 1: botão "Assine" sem Piano** (`poc/`). A v0.1 e a v0.3.1 foram conferidas no Firefox em 18/12/2026 com tiny e Piano bloqueados. Na v0.3.1, o botão apareceu inteiro, o painel indicou `Piano/tiny: não executou ✓` e o log mostrou a métrica de exibição simulada com a etiqueta "POC editora". São 19 testes automatizados passando.
+- **POC etapa 2: ocultação do botão para autorizado** (`poc/`, v0.4.3): consulta à rota rápida do Barramento; extrai o claim `globoId` do cookie JWT `GLOBO_ID` para o payload `usuarioId`, sem decodificar novamente o valor da claim. Após uma falha de rede, tenta uma vez após 500 ms; o limite total continua em 15 s e a falha final permanece fechada. 28 testes automatizados passando. No Firefox em 18/12/2026, `autorizado=true` atualizou o painel e ocultou o botão; `autorizado=false`, `motivo=INEXISTENTE`, atualizou o painel para não autorizado e exibiu o botão. Ainda falta conferir visitante anônimo, timeout e a nova tentativa no primeiro pageview após autenticação.
 - Repositório organizado para o time (`CLAUDE.md`, `docs/`, skills `/nova-coleta` e `/fechar-sessao`) e versionado com git local.
 
 ## Próximo passo
 
-1. **Conferir a POC v0.3 no navegador** (`poc/README.md`): botão inteiro e painel com `Piano/tiny: não executou ✓`.
-2. **POC etapa 2 (candidata):** ocultar o botão para quem é autorizado, consultando o Barramento como o tiny faz (`mecanismo.md`, "Fontes externas"). Depois: rodapé, barreira com bloqueio, medidor no servidor.
-3. **Confirmar três hipóteses no navegador:**
+1. **Testar a POC etapa 2 v0.4.3 no Firefox** (`docs/etapas/etapa-2-autorizacao.md`): confirmar a recuperação no primeiro pageview após autenticação, testar visitante anônimo e falha após 15 s. Os cenários autorizado e não autorizado já foram confirmados em carregamentos que completaram a chamada.
+2. Se o `POST` voltar a não responder, diagnosticar status/headers no Firefox e acionar o time dono da API.
+3. **POC etapa 3 (candidata):** mobiliário de rodapé; depois barreira com bloqueio e medidor no servidor.
+4. **Confirmar três hipóteses no navegador:**
    - o `_pdfps` ganha `133578` só depois do 1º carregamento após o login (`exAssinante`);
    - `hardnews`/`radar` vêm de `utag_data.entidades`;
    - onde está implementado o `window.Piano.components.BannersConsumer`, se estiver.
-4. **Métricas do painel:** entender o que o Composer mostra a partir do `logExecutionStats` e da conversão via Cxense (`ltsPiano.js` no purchase-flow-front). Conferir no painel quais relatórios são usados de fato.
-5. **Outras marcas:**
+5. **Métricas do painel:** entender o que o Composer mostra a partir do `logExecutionStats` e da conversão via Cxense (`ltsPiano.js` no purchase-flow-front). Conferir no painel quais relatórios são usados de fato.
+6. **Outras marcas:**
    - no painel, ver se a conta `VnaP3rYVKc` tem experiências das revistas, além das do Valor;
    - no navegador, abrir o Extra e ver se há chamada ao `execute` e com qual `aid`;
    - uma coleta deslogada no Valor e numa revista, com o coletor.
-6. **Riscos** (`restrito/RISCOS.md`): levar à segurança da informação.
-7. **Coletas por cenário** (prioridade menor): mobile, assinante pago, logado que nunca assinou.
+7. **Riscos** (`restrito/RISCOS.md`): levar à segurança da informação.
+8. **Coletas por cenário** (prioridade menor): mobile, assinante pago, logado que nunca assinou.
 
 ## Em aberto
 

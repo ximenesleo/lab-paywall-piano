@@ -12,7 +12,7 @@ const SCRIPT = fs.readFileSync(path.join(__dirname, '../poc-botao.user.js'), 'ut
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // Abre a página. "antes" roda antes do userscript (cookies, localStorage, config).
-function abrir({ globais = {}, mobile = false, antes } = {}) {
+function abrir({ globais = {}, mobile = false, antes, fetchBarramento } = {}) {
   const dom = new JSDOM(HTML, {
     url: 'https://oglobo.globo.com/',
     runScripts: 'outside-only',
@@ -21,6 +21,15 @@ function abrir({ globais = {}, mobile = false, antes } = {}) {
   })
   const w = dom.window
   w.matchMedia = () => ({ matches: mobile })
+  w.AbortController = globalThis.AbortController
+  w.TextDecoder = globalThis.TextDecoder
+  w.fetch =
+    fetchBarramento ??
+    (async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ autorizado: false, motivo: 'nao_autorizado' }),
+    }))
   if (mobile) w.ontouchstart = null
   w.performance.getEntriesByType = () => []
   Object.assign(w, { tipoConteudoPiano: 'Página', conteudoExclusivo: false, nomeEditoriaPiano: '' }, globais)
@@ -72,6 +81,72 @@ test('matéria exclusiva, logado, mobile: rótulo og_exc_log_btopo_mobi', async 
   const [ev] = w.pocBotao.estado().eventos
   assert.equal(ev.eventoGARotulo, 'og_exc_log_btopo_mobi_semcookie_dm_pd_jantiga')
   assert.equal(w.document.querySelector('.poc-mobiliarioBotao').shadowRoot.querySelector('button').textContent, 'Assine')
+})
+
+test('autorizado: consulta o Barramento e não exibe nem registra o botão', async () => {
+  let chamada
+  const w = abrir({
+    fetchBarramento: async (...args) => {
+      chamada = args
+      return { ok: true, status: 200, json: async () => ({ autorizado: true, motivo: 'autorizado' }) }
+    },
+    antes: (w) => {
+      const payload = btoa(JSON.stringify({ globoId: 'id-teste' })).replace(/=/g, '')
+      w.document.cookie = `GLOBO_ID=header.${payload}.signature`
+      semAtraso()(w)
+    },
+  })
+  await esperar(50)
+
+  assert.equal(chamada[1].method, 'POST')
+  assert.deepEqual(JSON.parse(chamada[1].body), { usuarioId: 'id-teste', codigoProduto: 'OG03' })
+  assert.equal(w.pocBotao.estado().autorizacao.status, 'autorizado')
+  assert.equal(w.document.querySelector('.poc-mobiliarioBotao'), null)
+  assert.equal(w.pocBotao.estado().eventos.length, 0)
+})
+
+test('falha de rede transitória: repete uma vez e decide pela resposta do Barramento', async () => {
+  let tentativas = 0
+  const w = abrir({
+    fetchBarramento: async () => {
+      tentativas++
+      if (tentativas === 1) throw new Error('NetworkError')
+      return { ok: true, status: 200, json: async () => ({ autorizado: false, motivo: 'INEXISTENTE' }) }
+    },
+    antes: (w) => {
+      w.document.cookie = 'GLOBO_ID=x'
+      semAtraso({ mostrarPainel: true })(w)
+    },
+  })
+  await esperar(650)
+
+  assert.equal(tentativas, 2)
+  assert.equal(w.pocBotao.estado().autorizacao.status, 'nao_autorizado')
+  assert.ok(w.document.querySelector('.poc-mobiliarioBotao'))
+  assert.doesNotMatch(w.document.querySelector('.poc-painel').textContent, /erro:/)
+})
+
+test('Barramento indisponível: falha fechada e mostra erro no painel', async () => {
+  let tentativas = 0
+  const w = abrir({
+    fetchBarramento: async () => {
+      tentativas++
+      throw new Error('offline')
+    },
+    antes: (w) => {
+      w.document.cookie = 'GLOBO_ID=x'
+      semAtraso({ mostrarPainel: true })(w)
+    },
+  })
+  await esperar(650)
+
+  assert.equal(tentativas, 2)
+  assert.equal(w.document.querySelector('.poc-mobiliarioBotao'), null)
+  assert.equal(w.pocBotao.estado().autorizacao.status, 'erro')
+  assert.match(w.pocBotao.estado().erro, /falha de rede após 2 tentativas: offline/)
+  const painel = w.document.querySelector('.poc-painel')
+  assert.match(painel.textContent, /autorização: não confirmada/)
+  assert.match(painel.textContent, /erro: falha de rede após 2 tentativas: offline/)
 })
 
 test('medidor diário: só exibe a partir do pageview configurado', async () => {

@@ -10,7 +10,7 @@ const ESTILO_TIPO = {
 }
 
 /** @param {Console} console */
-export function criarLog(console, etiqueta = 'POC casa') {
+export function criarLog(console, etiqueta = 'POC editora') {
   const escrever = (metodo, tipo) => (titulo, ...detalhes) => {
     const args = [`%c${etiqueta}%c ${titulo}`, ESTILO_ETIQUETA, ESTILO_TIPO[tipo]]
     // info e GA: detalhes num grupo fechado. Aviso e erro: nível real (warn/error), para o filtro do console.

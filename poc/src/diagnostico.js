@@ -18,10 +18,19 @@ export function detectarPiano(win) {
 
 export function textoPainel(estado, eventos, cfg) {
   const p = estado.piano
+  const autorizacao = {
+    pendente: 'aguardando',
+    consultando: 'consultando Barramento',
+    anonimo: 'anônimo',
+    autorizado: 'autorizado',
+    nao_autorizado: 'não autorizado',
+    erro: 'não confirmada',
+  }[estado.autorizacao.status]
   return [
     'POC botão (sem Piano)',
     `Piano/tiny: ${p.ativo ? 'ATIVO ⚠' + (p.tinyGlobal ? ' tiny' : '') + (p.sdkGlobal ? ' sdk' : '') : 'não executou ✓'}` +
       (p.urls.length ? ` (${p.urls.length} tentativa(s) de carga)` : ''),
+    `autorização: ${autorizacao}`,
     `pageviews hoje: ${estado.medidor.views} (total ${estado.medidor.total})`,
     `contexto: ${estado.ctx.tipoConteudo || '?'} | ${estado.ctx.logado ? 'logado' : 'deslogado'} | ${estado.ctx.dispositivo}`,
     `decisão: ${estado.decisao.acoes.length ? 'exibir botão' : 'não exibir'} (${estado.decisao.motivo})`,
@@ -44,6 +53,7 @@ export function criarPainel(doc) {
       }
       if (!el) {
         el = doc.createElement('div')
+        el.className = 'poc-painel'
         el.style.cssText =
           'position:fixed;left:8px;bottom:8px;z-index:2147483647;background:#111;color:#eee;font:12px/1.4 monospace;padding:8px 10px;border-radius:6px;max-width:420px;opacity:.9;pointer-events:none;white-space:pre-wrap'
         doc.body.appendChild(el)
