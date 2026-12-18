@@ -13,11 +13,12 @@ Substituir o Piano por uma solução da casa, em **todas as marcas**. Não há p
 - tiny das três marcas (oglobo, valor, revistas) baixado e comparado: mesmo núcleo, configuração diferente (`mecanismo.md`, "Outras marcas")
 - Coletor (`ferramentas/coletor.user.js`, v1.1) testado no Firefox
 - Coletas do O Globo no desktop: deslogado (home, matéria, exclusiva, medidor, newsletter), logado ex-assinante (home, matéria) e autorizado por VPN (home): `coletas/oglobo.md`
-- **POC etapa 1: botão "Assine" sem Piano** (`poc/`). Funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados. A versão 0.2 (correção do botão cortado e da detecção do Piano) ainda não foi conferida no navegador.
+- **POC etapa 1: botão "Assine" sem Piano** (`poc/`). A v0.1 funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados. A v0.3 separou o código em módulos (`poc/src/`, com build para o userscript) e tem 18 testes (unidade + integração). As v0.2 e v0.3 não foram conferidas no navegador.
+- Repositório organizado para o time (`CLAUDE.md`, `docs/`, skills `/nova-coleta` e `/fechar-sessao`) e versionado com git local.
 
 ## Próximo passo
 
-1. **Conferir a POC 0.2 no navegador** (`poc/README.md`).
+1. **Conferir a POC v0.3 no navegador** (`poc/README.md`): botão inteiro e painel com `Piano/tiny: não executou ✓`.
 2. **POC etapa 2 (candidata):** ocultar o botão para quem é autorizado, consultando o Barramento como o tiny faz (`mecanismo.md`, "Fontes externas"). Depois: rodapé, barreira com bloqueio, medidor no servidor.
 3. **Confirmar três hipóteses no navegador:**
    - o `_pdfps` ganha `133578` só depois do 1º carregamento após o login (`exAssinante`);

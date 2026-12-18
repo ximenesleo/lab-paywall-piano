@@ -8,7 +8,7 @@ Etapa 1 da solução da casa. Exibe o botão "Assine" no topo do O Globo, com de
 |---|---|---|
 | Lugar do botão | O tiny cria `.mobiliarioBotao` dentro de `#custom_subscribe_button`, que já vem no HTML. O Piano põe um iframe ali | Cria `.poc-mobiliarioBotao` no mesmo lugar. O botão usa Shadow DOM, sem iframe e sem `postMessage` |
 | Quando aparece | Timer de 3 s no módulo da experiência `EXG8E6EYZ2JG` | `atrasoMs: 3000` |
-| Decisão | Painel do Piano | Função `decidir(contexto, medidor, config)` que devolve uma lista de ações de um catálogo fechado |
+| Decisão | Painel do Piano | `decidir(contexto, medidor, regras)` em `src/motor.js`: regras como dados, lista de ações de um catálogo fechado |
 | Contador de pageviews | Medidores do Piano, por navegador | Medidor próprio em `localStorage` (`poc_medidor_v1`), por navegador, com janela diária. A regra usa `exibirAPartirDe` e `exibirAte` |
 | Métrica de exibição | O tiny monta a partir do `rotuloGa` do `setResponseVariable` | Mesmo formato: `Exibicao Mobiliario Botao Topo Venda` / `og_{hs\|exc\|por}_{log\|desl}_btopo_{desk\|mobi}_<rotuloGa>` |
 | Métrica de clique | `external-event` do template → `checkoutCustomEvent` | `Clique Mobiliario Botao Venda`, com o mesmo rótulo |
@@ -18,14 +18,8 @@ O contexto vem só da própria página: `tipoConteudoPiano`, `conteudoExclusivo`
 
 ## Como testar
 
-1. Instale o `poc-botao.user.js` no Violentmonkey ou no Tampermonkey. Pode deixar o coletor ligado, mas ele não terá o que coletar.
-2. Bloqueie o tiny e o Piano. No uBlock Origin, em "Meus filtros":
-   ```
-   ||static.infoglobo.com.br/paywall/js/tiny.js
-   ||static.infoglobo.com.br/paywall/js/*.tiny.js
-   ||tinypass.com^
-   ||piano.io^
-   ```
+1. Instale o `poc-botao.user.js` no Tampermonkey e desative o coletor (preparação no `README.md` da raiz).
+2. Ligue o uBlock no site, com os filtros que bloqueiam o tiny e o Piano (também no `README.md` da raiz).
 3. Abra `https://oglobo.globo.com/`. O painel de depuração, no canto inferior esquerdo, deve mostrar `Piano/tiny: não executou ✓` (as "tentativas de carga" são os pedidos bloqueados pelo uBlock e podem aparecer). Depois de 3 s, o botão amarelo aparece no topo.
 4. Clique no botão. O console mostra os eventos de GA e o destino.
 
@@ -55,12 +49,45 @@ Por padrão, **os eventos de GA são só simulados** (aparecem no console e no `
 - Medidor no servidor. O daqui é do navegador, como o do Piano, e pode ser apagado pelo usuário.
 - Métricas equivalentes ao `logExecutionStats` do Composer.
 
+## Arquitetura
+
+O código fica em `src/`, um módulo por responsabilidade. O `npm run build` junta tudo em `poc-botao.user.js`, que é o arquivo instalado no Tampermonkey. **Esse arquivo é gerado: não edite à mão.** Ele é versionado para poder ser instalado sem rodar o build.
+
+```
+contexto.js ─┐
+             ├─> motor.js ──> aplicador.js ──> renderizadores/botao-assine.js
+medidor.js ──┘   (decisão)     (página)  └──> metricas.js (EventoGAPiano)
+```
+
+| Módulo | Responsabilidade | Depende do navegador? |
+|---|---|---|
+| `src/contexto.js` | Lê o contexto da página (CMS) e do usuário (cookie `GLOBO_ID`) | sim (recebe `window`) |
+| `src/medidor.js` | Contagem de pageviews com janela diária | não (recebe o armazenamento e o relógio) |
+| `src/motor.js` | **Decisão:** regras + contexto + medidor → ações. Define o formato das ações (`Acao`) e o catálogo de condições | **não, é puro.** Pode ir para o servidor sem mudança |
+| `src/aplicador.js` | Executa as ações: catálogo fechado de containers e templates, destino do clique | sim |
+| `src/renderizadores/` | Templates próprios (hoje, só o botão) | sim |
+| `src/metricas.js` | Rótulo e ação de GA no formato do tiny; envio opcional ao `dataLayer` | não |
+| `src/diagnostico.js` | Detecção do Piano e painel de depuração | sim |
+| `src/configuracao.js`, `src/armazenamento.js` | Configuração e persistência (`localStorage`) | não |
+| `src/main.js` | Monta as peças e expõe `window.pocBotao` | sim |
+
+**Como estender** (por exemplo, na etapa 2, autorização):
+- uma informação nova sobre o usuário entra em `contexto.js`, ou numa nova fonte assíncrona;
+- uma condição nova (ex.: `autorizado: false`) entra no catálogo `CONDICOES` de `motor.js`;
+- um mobiliário novo é um renderizador em `renderizadores/` mais uma entrada em `CONTAINERS` e `TEMPLATES` no `aplicador.js`.
+
 ## Testes
 
 ```
-cd poc && npm install && npm test
+cd poc && npm install && npm test     # gera o poc-botao.user.js e roda tudo
+npm run build                         # só gera o poc-botao.user.js
 ```
 
-Os testes rodam o userscript em jsdom sobre o HTML real da home (`test/fixtures/oglobo-home-2026-12-18.html`, sem os scripts da página). Cobrem a exibição, o atraso, o clique, os rótulos de GA (home, exclusiva, logado, mobile) e o medidor diário.
+- `test/unidade.test.js`: módulos puros (motor, medidor, métricas, destino, configuração).
+- `test/integracao.test.js`: roda o userscript **gerado** em jsdom sobre o HTML real da home (`test/fixtures/oglobo-home-2026-12-18.html`, sem os scripts da página). Cobre a exibição, o atraso, o clique, os rótulos de GA (home, exclusiva, logado, mobile) e o medidor diário.
 
-A v0.1 funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados. A v0.2 (botão sem corte, detecção do Piano pelos globais) ainda não foi conferida no navegador.
+## Versões
+
+- v0.1 funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados.
+- v0.2 corrigiu o botão cortado e a detecção do Piano. Não foi conferida no navegador.
+- v0.3 separou o código em módulos, sem mudar o comportamento (mesmos testes de integração). Não foi conferida no navegador.

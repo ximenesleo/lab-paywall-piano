@@ -1,0 +1,117 @@
+// Testes de unidade dos módulos puros (sem DOM).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+import { criarArmazenamento } from '../src/armazenamento.js'
+import { criarConfiguracao, PADRAO } from '../src/configuracao.js'
+import { lerCookie } from '../src/contexto.js'
+import { criarMedidor, diaLocal, somarPageview } from '../src/medidor.js'
+import { acaoClique, acaoExibicao, criarMetricas, montarRotulo } from '../src/metricas.js'
+import { decidir, regrasDaConfiguracao } from '../src/motor.js'
+import { montarDestino } from '../src/aplicador.js'
+
+function storageFalso() {
+  const m = new Map()
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }
+}
+
+const ctxHome = { url: 'https://oglobo.globo.com/', tipoConteudo: 'Página', conteudoExclusivo: false, editoria: '', logado: false, dispositivo: 'desk' }
+
+// --- medidor --------------------------------------------------------------
+test('medidor: soma no mesmo dia e zera no dia seguinte, mantendo o total', () => {
+  const d1 = new Date(2026, 11, 18, 10)
+  const d2 = new Date(2026, 11, 19, 0, 1)
+  let m = somarPageview(null, d1)
+  assert.deepEqual(m, { dia: '2026-12-18', views: 1, total: 1 })
+  m = somarPageview(m, d1)
+  assert.deepEqual(m, { dia: '2026-12-18', views: 2, total: 2 })
+  m = somarPageview(m, d2)
+  assert.deepEqual(m, { dia: '2026-12-19', views: 1, total: 3 })
+})
+
+test('medidor: usa a data local, não UTC', () => {
+  assert.equal(diaLocal(new Date(2026, 0, 5, 23, 30)), '2026-01-05')
+})
+
+test('medidor: persiste no armazenamento e zera', () => {
+  const arm = criarArmazenamento(storageFalso())
+  const med = criarMedidor(arm, () => new Date(2026, 11, 18))
+  med.contarPageview()
+  assert.equal(med.contarPageview().views, 2)
+  med.zerar()
+  assert.equal(med.contarPageview().views, 1)
+})
+
+// --- motor ----------------------------------------------------------------
+test('motor: com a configuração padrão, exibe o botão sempre', () => {
+  const d = decidir(ctxHome, { views: 1 }, regrasDaConfiguracao(PADRAO))
+  assert.equal(d.acoes.length, 1)
+  assert.equal(d.acoes[0].container, 'mobiliarioBotao')
+  assert.equal(d.acoes[0].atrasoMs, 3000)
+  assert.equal(d.avaliacao[0].atendida, true)
+})
+
+test('motor: respeita viewsMin e viewsMax e explica o motivo', () => {
+  const regras = regrasDaConfiguracao({ ...PADRAO, exibirAPartirDe: 3, exibirAte: 5 })
+  assert.equal(decidir(ctxHome, { views: 2 }, regras).acoes.length, 0)
+  assert.match(decidir(ctxHome, { views: 2 }, regras).motivo, /views 2 < 3/)
+  assert.equal(decidir(ctxHome, { views: 3 }, regras).acoes.length, 1)
+  assert.equal(decidir(ctxHome, { views: 5 }, regras).acoes.length, 1)
+  assert.match(decidir(ctxHome, { views: 6 }, regras).motivo, /views 6 > 5/)
+})
+
+test('motor: condição desconhecida não passa (falha fechada)', () => {
+  const regras = [{ id: 'x', condicoes: { naoExiste: true }, acao: {} }]
+  const d = decidir(ctxHome, { views: 1 }, regras)
+  assert.equal(d.acoes.length, 0)
+  assert.match(d.motivo, /condição desconhecida: naoExiste/)
+})
+
+// --- métricas -------------------------------------------------------------
+test('métricas: rótulo no formato do tiny', () => {
+  assert.equal(montarRotulo(ctxHome, 'mobiliarioBotao', 'semcookie_dm_pd_jantiga'), 'og_hs_desl_btopo_desk_semcookie_dm_pd_jantiga')
+  const exc = { ...ctxHome, tipoConteudo: 'materia', conteudoExclusivo: true, logado: true, dispositivo: 'mobi' }
+  assert.equal(montarRotulo(exc, 'mobiliarioBotao', 'r'), 'og_exc_log_btopo_mobi_r')
+  const por = { ...ctxHome, tipoConteudo: 'materia' }
+  assert.equal(montarRotulo(por, 'mobiliarioFooter', 'r'), 'og_por_desl_footer_desk_r')
+})
+
+test('métricas: nomes de ação de exibição e clique', () => {
+  assert.equal(acaoExibicao('mobiliarioBotao', 'venda'), 'Exibicao Mobiliario Botao Topo Venda')
+  assert.equal(acaoExibicao('mobiliarioBotao', 'hibrida'), 'Exibicao Mobiliario Botao Topo CadVen')
+  assert.equal(acaoClique('mobiliarioBotao', 'venda'), 'Clique Mobiliario Botao Venda')
+})
+
+test('métricas: só envia ao dataLayer quando habilitado', () => {
+  const dl = []
+  let enviar = false
+  const m = criarMetricas({ enviar: () => enviar, dataLayer: () => dl })
+  m.registrar('A', 'r')
+  assert.equal(dl.length, 0)
+  assert.equal(m.eventos[0].enviado, false)
+  enviar = true
+  m.registrar('B', 'r')
+  assert.deepEqual(dl, [{ event: 'EventoGAPiano', eventoGACategoria: 'Piano', eventoGAAcao: 'B', eventoGARotulo: 'r' }])
+})
+
+// --- aplicador, configuração, contexto ------------------------------------
+test('aplicador: destino com rótulo em interno_campanha e url_retorno', () => {
+  const url = new URL(montarDestino(PADRAO.urlOferta, 'og_hs_desl_btopo_desk_x', 'https://oglobo.globo.com/'))
+  assert.equal(url.searchParams.get('interno_campanha'), 'og_hs_desl_btopo_desk_x')
+  assert.equal(url.searchParams.get('url_retorno'), 'https://oglobo.globo.com/')
+  assert.equal(url.hostname, 'ofertasglobo14.oglobo.globo.com')
+})
+
+test('configuração: alterar persiste e restaurar volta ao padrão', () => {
+  const storage = storageFalso()
+  const c = criarConfiguracao(criarArmazenamento(storage))
+  c.alterar({ exibirAPartirDe: 4 })
+  assert.equal(criarConfiguracao(criarArmazenamento(storage)).get().exibirAPartirDe, 4)
+  c.restaurar()
+  assert.equal(criarConfiguracao(criarArmazenamento(storage)).get().exibirAPartirDe, 1)
+})
+
+test('contexto: lê cookie pelo nome exato', () => {
+  assert.equal(lerCookie('a=1; GLOBO_ID=abc; b=2', 'GLOBO_ID'), 'abc')
+  assert.equal(lerCookie('XGLOBO_ID=abc', 'GLOBO_ID'), null)
+})

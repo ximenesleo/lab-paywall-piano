@@ -21,6 +21,7 @@ Engenharia reversa da integração atual com o Piano Composer (paywall, mobiliá
 - **Sem dado pessoal em nada que for versionado:** e-mail, globoId, IDs de usuário, tokens, cookies. Revise todo JSON do coletor antes de salvar em `evidencias/` (use `/nova-coleta`).
 - **Riscos de segurança ficam em `restrito/RISCOS.md`, fora do git.** Não descreva formas de contornar o paywall em documentos versionados; registre lá e cite só "ver restrito/RISCOS.md".
 - **GA simulado por padrão nas POCs.** Nunca ligue o envio ao `dataLayer` de produção sem pedido explícito.
+- **POC: edite só `poc/src/`.** O `poc/poc-botao.user.js` é gerado pelo build. Rode `npm test` depois de mudar algo: ele refaz o build e testa o arquivo gerado. Mantenha `src/motor.js` puro (sem DOM), porque ele vai para o servidor. Arquitetura e pontos de extensão: `poc/README.md`.
 - Documentos em português, frases curtas, datas absolutas (dd/mm/aaaa).
 - Referências ao tiny no formato `arquivo:linha` apontam para a cópia datada em `fontes/tiny/<data>/`. Diga qual data.
 
@@ -45,7 +46,8 @@ Engenharia reversa da integração atual com o Piano Composer (paywall, mobiliá
 ## Comandos
 
 ```
-cd poc && npm install && npm test          # testes da POC (jsdom)
+cd poc && npm install && npm test          # gera poc/poc-botao.user.js e roda os testes da POC
+cd poc && npm run build                    # só gera o userscript
 node ferramentas/baixar-tiny.mjs           # o tiny mudou desde a última cópia? (exit 1 se mudou)
 node ferramentas/baixar-tiny.mjs --salvar  # grava a nova cópia em fontes/tiny/<hoje>/
 ```

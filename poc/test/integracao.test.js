@@ -1,10 +1,12 @@
-// Testa o poc-botao.user.js sobre o HTML real da home do O Globo (sem rodar os scripts da página).
-const { test } = require('node:test')
-const assert = require('node:assert/strict')
-const fs = require('node:fs')
-const path = require('node:path')
-const { JSDOM, VirtualConsole } = require('jsdom')
+// Integração: roda o userscript gerado (poc-botao.user.js) em jsdom sobre o HTML real da home do O Globo
+// (sem os scripts da página). O "npm test" gera o arquivo antes (pretest).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { JSDOM, VirtualConsole } from 'jsdom'
 
+const __dirname = import.meta.dirname
 const HTML = fs.readFileSync(path.join(__dirname, 'fixtures/oglobo-home-2026-12-18.html'), 'utf8')
 const SCRIPT = fs.readFileSync(path.join(__dirname, '../poc-botao.user.js'), 'utf8')
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms))

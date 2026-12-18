@@ -1,11 +1,16 @@
 {
   "name": "piano-poc",
+  "version": "0.3.0",
   "private": true,
+  "type": "module",
   "description": "POC da solução da casa para substituir o Piano (userscripts + testes em jsdom)",
   "scripts": {
+    "build": "node build.mjs",
+    "pretest": "node build.mjs",
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
+    "esbuild": "^0.24.0",
     "jsdom": "^25.0.0"
   }
 }

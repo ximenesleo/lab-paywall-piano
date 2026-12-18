@@ -4,7 +4,7 @@ Cada etapa reproduz uma funcionalidade sem nada do Piano (ver `../decisoes.md`).
 
 | # | Etapa | Situação | Onde |
 |---|---|---|---|
-| 1 | Botão "Assine" no topo, com contador diário de pageviews e métricas no formato do tiny | v0.1 funcionou no Firefox (18/12/2026); v0.2 a conferir | `poc/README.md`, `poc/poc-botao.user.js` |
+| 1 | Botão "Assine" no topo, com contador diário de pageviews e métricas no formato do tiny | v0.1 funcionou no Firefox (18/12/2026); v0.3 (modular) a conferir | `poc/README.md`, `poc/poc-botao.user.js` |
 | 2 | Ocultar o botão para quem é autorizado (Barramento) | candidata | — |
 | 3 | Rodapé (`.mobiliarioFooter`) | candidata | — |
 | 4 | Barreira com bloqueio de conteúdo | candidata | — |
