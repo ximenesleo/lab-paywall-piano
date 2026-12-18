@@ -6,6 +6,7 @@ import { criarArmazenamento } from './armazenamento.js'
 import { criarConfiguracao } from './configuracao.js'
 import { coletarContexto } from './contexto.js'
 import { criarPainel, detectarPiano, textoPainel } from './diagnostico.js'
+import { criarLog } from './log.js'
 import { criarMedidor } from './medidor.js'
 import { criarMetricas } from './metricas.js'
 import { decidir, regrasDaConfiguracao } from './motor.js'
@@ -13,7 +14,7 @@ import { decidir, regrasDaConfiguracao } from './motor.js'
 export function iniciar(win) {
   if (win.pocBotao) return win.pocBotao
   const doc = win.document
-  const log = (...a) => win.console.info(...a)
+  const log = criarLog(win.console)
 
   const armazenamento = criarArmazenamento(win.localStorage)
   const configuracao = criarConfiguracao(armazenamento)
@@ -31,12 +32,16 @@ export function iniciar(win) {
   const metricas = criarMetricas({
     enviar: () => configuracao.get().enviarGA,
     dataLayer: () => (win.dataLayer = win.dataLayer || []),
-    log,
+    log: log.ga,
     aoRegistrar: atualizarPainel,
   })
 
-  log('[poc-botao] contexto', ctx, 'medidor', medidor, 'decisão', decisao)
-  if (estado.piano.ativo) win.console.warn('[poc-botao] Piano/tiny parece ativo nesta página', estado.piano)
+  log.info(
+    `decisão: ${decisao.acoes.length ? decisao.acoes.map((a) => a.template).join(', ') : 'nenhuma ação'} | ` +
+      `pageview ${medidor.views} do dia | ${ctx.logado ? 'logado' : 'deslogado'} | ${ctx.tipoConteudo ?? '?'}`,
+    { contexto: ctx, medidor, decisao },
+  )
+  if (estado.piano.ativo) log.aviso('Piano/tiny parece ativo nesta página', estado.piano)
 
   for (const acao of decisao.acoes) {
     setTimeout(async () => {
@@ -46,10 +51,13 @@ export function iniciar(win) {
         config: configuracao.get,
         metricas,
         navegar: (url) => (win.location.href = url),
-        log,
+        log: log.info,
       })
       if (r.ok) estado.exibido = true
-      else estado.erro = r.erro
+      else {
+        estado.erro = r.erro
+        log.erro(`não aplicou ${acao.template}: ${r.erro}`)
+      }
       atualizarPainel()
     }, acao.atrasoMs)
   }

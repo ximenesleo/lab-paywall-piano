@@ -57,7 +57,7 @@ export function criarMetricas({ enviar, dataLayer, log = () => {}, aoRegistrar =
       const enviado = enviar()
       eventos.push({ ...ev, enviado, em: new Date().toISOString() })
       if (enviado) dataLayer().push(ev)
-      log('[poc-botao] GA' + (enviado ? '' : ' (simulado)'), ev)
+      log(`GA ${enviado ? 'enviado' : 'simulado'}: ${acao}`, ev)
       aoRegistrar()
     },
   }

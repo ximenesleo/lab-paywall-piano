@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POC Botão Assine (sem Piano)
 // @description  Exibe o botão "Assine" do O Globo com motor, medidor e métricas próprios, sem depender do Piano nem do tiny
-// @version      0.3.0
+// @version      0.3.1
 // @match        https://oglobo.globo.com/*
 // @run-at       document-idle
 // @grant        none
@@ -76,7 +76,7 @@
         const enviado = enviar();
         eventos.push({ ...ev, enviado, em: (/* @__PURE__ */ new Date()).toISOString() });
         if (enviado) dataLayer().push(ev);
-        log("[poc-botao] GA" + (enviado ? "" : " (simulado)"), ev);
+        log(`GA ${enviado ? "enviado" : "simulado"}: ${acao}`, ev);
         aoRegistrar();
       }
     };
@@ -130,7 +130,7 @@
       aoClicar() {
         metricas.registrar(acaoClique(acao.container, acao.tipoMobiliario), rotulo);
         const destino = montarDestino(config().urlOferta, rotulo, ctx.url);
-        log("[poc-botao] destino", destino);
+        log(`clique: ${config().navegar ? "indo para" : "navegação desligada,"} ${destino}`);
         if (config().navegar) setTimeout(() => navegar(destino), 300);
       }
     });
@@ -258,6 +258,33 @@
     };
   }
 
+  // src/log.js
+  var ESTILO_ETIQUETA = "background:#6d28d9;color:#fff;font-weight:700;padding:1px 6px;border-radius:3px";
+  var ESTILO_TIPO = {
+    info: "color:#6d28d9;font-weight:600",
+    ga: "color:#047857;font-weight:600",
+    aviso: "color:#b45309;font-weight:600",
+    erro: "color:#b91c1c;font-weight:600"
+  };
+  function criarLog(console, etiqueta = "POC casa") {
+    const escrever = (metodo, tipo) => (titulo, ...detalhes) => {
+      const args = [`%c${etiqueta}%c ${titulo}`, ESTILO_ETIQUETA, ESTILO_TIPO[tipo]];
+      if (metodo === "info" && detalhes.length && console.groupCollapsed) {
+        console.groupCollapsed(...args);
+        for (const d of detalhes) console.log(d);
+        console.groupEnd();
+      } else {
+        console[metodo](...args, ...detalhes);
+      }
+    };
+    return {
+      info: escrever("info", "info"),
+      ga: escrever("info", "ga"),
+      aviso: escrever("warn", "aviso"),
+      erro: escrever("error", "erro")
+    };
+  }
+
   // src/medidor.js
   var CHAVE_MEDIDOR = "poc_medidor_v1";
   function diaLocal(data) {
@@ -324,7 +351,7 @@
   function iniciar(win) {
     if (win.pocBotao) return win.pocBotao;
     const doc = win.document;
-    const log = (...a) => win.console.info(...a);
+    const log = criarLog(win.console);
     const armazenamento = criarArmazenamento(win.localStorage);
     const configuracao = criarConfiguracao(armazenamento);
     const medidorStore = criarMedidor(armazenamento);
@@ -337,11 +364,14 @@
     const metricas = criarMetricas({
       enviar: () => configuracao.get().enviarGA,
       dataLayer: () => win.dataLayer = win.dataLayer || [],
-      log,
+      log: log.ga,
       aoRegistrar: atualizarPainel
     });
-    log("[poc-botao] contexto", ctx, "medidor", medidor, "decisão", decisao);
-    if (estado.piano.ativo) win.console.warn("[poc-botao] Piano/tiny parece ativo nesta página", estado.piano);
+    log.info(
+      `decisão: ${decisao.acoes.length ? decisao.acoes.map((a) => a.template).join(", ") : "nenhuma ação"} | pageview ${medidor.views} do dia | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.tipoConteudo ?? "?"}`,
+      { contexto: ctx, medidor, decisao }
+    );
+    if (estado.piano.ativo) log.aviso("Piano/tiny parece ativo nesta página", estado.piano);
     for (const acao of decisao.acoes) {
       setTimeout(async () => {
         const r = await aplicarAcao(acao, {
@@ -350,10 +380,13 @@
           config: configuracao.get,
           metricas,
           navegar: (url) => win.location.href = url,
-          log
+          log: log.info
         });
         if (r.ok) estado.exibido = true;
-        else estado.erro = r.erro;
+        else {
+          estado.erro = r.erro;
+          log.erro(`não aplicou ${acao.template}: ${r.erro}`);
+        }
         atualizarPainel();
       }, acao.atrasoMs);
     }

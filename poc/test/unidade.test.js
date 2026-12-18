@@ -115,3 +115,28 @@ test('contexto: lê cookie pelo nome exato', () => {
   assert.equal(lerCookie('a=1; GLOBO_ID=abc; b=2', 'GLOBO_ID'), 'abc')
   assert.equal(lerCookie('XGLOBO_ID=abc', 'GLOBO_ID'), null)
 })
+
+// --- log ------------------------------------------------------------------
+import { criarLog } from '../src/log.js'
+
+test('log: etiqueta "POC casa" com estilo; info agrupa detalhes, aviso usa warn', () => {
+  const chamadas = []
+  const fake = {
+    info: (...a) => chamadas.push(['info', ...a]),
+    warn: (...a) => chamadas.push(['warn', ...a]),
+    error: (...a) => chamadas.push(['error', ...a]),
+    log: (...a) => chamadas.push(['log', ...a]),
+    groupCollapsed: (...a) => chamadas.push(['group', ...a]),
+    groupEnd: () => chamadas.push(['groupEnd']),
+  }
+  const log = criarLog(fake)
+  log.info('decisão: botaoAssine', { a: 1 })
+  assert.equal(chamadas[0][0], 'group')
+  assert.equal(chamadas[0][1], '%cPOC casa%c decisão: botaoAssine')
+  assert.match(chamadas[0][2], /background:#6d28d9/)
+  assert.deepEqual(chamadas[1], ['log', { a: 1 }])
+  assert.deepEqual(chamadas[2], ['groupEnd'])
+  log.aviso('Piano ativo', { x: 1 })
+  assert.equal(chamadas[3][0], 'warn')
+  assert.deepEqual(chamadas[3].at(-1), { x: 1 })
+})

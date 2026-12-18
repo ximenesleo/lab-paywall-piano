@@ -40,6 +40,8 @@ pocBotao.zerarMedidor()
 
 As mudanças de config valem a partir do próximo carregamento.
 
+**Log:** as mensagens da POC têm a etiqueta roxa **POC casa**. Digite `POC` no filtro do console para ver só elas. A linha "decisão" resume o que o motor decidiu. Clique nela para ver o contexto, o medidor e a avaliação de cada regra. Eventos de GA aparecem em verde, avisos em amarelo e erros em vermelho.
+
 Por padrão, **os eventos de GA são só simulados** (aparecem no console e no `estado()`), para não sujar os relatórios de produção.
 
 ## Fora desta etapa
@@ -90,4 +92,5 @@ npm run build                         # só gera o poc-botao.user.js
 
 - v0.1 funcionou no Firefox em 18/12/2026 com o tiny e o Piano bloqueados.
 - v0.2 corrigiu o botão cortado e a detecção do Piano. Não foi conferida no navegador.
-- v0.3 separou o código em módulos, sem mudar o comportamento (mesmos testes de integração). Não foi conferida no navegador.
+- v0.3 separou o código em módulos, sem mudar o comportamento (mesmos testes de integração).
+- v0.3.1 trouxe o log com etiqueta "POC casa". As v0.3 e v0.3.1 não foram conferidas no navegador.

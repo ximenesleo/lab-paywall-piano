@@ -46,7 +46,7 @@ export async function aplicarAcao(acao, { doc, ctx, config, metricas, navegar, l
     aoClicar() {
       metricas.registrar(acaoClique(acao.container, acao.tipoMobiliario), rotulo)
       const destino = montarDestino(config().urlOferta, rotulo, ctx.url)
-      log('[poc-botao] destino', destino)
+      log(`clique: ${config().navegar ? 'indo para' : 'navegação desligada,'} ${destino}`)
       if (config().navegar) setTimeout(() => navegar(destino), 300)
     },
   })
