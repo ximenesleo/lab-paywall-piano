@@ -9,6 +9,19 @@ Levantamento de como o site usa o Piano hoje e POCs da solução interna que vai
 - Comportamento observado por cenário: [`docs/coletas/`](docs/coletas/)
 - POC atual (botão "Assine" sem Piano): [`poc/README.md`](poc/README.md)
 
+## Pastas do projeto
+
+| Pasta | Conteúdo |
+|---|---|
+| [`.claude/`](.claude/) | Skills e instruções de trabalho do projeto. |
+| [`.git/`](.git/) | Histórico e metadados do Git; não editar manualmente. |
+| [`docs/`](docs/) | Status, decisões, mecanismo atual, etapas da POC e coletas por cenário. |
+| [`evidencias/`](evidencias/) | Evidências revisadas, sem dados pessoais. |
+| [`ferramentas/`](ferramentas/) | Coletor e scripts auxiliares, como o verificador do tiny. |
+| [`fontes/`](fontes/) | Cópias datadas do tiny e somas de verificação, para consulta. |
+| [`poc/`](poc/) | Código, testes e userscript gerado da solução experimental. |
+| [`restrito/`](restrito/) | Riscos de segurança; conteúdo mantido fora do Git. |
+
 ## Preparação (uma vez)
 
 Os testes usam o **Firefox** com duas extensões.
