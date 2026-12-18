@@ -1,0 +1,625 @@
+{
+  "errors": [],
+  "models": {
+    "result": {
+      "debugMessages": [],
+      "events": [
+        {
+          "eventType": "userSegmentTrue",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegmentUPRCAE8HDMIAWKS",
+            "moduleName": "User segment"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXDE2XAMFW6E",
+            "experienceVersion": 3,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "nonSite",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "nonSiteActionL8G7CIQ71MVF51",
+            "moduleName": "Non-site action"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXDE2XAMFW6E",
+            "experienceVersion": 3,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentTrue",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegmentsWZEFEMGFNN3E105",
+            "moduleName": "Segment users"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentFalse",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegmentsEXOW5D3HZQNZ777",
+            "moduleName": "Segment users"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentFalse",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegmentsR09O70ULQPQ3792",
+            "moduleName": "Segment users"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentFalse",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegmentsU9KLYKV7X5HX820",
+            "moduleName": "Novo/Desconhecido"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentTrue",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegments4R9Z7UNITY18822",
+            "moduleName": "Baixa Propensão"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "runJs",
+          "eventParams": {
+            "snippet": "// 1. Identifica o dispositivo (tipoDispositivo)\nvar isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);\nvar tipoDispositivo = isMobile ? 'mobi' : 'desk';\n\n// 2. Verifica o status de login (statusLogado)\nvar isLogado = false;\nif (window.tp && window.tp.customVariables && window.tp.customVariables.logado === true) {\n    isLogado = true;\n}\nvar statusLogado = isLogado ? 'log' : 'desl';\n\n// 3. Verifica o tipo de conteúdo (tipoConteudo)\nvar tipoConteudo = '';\nif (window.tipoConteudoPiano === \"Página\") {\n    tipoConteudo = 'hs';\n} else {\n    // Se for diferente de \"Página\", verifica a variável conteudoExclusivo\n    if (window.conteudoExclusivo === true) {\n        tipoConteudo = 'exc';\n    } else {\n        tipoConteudo = 'por';\n    }\n}\n\n// 4. Define a parte fixa do final do rótulo\nvar rotuloFinal = 'semcookie_bx'; \n\n// 5. Verifica a Origem (usando a customVariable do Piano)\nvar urlOrigem = \"\";\nif (window.tp && window.tp.customVariables && window.tp.customVariables.referrer) {\n    urlOrigem = window.tp.customVariables.referrer;\n} else {\n    urlOrigem = document.referrer || \"\"; // Fallback de segurança nativo do navegador\n}\n\nvar origem = \"\";\n// Usa indexOf para checar se a string \"google.\" existe na URL de origem\nif (urlOrigem.indexOf(\"google.\") !== -1) {\n    origem = \"_google\";\n} else {\n    origem = \"_dm\";\n}\n\n// 6. Verifica a Seção (Opcional) com base na editoria ou subeditoria\nvar secao = '';\nif (window.nomeEditoriaPiano === \"newsletter\") {\n    secao = '_nl';\n} else if (window.nomeEditoriaPiano === \"jogos\") {\n    secao = '_jg';\n} else if (window.nomeEditoriaPiano === \"acervo\") {\n    secao = '_acv';\n} else if (window.nomeSubeditoriaPiano === \"lauro-jardim\") {\n    secao = '_lj';\n}\n\n// 7. Monta o rótulo completo dinamicamente\n// Formato: og_(tipoConteudo)_(statusLogado)_(tipoDispositivo)_(rotuloFinal)_(origem) + (secao opcional)\nvar rotulo = 'og_' + tipoConteudo + '_' + statusLogado + '_' + tipoDispositivo + '_' + rotuloFinal + origem + secao;\n\n// 8. Dispara o dataLayer\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({\n    'event': 'EventoGAPiano', \n    'eventoGACategoria': 'Piano', \n    'eventoGAAcao': 'topo_jantiga', \n    'eventoGARotulo': rotulo\n});"
+          },
+          "eventModuleParams": {
+            "moduleId": "runJs8BT0GPY8VTUL823",
+            "moduleName": "Run JS"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EXNVOIK9Q7HL",
+            "experienceVersion": 7,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "userSegmentTrue",
+          "eventParams": {},
+          "eventModuleParams": {
+            "moduleId": "userSegments8UXB0GNX3AJG9",
+            "moduleName": "Deslogado"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EX8D7KOIVHQ9",
+            "experienceVersion": 54,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        },
+        {
+          "eventType": "showTemplate",
+          "eventParams": {
+            "backdrop": null,
+            "templateId": "OTG5L8X9ASFC",
+            "displayMode": "inline",
+            "isBackdropVisible": false,
+            "templateVariantId": null,
+            "containerSelector": ".mobiliarioNaoBarreira",
+            "delayBy": {
+              "type": "time",
+              "value": 0
+            },
+            "size": null,
+            "encapsulationType": null,
+            "engine": "CLASSIC",
+            "isPageScrollDisabled": false,
+            "showCloseButton": false,
+            "isCloseOnBackdropClick": false,
+            "position": null,
+            "zIndex": null
+          },
+          "eventModuleParams": {
+            "moduleId": "showTemplateYT41EYDYO3QA16",
+            "moduleName": "Show template"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EX8D7KOIVHQ9",
+            "experienceVersion": 54,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": [
+            {
+              "type": "interaction",
+              "moduleId": "interactionL4XEEK8KJYCH15",
+              "interactions": [
+                {
+                  "elementSelector": ".news_exclusive",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".paywall-news-exclusive",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eventType": "setResponseVariable",
+          "eventParams": {
+            "responseVariables": {
+              "template": "mobiliarioNaoBarreira",
+              "acaoGa": "Mobiliario Não Barreira",
+              "rotuloGa": "newsletter_ven_desl_jantiga"
+            }
+          },
+          "eventModuleParams": {
+            "moduleId": "setResponseVariable5FAQR11DJWPB17",
+            "moduleName": "Set response variable"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EX8D7KOIVHQ9",
+            "experienceVersion": 54,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": [
+            {
+              "type": "interaction",
+              "moduleId": "interactionL4XEEK8KJYCH15",
+              "interactions": [
+                {
+                  "elementSelector": ".news_exclusive",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".paywall-news-exclusive",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eventType": "showTemplate",
+          "eventParams": {
+            "backdrop": null,
+            "templateId": "OTF0CHW3WJT7",
+            "displayMode": "inline",
+            "isBackdropVisible": false,
+            "templateVariantId": null,
+            "containerSelector": ".mobiliarioNaoBarreira",
+            "delayBy": {
+              "type": "time",
+              "value": 0
+            },
+            "size": null,
+            "encapsulationType": null,
+            "engine": "CLASSIC",
+            "isPageScrollDisabled": false,
+            "showCloseButton": false,
+            "isCloseOnBackdropClick": false,
+            "position": null,
+            "zIndex": null
+          },
+          "eventModuleParams": {
+            "moduleId": "showTemplateU7W9FLSMWMEL110",
+            "moduleName": "Show template"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EX8D7KOIVHQ9",
+            "experienceVersion": 54,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": [
+            {
+              "type": "interaction",
+              "moduleId": "interactionWNRFTWJSC45F109",
+              "interactions": [
+                {
+                  "elementSelector": ".carousel-preview__button-subscribe",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".carousel-news__card-subscribe--default",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".paywall-news-default",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eventType": "setResponseVariable",
+          "eventParams": {
+            "responseVariables": {
+              "template": "mobiliarioNaoBarreira",
+              "acaoGa": "Mobiliario Não Barreira",
+              "rotuloGa": "newsletter_cad_desl_jantiga"
+            }
+          },
+          "eventModuleParams": {
+            "moduleId": "setResponseVariableI09W40360AHZ111",
+            "moduleName": "Set response variable"
+          },
+          "eventExecutionContext": {
+            "experienceId": "EX8D7KOIVHQ9",
+            "experienceVersion": 54,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": [
+            {
+              "type": "interaction",
+              "moduleId": "interactionWNRFTWJSC45F109",
+              "interactions": [
+                {
+                  "elementSelector": ".carousel-preview__button-subscribe",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".carousel-news__card-subscribe--default",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                },
+                {
+                  "elementSelector": ".paywall-news-default",
+                  "elementActions": [
+                    "click"
+                  ],
+                  "repetitive": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eventType": "experienceExecute",
+          "eventParams": {
+            "accessList": []
+          },
+          "eventModuleParams": {
+            "moduleId": "N/A",
+            "moduleName": "N/A"
+          },
+          "eventExecutionContext": {
+            "experienceId": "N/A",
+            "experienceVersion": null,
+            "splitTests": [],
+            "currentMeterName": null,
+            "activeMeters": [],
+            "allMeters": [],
+            "accessList": [],
+            "userSegments": {
+              "COMPOSER1X": {
+                "segments": [
+                  "LTs:83fd3963e3873cdb6b08720d5cddf0899981de10:no_score"
+                ],
+                "expiresAt": 0
+              }
+            },
+            "creditStates": [],
+            "frequency": null,
+            "session": null
+          },
+          "eventConditions": []
+        }
+      ],
+      "swgEnabled": false,
+      "experiences": [
+        {
+          "id": "EXLVNC5FKGHU",
+          "title": "O Globo - Ebook",
+          "updateDate": "2026-04-27T17:46:08.000+0000",
+          "version": "1.11",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        },
+        {
+          "id": "EXYPDICO2MO6",
+          "title": "O Globo - Copa 2026",
+          "updateDate": "2026-06-11T14:53:56.000+0000",
+          "version": "1.5",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        },
+        {
+          "id": "EXDE2XAMFW6E",
+          "title": "Medicao LTS",
+          "updateDate": "2026-09-09T20:12:56.000+0000",
+          "version": "2.1",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        },
+        {
+          "id": "EXBNBAUNSLS0",
+          "title": "O Globo - ENEM",
+          "updateDate": "2026-10-15T20:33:04.000+0000",
+          "version": "3.4",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        },
+        {
+          "id": "EXNVOIK9Q7HL",
+          "title": "Topo de Funil",
+          "updateDate": "2026-10-21T18:21:34.000+0000",
+          "version": "3.1",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        },
+        {
+          "id": "EX8D7KOIVHQ9",
+          "title": "O Globo - newsletter event click",
+          "updateDate": "2026-11-13T19:45:47.000+0000",
+          "version": "4.1",
+          "type": "site",
+          "status": "LIVE",
+          "schedule": null
+        }
+      ]
+    }
+  }
+}

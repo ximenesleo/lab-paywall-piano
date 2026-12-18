@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm install)",
+      "Bash(node --test *)",
+      "Bash(node ferramentas/baixar-tiny.mjs)",
+      "Bash(node ferramentas/baixar-tiny.mjs --salvar)",
+      "Bash(curl * https://static.infoglobo.com.br/paywall/js/*)",
+      "Bash(curl * https://experience.tinypass.com/xbuilder/experience/load*)",
+      "Bash(npx -y prettier@3 --parser babel*)",
+      "Bash(sha1sum *)",
+      "Bash(diff *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ]
+  }
+}

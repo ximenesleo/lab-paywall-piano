@@ -1,0 +1,1521 @@
+[
+  {
+    "cenario": "deslogado-desktop-newsletter",
+    "quando": "2026-12-18T11:47:29.498Z",
+    "status": 200,
+    "aid": "GTCopIDc5z",
+    "pagina": "https://oglobo.globo.com/newsletter/cardapio/",
+    "dispositivo": "desktop",
+    "parametrosEnviados": [
+      "adblocker",
+      "aid",
+      "c1x_integration_version",
+      "content_type",
+      "custom_cookies",
+      "custom_page_url",
+      "custom_variables",
+      "description",
+      "has_active_apple_pay_card",
+      "increment_pageview_meter",
+      "initiator_type",
+      "keywords",
+      "mailing_lists",
+      "new_bid",
+      "new_visit",
+      "page_session_id",
+      "pageview_id",
+      "previous_user_segments",
+      "protocol_version",
+      "push_notification_settings",
+      "referer",
+      "submit_type",
+      "tags",
+      "tbc",
+      "timezone_offset",
+      "title",
+      "track_count",
+      "url",
+      "user_provider",
+      "user_token",
+      "visit_id",
+      "xbc",
+      "zone"
+    ],
+    "tags": "Página",
+    "secao": null,
+    "tipoConteudo": "website",
+    "variaveis": {
+      "emailNewswall": false,
+      "nomeProduto": "oglobo",
+      "nomeEditoriaPiano": "newsletter",
+      "nomeSubeditoriaPiano": "",
+      "semPaywall": false,
+      "giftUrl": false,
+      "conteudoExclusivo": false,
+      "currentUrl": "https%3A%2F%2Foglobo.globo.com%2Fnewsletter%2Fcardapio%2F",
+      "referrer": "",
+      "buscador": false,
+      "utm": "",
+      "campanha": "",
+      "publicacaoFechada": false,
+      "brandTier": "premium",
+      "brandSpecific": "oglobo-2025",
+      "customizationTimestamp": "[número longo]",
+      "logado": false,
+      "autorizado": false,
+      "motivo": "not authenticated (oidc)",
+      "cohort_AssinanteGs": false,
+      "cohort_AssinanteOGImpresso": false,
+      "cohort_AssinanteVd": false,
+      "cohort_AssinanteDd": false,
+      "cohort_AssinanteDdSemEntrega": false,
+      "cohort_AssinanteGd": false,
+      "cohort_AssinanteOg": false,
+      "cohort_estado_mg": false,
+      "cohort_estado_sp": false,
+      "cohort_assinates_ve": false,
+      "cohort_interesse_vo": false,
+      "cohort_genero_feminino": false,
+      "cohort_linkPresente": false,
+      "cohort_ve_assinante_pgto_outros": false,
+      "cohort_ve_assinante_pgto_credito": false,
+      "cohort_eg_interesse_perfil_investidor": false,
+      "cohort_eg_interesse_educacao_financeira": false,
+      "cohort_eg_interesse_investidor_terceirizado": false,
+      "cohort_eg_interesse_mulheres_investidoras": false,
+      "cohort_ve_exassinante_impresso": false,
+      "cohort_vo_cadastrado": false,
+      "cohort_gd_assinante_end_invalido": false,
+      "cohort_vd_assinante_end_invalido": false,
+      "cohort_vo_assinante_end_invalido": false,
+      "cohort_ve_cluster": false,
+      "cohort_og_cluster": false,
+      "exAssinante": false,
+      "GloboIdTrue": true
+    },
+    "globais": {
+      "nomeProdutoPiano": "oglobo",
+      "ambienteUtilizadoPiano": "prd",
+      "conteudoExclusivo": false,
+      "tipoConteudoPiano": "Página",
+      "nomeEditoriaPiano": "newsletter",
+      "nomeSubeditoriaPiano": ""
+    },
+    "acessos": [],
+    "experienciasAtivas": [
+      {
+        "id": "EXRFLF14LCJU",
+        "titulo": "Convite Terminar OnBoarding",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXM4CPLRQH3R",
+        "titulo": "Edição Digital",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXLVNC5FKGHU",
+        "titulo": "O Globo - Ebook",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXYPDICO2MO6",
+        "titulo": "O Globo - Copa 2026",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXGR149BQ62E",
+        "titulo": "2026 Clube BOTÃO - ASSINANTE - O GLOBO",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXBR52IGRFJZ",
+        "titulo": "AdBlock",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXDE2XAMFW6E",
+        "titulo": "Medicao LTS",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXBNBAUNSLS0",
+        "titulo": "O Globo - ENEM",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXNVOIK9Q7HL",
+        "titulo": "Topo de Funil",
+        "status": "LIVE"
+      },
+      {
+        "id": "EX8D7KOIVHQ9",
+        "titulo": "O Globo - newsletter event click",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXUY6TIE3AE9",
+        "titulo": "2026 NAO BARREIRA - ASSINANTE - O GLOBO",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXLX5NTU0AXH",
+        "titulo": "O Globo - TikTok",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXRBEPJ0JXBJ",
+        "titulo": "2026 Clube Footer- ASSINANTE - O GLOBO",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXG8E6EYZ2JG",
+        "titulo": "Mobiliários - Lago, Recorrente (90 Dias), Novo/Desconhecido",
+        "status": "LIVE"
+      },
+      {
+        "id": "EXAZC2CV8QBG",
+        "titulo": "Ex-assinante - Experiência Única",
+        "status": "LIVE"
+      }
+    ],
+    "eventos": [
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXM4CPLRQH3R",
+        "versao": 6,
+        "modulo": "Deslogado",
+        "moduloId": "userSegmentZF0PXV3J3P7GPDO",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "runJs",
+        "experiencia": "EXM4CPLRQH3R",
+        "versao": 6,
+        "modulo": "Banner Default",
+        "moduloId": "runJsP8B073MKZEG41SB",
+        "params": {
+          "snippet": "window.glbBannersConsumer = [\n    {\n        selector: 'banner-service-edicaodigital',\n        imageDesk: 'https://s3.glbimg.com/v1/AUTH_65d1930a0bda476ba8d3c25c5371ec3f/piano/OGlobo/Jornal%20Digital/banner-edicao-digital-desk.jpg',\n        imageMobi: 'https://s3.glbimg.com/v1/AUTH_65d1930a0bda476ba8d3c25c5371ec3f/piano/OGlobo/Jornal%20Digital/banner-edicao-digital-mobi.jpg',\n        imageDeskMedia: '(max-width: 980px), (min-width: 1301px)',\n        url: 'https://assinaturaglobo.globo.com/o-globo/vitrine/2-meses-gratis-mergulhe-em-todo-o-conteudo-do-globo/?campanha=sim&interno_origem=siteoglobo&interno_midia=display&interno_campanha=og_edicaodigital_jul24',\n        target: '_blank',\n    },\n]\n\nwindow.Piano.components.BannersConsumer()"
+        },
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXLVNC5FKGHU",
+        "versao": 12,
+        "modulo": "Segment users",
+        "moduloId": "userSegmentsFZCZLMDDHUHW384",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXDE2XAMFW6E",
+        "versao": 3,
+        "modulo": "User segment",
+        "moduloId": "userSegmentUPRCAE8HDMIAWKS",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "nonSite",
+        "experiencia": "EXDE2XAMFW6E",
+        "versao": 3,
+        "modulo": "Non-site action",
+        "moduloId": "nonSiteActionL8G7CIQ71MVF51",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Segment users",
+        "moduloId": "userSegmentsWZEFEMGFNN3E105",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Segment users",
+        "moduloId": "userSegmentsEXOW5D3HZQNZ777",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Segment users",
+        "moduloId": "userSegmentsR09O70ULQPQ3792",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Novo/Desconhecido",
+        "moduloId": "userSegmentsU9KLYKV7X5HX820",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Alta Propensão",
+        "moduloId": "userSegmentsUPZ5KO5I40CG828",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "runJs",
+        "experiencia": "EXNVOIK9Q7HL",
+        "versao": 7,
+        "modulo": "Run JS",
+        "moduloId": "runJsHQMWQAC2EQ2V829",
+        "params": {
+          "snippet": "// 1. Identifica o dispositivo (tipoDispositivo)\nvar isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);\nvar tipoDispositivo = isMobile ? 'mobi' : 'desk';\n\n// 2. Verifica o status de login (statusLogado)\nvar isLogado = false;\nif (window.tp && window.tp.customVariables && window.tp.customVariables.logado === true) {\n    isLogado = true;\n}\nvar statusLogado = isLogado ? 'log' : 'desl';\n\n// 3. Verifica o tipo de conteúdo (tipoConteudo)\nvar tipoConteudo = '';\nif (window.tipoConteudoPiano === \"Página\") {\n    tipoConteudo = 'hs';\n} else {\n    // Se for diferente de \"Página\", verifica a variável conteudoExclusivo\n    if (window.conteudoExclusivo === true) {\n        tipoConteudo = 'exc';\n    } else {\n        tipoConteudo = 'por';\n    }\n}\n\n// 4. Define a parte fixa do final do rótulo\nvar rotuloFinal = 'semcookie_alta'; \n\n// 5. Verifica a Origem (usando a customVariable do Piano)\nvar urlOrigem = \"\";\nif (window.tp && window.tp.customVariables && window.tp.customVariables.referrer) {\n    urlOrigem = window.tp.customVariables.referrer;\n} else {\n    urlOrigem = document.referrer || \"\"; // Fallback de segurança nativo do navegador\n}\n\nvar origem = \"\";\n// Usa indexOf para checar se a string \"google.\" existe na URL de origem\nif (urlOrigem.indexOf(\"google.\") !== -1) {\n    origem = \"_google\";\n} else {\n    origem = \"_dm\";\n}\n\n// 6. Verifica a Seção (Opcional) com base na editoria ou subeditoria\nvar secao = '';\nif (window.nomeEditoriaPiano === \"newsletter\") {\n    secao = '_nl';\n} else if (window.nomeEditoriaPiano === \"jogos\") {\n    secao = '_jg';\n} else if (window.nomeEditoriaPiano === \"acervo\") {\n    secao = '_acv';\n} else if (window.nomeSubeditoriaPiano === \"lauro-jardim\") {\n    secao = '_lj';\n}\n\n// 7. Monta o rótulo completo dinamicamente\n// Formato: og_(tipoConteudo)_(statusLogado)_(tipoDispositivo)_(rotuloFinal)_(origem) + (secao opcional)\nvar rotulo = 'og_' + tipoConteudo + '_' + statusLogado + '_' + tipoDispositivo + '_' + rotuloFinal + origem + secao;\n\n// 8. Dispara o dataLayer\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({\n    'event': 'EventoGAPiano', \n    'eventoGACategoria': 'Piano', \n    'eventoGAAcao': 'topo_jantiga', \n    'eventoGARotulo': rotulo\n});"
+        },
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EX8D7KOIVHQ9",
+        "versao": 54,
+        "modulo": "Deslogado",
+        "moduloId": "userSegments8UXB0GNX3AJG9",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "showTemplate",
+        "experiencia": "EX8D7KOIVHQ9",
+        "versao": 54,
+        "modulo": "Show template",
+        "moduloId": "showTemplateYT41EYDYO3QA16",
+        "params": {
+          "templateId": "OTG5L8X9ASFC",
+          "containerSelector": ".mobiliarioNaoBarreira",
+          "displayMode": "inline",
+          "delayBy": {
+            "type": "time",
+            "value": 0
+          },
+          "showCloseButton": false,
+          "outrosCampos": [
+            "isBackdropVisible",
+            "engine",
+            "isPageScrollDisabled",
+            "isCloseOnBackdropClick"
+          ]
+        },
+        "gatilhos": [
+          {
+            "type": "interaction",
+            "moduleId": "interactionL4XEEK8KJYCH15",
+            "interactions": [
+              {
+                "elementSelector": ".news_exclusive",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".paywall-news-exclusive",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              }
+            ]
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "setResponseVariable",
+        "experiencia": "EX8D7KOIVHQ9",
+        "versao": 54,
+        "modulo": "Set response variable",
+        "moduloId": "setResponseVariable5FAQR11DJWPB17",
+        "params": {
+          "responseVariables": {
+            "template": "mobiliarioNaoBarreira",
+            "acaoGa": "Mobiliario Não Barreira",
+            "rotuloGa": "newsletter_ven_desl_jantiga"
+          }
+        },
+        "gatilhos": [
+          {
+            "type": "interaction",
+            "moduleId": "interactionL4XEEK8KJYCH15",
+            "interactions": [
+              {
+                "elementSelector": ".news_exclusive",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".paywall-news-exclusive",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              }
+            ]
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "showTemplate",
+        "experiencia": "EX8D7KOIVHQ9",
+        "versao": 54,
+        "modulo": "Show template",
+        "moduloId": "showTemplateU7W9FLSMWMEL110",
+        "params": {
+          "templateId": "OTF0CHW3WJT7",
+          "containerSelector": ".mobiliarioNaoBarreira",
+          "displayMode": "inline",
+          "delayBy": {
+            "type": "time",
+            "value": 0
+          },
+          "showCloseButton": false,
+          "outrosCampos": [
+            "isBackdropVisible",
+            "engine",
+            "isPageScrollDisabled",
+            "isCloseOnBackdropClick"
+          ]
+        },
+        "gatilhos": [
+          {
+            "type": "interaction",
+            "moduleId": "interactionWNRFTWJSC45F109",
+            "interactions": [
+              {
+                "elementSelector": ".carousel-preview__button-subscribe",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".carousel-news__card-subscribe--default",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".paywall-news-default",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              }
+            ]
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "setResponseVariable",
+        "experiencia": "EX8D7KOIVHQ9",
+        "versao": 54,
+        "modulo": "Set response variable",
+        "moduloId": "setResponseVariableI09W40360AHZ111",
+        "params": {
+          "responseVariables": {
+            "template": "mobiliarioNaoBarreira",
+            "acaoGa": "Mobiliario Não Barreira",
+            "rotuloGa": "newsletter_cad_desl_jantiga"
+          }
+        },
+        "gatilhos": [
+          {
+            "type": "interaction",
+            "moduleId": "interactionWNRFTWJSC45F109",
+            "interactions": [
+              {
+                "elementSelector": ".carousel-preview__button-subscribe",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".carousel-news__card-subscribe--default",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              },
+              {
+                "elementSelector": ".paywall-news-default",
+                "elementActions": [
+                  "click"
+                ],
+                "repetitive": true
+              }
+            ]
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXUY6TIE3AE9",
+        "versao": 7,
+        "modulo": "Segment users",
+        "moduloId": "userSegments62EZNNI2Z3R4554",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "nonSite",
+        "experiencia": "EXUY6TIE3AE9",
+        "versao": 7,
+        "modulo": "Non-site action",
+        "moduloId": "nonSiteActionXTMY3L8R25NG577",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Validações",
+        "moduloId": "userSegmentQD7GDVPOXBYEOTK",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentFalse",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Novo/Desconhecido",
+        "moduloId": "userSegmentsDYXLY5X3XU7P2181",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "showTemplate",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Botão Assine Deslogado Gabigol Desk",
+        "moduloId": "showTemplate1Q277O722U092183",
+        "params": {
+          "templateId": "OT3OH16KADTT",
+          "templateVariantId": "OTVWKFKEB7ODA",
+          "containerSelector": ".mobiliarioBotao",
+          "displayMode": "inline",
+          "delayBy": {
+            "type": "time",
+            "value": 0
+          },
+          "showCloseButton": false,
+          "outrosCampos": [
+            "backdrop",
+            "isBackdropVisible",
+            "size",
+            "encapsulationType",
+            "engine",
+            "isPageScrollDisabled",
+            "isCloseOnBackdropClick",
+            "zIndex"
+          ]
+        },
+        "gatilhos": [
+          {
+            "type": "timer",
+            "moduleId": "timerFSWELD40R1NX2182",
+            "timer": 3
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "setResponseVariable",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Set response variable",
+        "moduloId": "setResponseVariableWLX4ZH0367UC2184",
+        "params": {
+          "responseVariables": {
+            "template": "mobiliarioBotao",
+            "acaoGa": "",
+            "rotuloGa": "semcookie_dm_pd_jantiga"
+          }
+        },
+        "gatilhos": [
+          {
+            "type": "timer",
+            "moduleId": "timerFSWELD40R1NX2182",
+            "timer": 3
+          }
+        ],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "userSegmentTrue",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Segment users",
+        "moduloId": "userSegments0R4SY0E2G5QP2308",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "showTemplate",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Footer Deslogado Gabigol",
+        "moduloId": "showTemplateAY4O42IDGF392318",
+        "params": {
+          "templateId": "OTUE3JOGQGXM",
+          "templateVariantId": "OTVESVXWGNBTV",
+          "containerSelector": ".mobiliarioFooter",
+          "displayMode": "inline",
+          "delayBy": {
+            "type": "time",
+            "value": 0
+          },
+          "showCloseButton": false,
+          "outrosCampos": [
+            "isBackdropVisible",
+            "engine",
+            "isPageScrollDisabled",
+            "isCloseOnBackdropClick"
+          ]
+        },
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "setResponseVariable",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Set response variable",
+        "moduloId": "setResponseVariableT2XPTEL2L5IP2337",
+        "params": {
+          "responseVariables": {
+            "template": "mobiliarioFooter",
+            "acaoGa": "Mobiliario Footer",
+            "rotuloGa": "semcookie_dm_pd_jantiga"
+          }
+        },
+        "gatilhos": [],
+        "medidorAtual": null,
+        "medidores": [],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "meterExpired",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Pageview meter",
+        "moduloId": "pageViewMeterYPKRVLXOHB7O2969",
+        "params": {
+          "type": "pageViews",
+          "outrosCampos": [
+            "viewsLeft",
+            "meterName",
+            "maxViews",
+            "totalViews",
+            "views",
+            "incremented"
+          ]
+        },
+        "gatilhos": [],
+        "medidorAtual": "contador_diario_novo_desconhecido",
+        "medidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "viewsLeft": 0,
+            "maxViews": 1,
+            "totalViews": 48
+          }
+        ],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "nonSite",
+        "experiencia": "EXG8E6EYZ2JG",
+        "versao": 27,
+        "modulo": "Non-site action",
+        "moduloId": "nonSiteAction4LFOJ7672NCU3051",
+        "params": {},
+        "gatilhos": [],
+        "medidorAtual": "contador_diario_novo_desconhecido",
+        "medidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "viewsLeft": 0,
+            "maxViews": 1,
+            "totalViews": 48
+          }
+        ],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      },
+      {
+        "tipo": "experienceExecute",
+        "experiencia": "N/A",
+        "versao": 0,
+        "modulo": "N/A",
+        "moduloId": "N/A",
+        "params": {
+          "outrosCampos": [
+            "accessList",
+            "user"
+          ]
+        },
+        "gatilhos": [],
+        "medidorAtual": "contador_diario_novo_desconhecido",
+        "medidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "viewsLeft": 0,
+            "maxViews": 1,
+            "totalViews": 48
+          }
+        ],
+        "todosMedidores": [
+          {
+            "meterName": "contador_diario_novo_desconhecido",
+            "views": 1,
+            "totalViews": 48
+          },
+          {
+            "meterName": "contador_barreira_paywall_novo",
+            "views": 1,
+            "totalViews": 2
+          },
+          {
+            "meterName": "contador_rmkt",
+            "views": 2,
+            "totalViews": 3
+          },
+          {
+            "meterName": "contador_barreira_paywall",
+            "views": 1,
+            "totalViews": 1
+          },
+          {
+            "meterName": "contador_rmkt_novo",
+            "views": 1,
+            "totalViews": 1
+          }
+        ],
+        "testesAB": []
+      }
+    ],
+    "qtdErros": 0
+  }
+]

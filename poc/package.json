@@ -1,0 +1,11 @@
+{
+  "name": "piano-poc",
+  "private": true,
+  "description": "POC da solução da casa para substituir o Piano (userscripts + testes em jsdom)",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}

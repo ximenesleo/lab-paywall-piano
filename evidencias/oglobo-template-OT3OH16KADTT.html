@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" xmlns:ng="http://angularjs.org"> <![endif]-->
+<!--[if IE 7]> <html class="no-js lt-ie9 lt-ie8" xmlns:ng="http://angularjs.org"> <![endif]-->
+<!--[if IE 8]> <html class="no-js lt-ie9" xmlns:ng="http://angularjs.org"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!--[if lte IE 9]>
+    <script type="text/javascript" src="/js/angular/angular-ui-ieshiv.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/json3/3.2.4/json3.min.js"></script>
+    <![endif]-->
+
+    <meta charset="utf-8">
+    <title>content frame</title>
+    <meta property="og:title" content="content frame"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+
+    <link href="/widget/dist/template/css/template.bundle.1.0.css" rel="stylesheet" type="text/css"  />
+
+
+    <script>var TPTemplateType = "TEMPLATE";</script>
+
+    
+
+    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery-migrate/1.4.1/jquery-migrate.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.22/angular.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.22/angular-animate.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.22/angular-cookies.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.22/angular-sanitize.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular-dynamic-locale/0.1.27/tmhDynamicLocale.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular-ui-utils/0.1.1/angular-ui-utils.min.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular-ui/0.4.0/angular-ui-ieshiv.js" ></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/angular-ui-router/0.2.10/angular-ui-router.min.js" ></script>
+<script id="translation-dynamic" type="text/javascript" src="/showtemplate/general/loadTranslationMap?aid=GTCopIDc5z&version=1483354452000&language=pt_BR" ></script>
+<script id="translation-static" type="text/javascript" src="/ng/common/i18n/platform-translation-map_pt_BR.js?version=17.94.1" ></script>
+<script type="text/javascript" src="/_sam/H4sIAAAAAAAA_z3IMQrAIAwAwA_VBJ36mxJrkEhqxUT6_W5ux-EnpbJjEXN0foaSMzbbhrx6UT5QJRtSr0tphggJUkKJZ9-n703K1_CQJzT7AT7l-KhaAAAA?compressed=true&v=17.94.1" ></script>
+
+
+
+</head>
+
+<body id="ng-app">
+
+<script>
+    var TPConfig = {
+        PATH: "https://buy.tinypass.com"
+    };
+
+    
+var TPParam = {"app":{"name":"O Globo","image1":"/ml/cropped_GTCopIDc5z_1_pzslia.png","aid":"GTCopIDc5z","useTinypassAccounts":false,"userProvider":"piano_id_lite","businessUrl":"http://oglobo.globo.com","canInitCheckoutWithAnon":false},"isConsentManagerEnabled":false,"LOGIN":"/checkout/user/loginShow","TRANSLATION_CONFIG":{"isStatic":false,"isEnabled":true,"templateContext":"default","version":"17.94.1","loadTranslationUrl":"/showtemplate/general/loadTranslationMap?aid=GTCopIDc5z&version=1483354452000","initialLocaleId":"pt_BR","systemDefaultLocale":"en_US","languages":[{"locale":"en_US","label":"English (United States)","localized":"English (United States)","isDefault":false,"isEnabled":true,"rtl":false},{"locale":"pt_BR","label":"Portuguese (Brazil)","localized":"português (Brasil)","isDefault":true,"isEnabled":true,"rtl":false}]},"params":{"experienceId":"EXG8E6EYZ2JG","templateVariantId":"OTVWKFKEB7ODA","widget":"template","pianoIdUrl":"http://vx-k8s-prod-us.piano.internal/id/","iframeId":"offer_caf82bf681b9f286756d-0","offerId":"fakeOfferId","isConsentManagerEnabled":"false","templateId":"OT3OH16KADTT","aid":"GTCopIDc5z","displayMode":"inline","url":"https://oglobo.globo.com"},"TRACK_SHOW":"/checkout/template/trackShow"};
+</script>
+
+<div id="template-container">
+    <div template ng-cloak>
+        <div class="show-template-error-screen" ng-show="terminalError">
+            <div class="error-screen">
+                <div class="row">
+                    <div class="error-notification-icon"></div>
+                    <div class="content">
+                        <div class="error-title">
+                            <b>An error has occurred</b>
+                        </div>
+
+                        <div>
+                            <span class="ng-hide text" ng-show="terminalError">
+                                {{terminalError}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-show="!terminalError">
+
+            <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  	<link rel="preconnect" href="https://fonts.googleapis.com" />
+  	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+         <input type="hidden" name="trackingId" ng-value="params.trackingId"/>
+  
+	<script>
+		const payload = ["venda"];
+      	top.postMessage({ action: "mobiliarioBotao", payload }, "*");
+      
+        function isMobileDevice() {
+            return (
+                navigator.maxTouchPoints > 0 ||
+                'ontouchstart' in window
+            );
+        }
+
+        function updateLayout() {
+            const mobile = isMobileDevice();
+            document.body.classList.toggle("is-mobile", mobile);
+            document.body.classList.toggle("is-desktop", !mobile);          
+        }
+        updateLayout();
+      
+		window.addEventListener("message", function (e) {
+      		if(JSON.parse(e.data).event === "setupCustomVariables"){
+      			const { params } = JSON.parse(e.data)
+                const customVariables = JSON.parse(params)
+                console.log('CUSTOM VARIABLES TEMPLATE', customVariables)
+                console.log('data', JSON.parse(e.data))
+      		}
+      	})
+      
+		function handleClickButton() {            
+           const trackingId = document.querySelector("input[name=trackingId]").value
+			if ('sim' === 'sim'){
+				top.postMessage({ action: 'removeCookieUTP' }, '*')                  
+			}           
+			top.postMessage({ action: 'metric', payload: 'Clique em Link'}, '*')			
+          	const payload = ['mobiliarioBotao', 'https://ofertasglobo14.oglobo.globo.com/?campanha=sim&interno_origem=siteoglobo&interno_midia=display'  + `&interno_campanha=`];
+		  	top.postMessage({ action: 'navigate', payload }, '*')        	
+		}
+	</script>
+	<div class="container">
+<button
+  ng-show="https://ofertasglobo14.oglobo.globo.com/?campanha=sim&interno_origem=siteoglobo&interno_midia=display"
+  return-url="https://ofertasglobo14.oglobo.globo.com/?campanha=sim&interno_origem=siteoglobo&interno_midia=display"
+  external-event='["mobiliarioBotao", "Clique Mobiliario Botao Venda"]'
+  onclick="handleClickButton()"
+>
+  <span class="label-desktop">
+    Assine por <span class="currency">R$</span>1,90 <span class="period">/mês</span>
+  </span>
+  <span class="label-mobile">Assine</span>
+</button>
+        	
+	</div>
+</body>
+</html>
+
+
+        </div>
+    </div>
+
+</div>
+
+<style type="text/css" tp-style="template-custom-style">
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+  outline: none;
+  border: none;
+}
+
+:root {
+  --blue: #1D4D9C;
+  --white: #FFFFFF;
+  --background-barrer: #F8F9FA;
+}
+
+body {
+  background-color: transparent;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body.is-desktop .container {
+  width: 100%;
+  min-height: min-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+body.is-desktop button {
+  font-weight: 600;
+  font-size: 14.65px;
+  line-height: 60%;
+  height: 27px;
+  min-width: 95px;
+  color: #000000;
+  border-radius: 5px;
+  border: 1px solid #FFC700;
+  padding: 8px 17px;
+  background-color: #FFC700;
+}
+
+body.is-desktop .currency {
+  font-weight: 400;
+  font-size: 10px;
+}
+
+body.is-desktop span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.is-desktop .period {
+  font-size: 10px;
+  margin-left: -3px;
+  font-weight: 400;
+}
+
+/* Texto */
+body.is-desktop .label-desktop {
+  display: inline;
+}
+
+body.is-desktop .label-mobile {
+  display: none;
+}
+body.is-mobile .label-desktop {
+  display: none;
+}
+
+body.is-mobile .label-mobile {
+  display: inline;
+  font-weight: 600;
+}
+body.is-mobile .container {
+  width: 100%;
+  min-height: min-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  bottom: 0;
+}
+body.is-mobile .container button {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 69%;
+    letter-spacing: 0%;
+    height: 20px;
+    color: #000000;
+    border-radius: 5px;
+    border: 1px solid #FFC700;
+    padding: 4px 8px;
+    background-color: #FFC700;
+}
+
+</style>
+
+
+
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,3238 @@
+"use strict";
+(this.webpackChunkPaywallValor = this.webpackChunkPaywallValor || []).push([
+  [792],
+  {
+    717: (e, t, o) => {
+      function n(e, t) {
+        e.push(t);
+      }
+      function i(e, t) {
+        e.push(t);
+      }
+      function r(e, t, o) {
+        return (
+          !("string" != typeof e || !e.trim()) ||
+          (n(o, `${t} must be a non-empty string`), !1)
+        );
+      }
+      function a(e, t, o) {
+        return (
+          !(!e || "object" != typeof e || Array.isArray(e)) ||
+          (n(o, `${t} must be a non-null object`), !1)
+        );
+      }
+      (o.r(t), o.d(t, { default: () => et, startPaywall: () => Ft }));
+      const s = Object.freeze(["login", "barramentoBaseUrl"]);
+      function l(e) {
+        if (!e || "object" != typeof e || Array.isArray(e)) return [...s];
+        const t = [];
+        for (const o of s) {
+          const n = e[o];
+          ("string" == typeof n && n.trim()) || t.push(o);
+        }
+        return t;
+      }
+      const c = Object.freeze([
+        ...s,
+        "barramentoAutorizacaoPath",
+        "barramentoSolicitacaoPath",
+      ]);
+      function d(e, t) {
+        let o =
+          arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+        const { strict: i = !1 } = o,
+          s = { valid: !0, errors: [], warnings: [] };
+        if (!a(e, "auth", s.errors)) return ((s.valid = !1), s);
+        (r(e.brand, "auth.brand", s.errors),
+          t &&
+            "string" == typeof e.brand &&
+            e.brand.trim() &&
+            e.brand !== t &&
+            n(
+              s.errors,
+              `auth.brand "${e.brand}" must match expected brand "${t}"`,
+            ));
+        const d = e.endpoints;
+        if (null == d)
+          i && n(s.errors, "auth.endpoints is required in strict mode");
+        else if (a(d, "auth.endpoints", s.errors)) {
+          const e = Object.keys(d).length > 0;
+          if (i) for (const e of c) r(d[e], `auth.endpoints.${e}`, s.errors);
+          else if (e) {
+            const e = l(d);
+            e.length > 0 &&
+              n(
+                s.errors,
+                `auth.endpoints must define non-empty strings for: ${e.join(", ")} (PWL-203)`,
+              );
+          }
+          for (const [e, t] of Object.entries(d))
+            null == t ||
+              ("string" == typeof t && t.trim()) ||
+              n(
+                s.errors,
+                `auth.endpoints.${e} must be a non-empty string when provided`,
+              );
+        }
+        return ((s.valid = 0 === s.errors.length), s);
+      }
+      const u = Object.freeze(["mobiliarioOldLabelRotuloOnly"]);
+      function m(e, t) {
+        let o =
+          arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+        const { strict: s = !1 } = o,
+          l = { valid: !0, errors: [], warnings: [] };
+        if (!a(e, "metrics", l.errors)) return ((l.valid = !1), l);
+        (r(e.brand, "metrics.brand", l.errors),
+          t &&
+            "string" == typeof e.brand &&
+            e.brand.trim() &&
+            e.brand !== t &&
+            n(
+              l.errors,
+              `metrics.brand "${e.brand}" must match expected brand "${t}"`,
+            ),
+          void 0 === e.gaPrefix || null === e.gaPrefix
+            ? n(
+                l.errors,
+                "metrics.gaPrefix must be defined (string, may be empty before defaults merge)",
+              )
+            : "string" != typeof e.gaPrefix
+              ? n(l.errors, "metrics.gaPrefix must be a string")
+              : s &&
+                !e.gaPrefix.trim() &&
+                ((e.ga &&
+                  "object" == typeof e.ga &&
+                  !0 === e.ga.mobiliarioOldLabelRotuloOnly) ||
+                  n(
+                    l.errors,
+                    "metrics.gaPrefix must be a non-empty string in strict mode",
+                  )));
+        const c = e.ga;
+        if (null == c) n(l.errors, "metrics.ga must be defined (object)");
+        else if (a(c, "metrics.ga", l.errors)) {
+          for (const e of u)
+            void 0 !== c[e] &&
+              "boolean" != typeof c[e] &&
+              n(l.errors, `metrics.ga.${e} must be a boolean when provided`);
+          for (const [e, t] of Object.entries(c))
+            u.includes(e) ||
+              null == t ||
+              i(
+                l.warnings,
+                `metrics.ga.${e} is not a documented GA flag (unknown key)`,
+              );
+        }
+        const d = e.gaPrefixOverrides;
+        if (null == d)
+          n(l.errors, "metrics.gaPrefixOverrides must be defined (object)");
+        else if (a(d, "metrics.gaPrefixOverrides", l.errors))
+          for (const [e, t] of Object.entries(d))
+            ("string" == typeof t && t.trim()) ||
+              n(
+                l.errors,
+                `metrics.gaPrefixOverrides["${e}"] must be a non-empty string`,
+              );
+        const m = e.hostnameSlugFallbacks;
+        return (
+          null == m
+            ? n(
+                l.errors,
+                "metrics.hostnameSlugFallbacks must be defined (array)",
+              )
+            : Array.isArray(m)
+              ? m.forEach((e, t) => {
+                  e && "object" == typeof e && !Array.isArray(e)
+                    ? (r(
+                        e.match,
+                        `metrics.hostnameSlugFallbacks[${t}].match`,
+                        l.errors,
+                      ),
+                      r(
+                        e.slug,
+                        `metrics.hostnameSlugFallbacks[${t}].slug`,
+                        l.errors,
+                      ))
+                    : n(
+                        l.errors,
+                        `metrics.hostnameSlugFallbacks[${t}] must be a plain object`,
+                      );
+                })
+              : n(l.errors, "metrics.hostnameSlugFallbacks must be an array"),
+          (l.valid = 0 === l.errors.length),
+          l
+        );
+      }
+      const g = {
+          adblockZIndex: "9999999",
+          botaoWidthFallbackCss: "width: 70px",
+          botaoWidthCssByBrand: {
+            oglobo: "width: 185px",
+            valor: "width: 160px",
+            "valor-one": "width: 120px",
+            "valor-investe": "width: 70px",
+            revistas: "width: 70px",
+            default: "width: 70px",
+          },
+          botaoZIndex: "10",
+          mobiliarioBotaoLayoutCssRest: "height: max-content; display: flex;",
+          barreiraJornadaZIndex: "9999999",
+          footerZIndex: "99",
+          naoBarreiraOnboardingWidth: "409px",
+          naoBarreiraOnboardingZIndex: "99999",
+          naoBarreiraOnboardingMobileHeight: "217px",
+          slideBannerTop: "320px",
+          slideBannerWidth: "260px",
+          slideBannerZIndex: "9999999",
+          modalInformativoZIndex: "9999999",
+          naoBarreiraFullscreenZIndex: "9999999",
+          mobiliarioFullscreenOverlayCssBase:
+            "position: fixed; top: 0; left: 0; bottom: 0; width: 100%; height: 100%; display: flex; align-items: center;",
+          adblockOverlayBackground: "rgba(0,0,0,0.63)",
+          modalInformativoOverlayBackground: "rgba(0, 0, 0, 0.9)",
+          naoBarreiraOverlayBackground: "rgba(0,0,0,0.63)",
+          modalInformativoBodyOverflow: "hidden",
+          mobiliarioFadeInDurationMs: 200,
+          mobiliarioIframeSlideDurationMs: 300,
+          mobiliarioIframeSlideFromYpx: 300,
+          mobiliarioIframeSlideToTransform: "translateY(0px)",
+          barreiraJornadaIframePosition: "absolute",
+          barreiraJornadaIframeBottom: "0",
+          scrollLockOverflow: "hidden",
+          scrollLockTouchAction: "none",
+        },
+        p = Object.freeze(Object.keys(g)),
+        f = Object.freeze([
+          "adblockZIndex",
+          "botaoWidthFallbackCss",
+          "botaoWidthCssByBrand",
+          "botaoZIndex",
+          "mobiliarioFadeInDurationMs",
+        ]),
+        b = Object.freeze([
+          "mobiliarioFadeInDurationMs",
+          "mobiliarioIframeSlideDurationMs",
+          "mobiliarioIframeSlideFromYpx",
+        ]);
+      function h(e, t) {
+        let o =
+          arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+        const { strict: s = !1 } = o,
+          l = { valid: !0, errors: [], warnings: [] };
+        if (!a(e, "layout", l.errors)) return ((l.valid = !1), l);
+        (r(e.brand, "layout.brand", l.errors),
+          t &&
+            "string" == typeof e.brand &&
+            e.brand.trim() &&
+            e.brand !== t &&
+            n(
+              l.errors,
+              `layout.brand "${e.brand}" must match expected brand "${t}"`,
+            ));
+        const c = e.mobiliario;
+        if (null == c)
+          n(l.errors, "layout.mobiliario must be defined (object)");
+        else if (a(c, "layout.mobiliario", l.errors)) {
+          for (const e of Object.keys(c))
+            p.includes(e) ||
+              i(
+                l.warnings,
+                `layout.mobiliario.${e} is not a documented mobiliario key (unknown key)`,
+              );
+          if (s)
+            for (const e of f) {
+              null == c[e] &&
+                n(
+                  l.errors,
+                  `layout.mobiliario.${e} is required in strict mode`,
+                );
+            }
+          if (
+            void 0 !== c.botaoWidthCssByBrand &&
+            null !== c.botaoWidthCssByBrand &&
+            a(
+              c.botaoWidthCssByBrand,
+              "layout.mobiliario.botaoWidthCssByBrand",
+              l.errors,
+            )
+          )
+            for (const [e, t] of Object.entries(c.botaoWidthCssByBrand))
+              ("string" == typeof t && t.trim()) ||
+                n(
+                  l.errors,
+                  `layout.mobiliario.botaoWidthCssByBrand["${e}"] must be a non-empty string`,
+                );
+          for (const e of b) {
+            const t = c[e];
+            null != t &&
+              "number" != typeof t &&
+              n(
+                l.errors,
+                `layout.mobiliario.${e} must be a number when provided`,
+              );
+          }
+          for (const [e, t] of Object.entries(c))
+            b.includes(e) ||
+              "botaoWidthCssByBrand" === e ||
+              (null != t &&
+                "string" != typeof t &&
+                "number" != typeof t &&
+                n(
+                  l.errors,
+                  `layout.mobiliario.${e} must be a string or number when provided`,
+                ));
+        }
+        return ((l.valid = 0 === l.errors.length), l);
+      }
+      const v = Object.freeze(["id"]),
+        y = Object.freeze(["clientId"]),
+        w = Object.freeze([
+          "id_simple",
+          "cod_prod",
+          "clientIdQA",
+          "urlLoginCallback",
+          "urlLoginCallbackQA",
+          "callbackUrl",
+          "name",
+        ]),
+        _ = Object.freeze([
+          "isOidcLogin",
+          "is_gOIDC",
+          "isNewGAAcao",
+          "isNewGARotulo",
+          "pianoAuthSync",
+          "authFlowByAccessToken",
+          "sendUtagEntities",
+          "isNewLoginService",
+          "initializeLib",
+        ]),
+        A = Object.freeze([...v, ...y, ...w, ..._, "productGroup"]);
+      function C(e, t) {
+        const o = (function (e, t) {
+          let o =
+            arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+          const { strict: s = !1 } = o,
+            l = { valid: !0, errors: [], warnings: [] };
+          if (
+            (null != t &&
+              "string" != typeof t &&
+              n(l.errors, "expected brand slug must be a string when provided"),
+            !a(e, "products", l.errors))
+          )
+            return ((l.valid = !1), l);
+          const c = Object.keys(e);
+          0 === c.length &&
+            n(l.errors, "products must define at least one product entry");
+          for (const t of c) {
+            if ("string" != typeof t || !t.trim()) {
+              n(l.errors, "products keys must be non-empty slugs");
+              continue;
+            }
+            const o = e[t],
+              c = `products["${t}"]`;
+            if (a(o, c, l.errors)) {
+              for (const e of Object.keys(o))
+                A.includes(e) ||
+                  i(
+                    l.warnings,
+                    `${c}.${e} is not a documented ProductConfig key (unknown key)`,
+                  );
+              if (
+                (r(o.id, `${c}.id`, l.errors),
+                void 0 === o.clientId || null === o.clientId
+                  ? i(l.warnings, `${c}.clientId is recommended (missing)`)
+                  : "string" != typeof o.clientId
+                    ? n(
+                        l.errors,
+                        `${c}.clientId must be a string when provided`,
+                      )
+                    : o.clientId.trim() ||
+                      i(
+                        l.warnings,
+                        `${c}.clientId should be a non-empty string when provided`,
+                      ),
+                void 0 !== o.name && null !== o.name)
+              )
+                if ("string" != typeof o.name)
+                  n(l.errors, `${c}.name must be a string when provided`);
+                else {
+                  const e = o.name.trim();
+                  if (e && e !== t) {
+                    const e = `${c}.name "${o.name}" must match map key "${t}"`;
+                    s ? n(l.errors, e) : i(l.warnings, e);
+                  }
+                }
+              for (const e of w) {
+                if ("name" === e) continue;
+                const t = o[e];
+                null != t &&
+                  "string" != typeof t &&
+                  n(l.errors, `${c}.${e} must be a string when provided`);
+              }
+              void 0 !== o.productGroup &&
+                null !== o.productGroup &&
+                "string" != typeof o.productGroup &&
+                n(l.errors, `${c}.productGroup must be a string when provided`);
+              for (const e of _) {
+                const t = o[e];
+                null != t &&
+                  "" !== t &&
+                  "boolean" != typeof t &&
+                  n(l.errors, `${c}.${e} must be a boolean when provided`);
+              }
+            }
+          }
+          return ((l.valid = 0 === l.errors.length), l);
+        })(
+          t,
+          e,
+          arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+        );
+        if (!o.valid)
+          throw new Error(
+            `ProductsMap validation failed: ${o.errors.join("; ")}`,
+          );
+        return o;
+      }
+      function P(e, t) {
+        let o =
+          arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+        const i = { valid: !0, errors: [], warnings: [] };
+        if (
+          ((e && "string" == typeof e) ||
+            n(i.errors, "expected brand slug must be a non-empty string"),
+          !t || "object" != typeof t || Array.isArray(t))
+        )
+          return (
+            (i.valid = !1),
+            i.errors.unshift(
+              "BrandDomainConfig validation failed: bundle must be a non-null object" +
+                (i.errors.length ? `; ${i.errors.join("; ")}` : ""),
+            ),
+            i
+          );
+        (r(t.brand, "bundle.brand", i.errors),
+          e &&
+            "string" == typeof t.brand &&
+            t.brand.trim() &&
+            t.brand !== e &&
+            n(
+              i.errors,
+              `bundle.brand "${t.brand}" must match expected brand "${e}"`,
+            ));
+        const s = [d(t.auth, e, o), m(t.metrics, e, o), h(t.layout, e, o)];
+        void 0 !== t.segmentation &&
+          null !== t.segmentation &&
+          s.push(
+            (function (e, t) {
+              let o =
+                arguments.length > 2 && void 0 !== arguments[2]
+                  ? arguments[2]
+                  : {};
+              const { strict: i = !1 } = o,
+                s = { valid: !0, errors: [], warnings: [] };
+              if (!a(e, "segmentation", s.errors)) return ((s.valid = !1), s);
+              (r(e.brand, "segmentation.brand", s.errors),
+                t &&
+                  "string" == typeof e.brand &&
+                  e.brand.trim() &&
+                  e.brand !== t &&
+                  n(
+                    s.errors,
+                    `segmentation.brand "${e.brand}" must match expected brand "${t}"`,
+                  ));
+              const l = e.portals;
+              null == l
+                ? i &&
+                  n(s.errors, "segmentation.portals is required in strict mode")
+                : Array.isArray(l)
+                  ? i && 0 === l.length
+                    ? n(
+                        s.errors,
+                        "segmentation.portals must be a non-empty array in strict mode",
+                      )
+                    : l.forEach((e, t) => {
+                        ("string" == typeof e && e.trim()) ||
+                          n(
+                            s.errors,
+                            `segmentation.portals[${t}] must be a non-empty string`,
+                          );
+                      })
+                  : n(s.errors, "segmentation.portals must be an array");
+              const c = e.endpoints;
+              if (null != c) {
+                if (a(c, "segmentation.endpoints", s.errors))
+                  if (i)
+                    (r(
+                      c.baseJonDefault,
+                      "segmentation.endpoints.baseJonDefault",
+                      s.errors,
+                    ),
+                      r(
+                        c.baseJonValor,
+                        "segmentation.endpoints.baseJonValor",
+                        s.errors,
+                      ));
+                  else
+                    for (const [e, t] of Object.entries(c))
+                      null == t ||
+                        ("string" == typeof t && t.trim()) ||
+                        n(
+                          s.errors,
+                          `segmentation.endpoints.${e} must be a non-empty string when provided`,
+                        );
+              } else
+                i &&
+                  n(
+                    s.errors,
+                    "segmentation.endpoints is required in strict mode",
+                  );
+              const d = e.exSubscriberPermutiveIdsByProduct;
+              if (
+                null != d &&
+                a(d, "segmentation.exSubscriberPermutiveIdsByProduct", s.errors)
+              )
+                for (const [e, t] of Object.entries(d)) {
+                  if ("string" != typeof e || !e.trim()) {
+                    n(
+                      s.errors,
+                      "segmentation.exSubscriberPermutiveIdsByProduct keys must be non-empty strings",
+                    );
+                    break;
+                  }
+                  (Array.isArray(t) &&
+                    !t.some((e) => "string" != typeof e || !e.trim())) ||
+                    n(
+                      s.errors,
+                      `segmentation.exSubscriberPermutiveIdsByProduct["${e}"] must be a non-empty string array`,
+                    );
+                }
+              return ((s.valid = 0 === s.errors.length), s);
+            })(t.segmentation, e, o),
+          );
+        const l = (function () {
+          for (var e = arguments.length, t = new Array(e), o = 0; o < e; o++)
+            t[o] = arguments[o];
+          return t.reduce(
+            (e, t) => {
+              return (
+                (o = e),
+                (n = t).errors.length &&
+                  (o.errors.push(...n.errors), (o.valid = !1)),
+                n.warnings.length && o.warnings.push(...n.warnings),
+                o
+              );
+              var o, n;
+            },
+            { valid: !0, errors: [], warnings: [] },
+          );
+        })(i, ...s);
+        return ((l.valid = 0 === l.errors.length), l);
+      }
+      const S = new Set(["barramento_post_ms"]),
+        k = new Set([
+          "barramento_phase",
+          "barramento_outcome",
+          "barramento_motivo",
+          "barramento_motivo_autorizado",
+          "payment_outcome",
+        ]),
+        I = new Set(["user_case", "produto", "brand", "situacao_pagamento"]);
+      function O(e, t) {
+        return "measurement" === e
+          ? S.has(t)
+            ? "barramento"
+            : "main"
+          : k.has(t)
+            ? "barramento"
+            : I.has(t)
+              ? "both"
+              : "main";
+      }
+      let E = null,
+        L = null,
+        z = null,
+        x = null,
+        T = null,
+        j = !1,
+        D = null,
+        B = null,
+        N = null,
+        F = !1;
+      const M = [],
+        $ = { measurements: {}, tags: {} },
+        R = { measurements: {}, tags: {} },
+        U = { end: () => {} },
+        G = {
+          setTag: () => {},
+          setMeasurement: () => {},
+          startSpan: (e, t) => ("function" == typeof t ? t(U) : null),
+          startNewTrace: (e) => ("function" == typeof e ? e() : void 0),
+          captureMessage: () => {},
+          captureException: () => {},
+          getClient: () => null,
+          init: () => {},
+          browserTracingIntegration: () => null,
+          BrowserClient: function () {
+            this.init = () => {};
+          },
+          makeFetchTransport: () => {},
+          defaultStackParser: () => {},
+          metrics: { distribution: () => {} },
+        };
+      function V(e) {
+        if (L !== G)
+          if (F && L)
+            try {
+              e(L);
+            } catch {}
+          else M.push(e);
+      }
+      function q(e, t) {
+        const o = {
+          value: t,
+          unit:
+            arguments.length > 2 && void 0 !== arguments[2]
+              ? arguments[2]
+              : "millisecond",
+        };
+        "barramento" === O("measurement", e)
+          ? (R.measurements[e] = o)
+          : ($.measurements[e] = o);
+      }
+      function W(e, t) {
+        const o = O("tag", e);
+        if ("both" === o) return (($.tags[e] = t), void (R.tags[e] = t));
+        "barramento" !== o ? ($.tags[e] = t) : (R.tags[e] = t);
+      }
+      function Y(e, t) {
+        try {
+          (Object.keys(t.measurements).length &&
+            (e.measurements = { ...(e.measurements || {}), ...t.measurements }),
+            Object.keys(t.tags).length &&
+              (e.tags = { ...(e.tags || {}), ...t.tags }));
+        } catch {}
+        return e;
+      }
+      function Q(e) {
+        if ("undefined" != typeof crypto && crypto.getRandomValues) {
+          const t = new Uint8Array(e);
+          return (
+            crypto.getRandomValues(t),
+            Array.from(t, (e) => e.toString(16).padStart(2, "0")).join("")
+          );
+        }
+        return Math.random()
+          .toString(16)
+          .slice(2)
+          .padEnd(2 * e, "0")
+          .slice(0, 2 * e);
+      }
+      function Z(e) {
+        let t =
+          arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+        var o;
+        if (
+          !j &&
+          z &&
+          x &&
+          ((o = R),
+          Object.keys(o.measurements).length > 0 ||
+            Object.keys(o.tags).length > 0)
+        )
+          try {
+            let o = (function (e) {
+              var t;
+              const o =
+                  (null == e || null === (t = e.contexts) || void 0 === t
+                    ? void 0
+                    : t.trace) || {},
+                n = Date.now() / 1e3;
+              return {
+                type: "transaction",
+                transaction: "Barramento_Pageload",
+                contexts: {
+                  trace: {
+                    op: "barramento.pageload",
+                    trace_id: o.trace_id || Q(16),
+                    span_id: o.span_id || Q(8),
+                    sampled: !0,
+                  },
+                },
+                tags: {},
+                measurements: {},
+                timestamp: (null == e ? void 0 : e.timestamp) ?? n,
+                start_timestamp: (null == e ? void 0 : e.start_timestamp) ?? n,
+              };
+            })(e);
+            if ((Y(o, R), T && ((o = T(o, t)), !o))) return;
+            ("function" == typeof x.captureEvent
+              ? x.captureEvent(o, t)
+              : "function" == typeof z.captureEvent && z.captureEvent(o, t, x),
+              (j = !0));
+          } catch {}
+      }
+      function K() {
+        return (
+          D ||
+          ((D = o
+            .e(326)
+            .then(o.bind(o, 598))
+            .then((e) => ((E = e), e))
+            .catch((e) => {
+              throw (
+                console.warn("[Paywall] Sentry failed to load:", e),
+                (D = null),
+                e
+              );
+            })),
+          D)
+        );
+      }
+      function J() {
+        try {
+          return {
+            locale: navigator.language,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          };
+        } catch {
+          return;
+        }
+      }
+      var H = o(388);
+      const X = (e) => () => (localStorage.getItem("_pdfps") || []).includes(e),
+        ee = X("146763"),
+        te = X("178484"),
+        oe = X("177927"),
+        ne = X("163018"),
+        ie = X("163016"),
+        re = X("163015"),
+        ae = X("164619"),
+        se = X("142988"),
+        le = X("142974"),
+        ce = X("221228"),
+        de = X("220821"),
+        ue = X("127843"),
+        me = X("177087"),
+        ge = X("246480"),
+        pe = X("246479"),
+        fe = X("128259"),
+        be = X("128733"),
+        he = X("154252"),
+        ve = X("131055"),
+        ye = X("238421"),
+        we = X("246180"),
+        _e = X("283482"),
+        Ae = X("283481"),
+        Ce = X("283471"),
+        Pe = X("290366"),
+        Se = X("289968");
+      function ke(e) {
+        const t = {
+          cohort_AssinanteGs: ee(),
+          cohort_AssinanteOGImpresso: te(),
+          cohort_AssinanteVd: oe(),
+          cohort_AssinanteDd: ne(),
+          cohort_AssinanteDdSemEntrega: ie(),
+          cohort_AssinanteGd: re(),
+          cohort_AssinanteOg: ae(),
+          cohort_estado_mg: se(),
+          cohort_estado_sp: le(),
+          cohort_assinates_ve: ce(),
+          cohort_interesse_vo: de(),
+          cohort_genero_feminino: ue(),
+          cohort_linkPresente: me(),
+          cohort_ve_assinante_pgto_outros: ge(),
+          cohort_ve_assinante_pgto_credito: pe(),
+          cohort_eg_interesse_perfil_investidor: fe(),
+          cohort_eg_interesse_educacao_financeira: be(),
+          cohort_eg_interesse_investidor_terceirizado: he(),
+          cohort_eg_interesse_mulheres_investidoras: ve(),
+          cohort_ve_exassinante_impresso: ye(),
+          cohort_vo_cadastrado: we(),
+          cohort_gd_assinante_end_invalido: _e(),
+          cohort_vd_assinante_end_invalido: Ae(),
+          cohort_vo_assinante_end_invalido: Ce(),
+          cohort_ve_cluster: Pe(),
+          cohort_og_cluster: Se(),
+        };
+        if (t)
+          for (const [o, n] of Object.entries(t)) e.setCustomVariable(o, n);
+        return t;
+      }
+      var Ie = o(753);
+      class Oe {
+        static isEnabled(e) {
+          return (
+            {
+              PARALLEL_INIT: !0,
+              SEGMENTATION_IN_CORE: !0,
+              STRUCTURED_LOGGING: !0,
+              MONITORING_PAYWALL_CIRCUMVENTION: !0,
+              DEBUG_MODE: !1,
+            }[e] || !1
+          );
+        }
+        static getAllFlags() {
+          return {
+            PARALLEL_INIT: this.isEnabled("PARALLEL_INIT"),
+            SEGMENTATION_IN_CORE: this.isEnabled("SEGMENTATION_IN_CORE"),
+            STRUCTURED_LOGGING: this.isEnabled("STRUCTURED_LOGGING"),
+            MONITORING_PAYWALL_CIRCUMVENTION: this.isEnabled(
+              "MONITORING_PAYWALL_CIRCUMVENTION",
+            ),
+            DEBUG_MODE: this.isEnabled("DEBUG_MODE"),
+          };
+        }
+        static logActiveFlags() {
+          this.getAllFlags();
+        }
+      }
+      var Ee = o(475);
+      const Le = Object.freeze([
+        "piano_load_failure",
+        "barrier_removed",
+        "bot_ua_mismatch_suspected",
+        "adblock_detected",
+      ]);
+      let ze = null,
+        xe = null;
+      const Te = new Set();
+      function je(e, t) {
+        console.warn(`[Paywall] MonitoringPaywallCircumvention: ${e}`, t ?? "");
+      }
+      function De() {
+        var e;
+        return (
+          Oe.isEnabled("MONITORING_PAYWALL_CIRCUMVENTION") &&
+          !0 === (null === (e = ze) || void 0 === e ? void 0 : e.enabled)
+        );
+      }
+      function Be(e) {
+        var t;
+        return (
+          Le.includes(e) &&
+          De() &&
+          !0 ===
+            (null === (t = ze.detectors[e]) || void 0 === t
+              ? void 0
+              : t.enabled)
+        );
+      }
+      function Ne(e) {
+        try {
+          return e();
+        } catch {
+          return;
+        }
+      }
+      function Fe(e) {
+        const t = {
+          ...{ ...$.tags },
+          ...{ ...R.tags },
+          detector: e,
+          paywall_circumvention: !0,
+          brand: "valor",
+          environment: "production",
+          tipo_conteudo: Ne(() => Ee.A.getTipoConteudoPiano()),
+          conteudo_exclusivo: !!Ne(() => Ee.A.isConteudoExclusivo()),
+          buscador: !!Ne(() => Ee.A.isOrigemBuscador()),
+          "navigator.webdriver": Ne(() => !0 === navigator.webdriver),
+        };
+        return (
+          xe &&
+            ((t.autorizado = xe.autorizado),
+            (t.logado = xe.logado),
+            (t.motivo = xe.motivo ? String(xe.motivo).toLowerCase() : void 0)),
+          t
+        );
+      }
+      function Me(e) {
+        let t =
+          arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+        try {
+          return (
+            !!Be(e) &&
+            !Te.has(e) &&
+            (Te.add(e),
+            (async function (e, t) {
+              try {
+                const o = await (N ||
+                  ((N = K()
+                    .then((e) => {
+                      var t;
+                      const o = new e.BrowserClient({
+                          dsn: "https://1b31e6346058ab0b35bfd9cbeb19fa9f@sentry.globoi.com/1438",
+                          transport: e.makeFetchTransport,
+                          stackParser: e.defaultStackParser,
+                          integrations: [
+                            null === (t = e.httpContextIntegration) ||
+                            void 0 === t
+                              ? void 0
+                              : t.call(e),
+                          ].filter(Boolean),
+                          sampleRate: 1,
+                          tracesSampleRate: 0,
+                          environment: "production",
+                        }),
+                        n = new e.Scope();
+                      return (n.setClient(o), o.init(), n);
+                    })
+                    .catch(
+                      (e) => (
+                        console.warn(
+                          "[Paywall] Sentry MonitoringPaywallCircumvention failed to load:",
+                          e,
+                        ),
+                        (N = null),
+                        null
+                      ),
+                    )),
+                  N));
+                return (
+                  !!o &&
+                  (o.captureEvent({
+                    message: e,
+                    level: "warning",
+                    tags: t,
+                    contexts: { culture: J() },
+                    fingerprint: [e, t.etapa || t.alteracao || ""],
+                  }),
+                  !0)
+                );
+              } catch (e) {
+                return (
+                  console.warn(
+                    "[Paywall] Sentry MonitoringPaywallCircumvention failed to send:",
+                    e,
+                  ),
+                  !1
+                );
+              }
+            })(
+              e,
+              (function (e) {
+                const t = {};
+                for (const [o, n] of Object.entries(e))
+                  null != n && (t[o] = String(n));
+                return t;
+              })({ ...Fe(e), ...t }),
+            ).catch((e) => je("falha no envio", e)),
+            !0)
+          );
+        } catch (e) {
+          return (je("falha ao reportar detector", e), !1);
+        }
+      }
+      const $e = Object.freeze({ pianoIdUrl: "https://id.piano.io/" });
+      var Re = o(947),
+        Ue = o(499),
+        Ge = o(93),
+        Ve = o(130),
+        qe = o(309),
+        We = o(346),
+        Ye = o(787),
+        Qe = o(773),
+        Ze = o(878);
+      class Ke {
+        constructor(e, t, o, n) {
+          var i, r, a;
+          if (
+            ((this.brand = e),
+            (this.config = t),
+            (this.logger = o),
+            (this.products = n),
+            (this.productName = Ee.A.getNomeProduto()),
+            (this.currentProduct = n[this.productName]),
+            !this.currentProduct)
+          )
+            throw new Error(
+              `Product ${this.productName} not found for brand ${e}`,
+            );
+          ((this.globoId = new qe.A(this.currentProduct)),
+            W(
+              "channel",
+              this.productName.startsWith("edigital-")
+                ? this.productName
+                : "site",
+            ),
+            (this.customizations = t.customizations || {}),
+            (this.paywallConfig =
+              (null === (i = this.customizations.config) || void 0 === i
+                ? void 0
+                : i.paywall) || {}),
+            (this.authConfig =
+              (null === (r = this.customizations.config) || void 0 === r
+                ? void 0
+                : r.auth) || {}),
+            (this.integrationConfig =
+              (null === (a = this.customizations.config) || void 0 === a
+                ? void 0
+                : a.integration) || {}));
+          const s = t.brandDomainConfig;
+          if (!s || "object" != typeof s)
+            throw new Error(
+              `Paywall: brandDomainConfig is required for brand ${e}`,
+            );
+          ((this.brandDomainConfig = s),
+            (this.userData = {
+              product: {
+                productName: this.productName,
+                ...this.currentProduct,
+              },
+              utp: "",
+              ash: "",
+              skz: "",
+              globoId: "",
+              accessToken: "",
+            }),
+            (this.user = null),
+            (this.piano = null),
+            (this.pianoTemplate = null),
+            (this.auth = null),
+            (this.segmentationPromise = null),
+            (this._userInfoEventDispatched = !1));
+        }
+        async initUsersModule() {
+          performance.now();
+          try {
+            this.user = new Re.A(We.Ay);
+            const e = this.user.getUserData();
+            ((this.userData = {
+              ...this.userData,
+              utp: e.utp,
+              globoId: e.globoId,
+              accessToken: e.accessToken,
+              ash: e.ash,
+              skz: e.skz,
+            }),
+              performance.now(),
+              performance.now());
+          } catch (e) {
+            throw (
+              this.logger.error("Failed to initialize Users Module", {
+                error: e,
+              }),
+              e
+            );
+          }
+        }
+        async initPianoModule() {
+          performance.now();
+          try {
+            this.pianoTemplate = new Ge.A(
+              this.globoId,
+              this.brand,
+              Ye.A,
+              We.Ay,
+              Ue.A,
+              this.brandDomainConfig.metrics ?? {},
+              this.brandDomainConfig.layout ?? {},
+            );
+            const e = await this.getPianoConfig(),
+              t = this.config.piano.scriptUrl || this.config.piano.endpoint;
+            ((this.piano = new Ue.A(
+              t,
+              e,
+              We.Ay,
+              Qe.A,
+              this.brandDomainConfig.layout,
+            )),
+              this.pianoTemplate.init(),
+              this.piano.init(),
+              this._applyUtagEntitiesToPiano(),
+              performance.now());
+          } catch (e) {
+            throw (
+              this.logger.error("Failed to initialize Piano Module", {
+                error: e,
+              }),
+              e
+            );
+          }
+        }
+        startSegmentation() {
+          if (!Oe.isEnabled("SEGMENTATION_IN_CORE")) return null;
+          if (!this.piano)
+            return (
+              this.logger.warn(
+                "startSegmentation called before initPianoModule — skipping",
+              ),
+              null
+            );
+          const e = performance.now();
+          return (
+            (this.segmentationPromise = (async function (e) {
+              let {
+                piano: t,
+                helpers: o,
+                ga: n,
+                segmentationConfig: i,
+                timeoutMs: r = 1e3,
+              } = e;
+              const a = (0, H.vR)();
+              let s = null;
+              return (
+                a
+                  ? ((s = await a.promise),
+                    a.gated &&
+                      (s = await (0, H.gP)({
+                        piano: t,
+                        helpers: o,
+                        ga: n,
+                        segmentationConfig: i,
+                        timeoutMs: r,
+                      })))
+                  : (s = await (0, H.gP)({
+                      piano: t,
+                      helpers: o,
+                      ga: n,
+                      segmentationConfig: i,
+                      timeoutMs: r,
+                    })),
+                { clustersData: s, cohorts: ke(t) }
+              );
+            })({
+              piano: this.piano,
+              helpers: We.Ay,
+              ga: Ye.A,
+              segmentationConfig: Ie.A,
+            })
+              .then((t) => {
+                var o;
+                const n = performance.now();
+                return (
+                  (this.lastClustersData =
+                    (null == t ? void 0 : t.clustersData) ?? null),
+                  q(
+                    "segmentation_load",
+                    (null === (o = (0, H.vR)()) || void 0 === o
+                      ? void 0
+                      : o.fetchDurationMs) ?? n - e,
+                    "millisecond",
+                  ),
+                  t
+                );
+              })
+              .catch(
+                (e) => (
+                  this.logger.error("Segmentation failed", { error: e }),
+                  null
+                ),
+              )),
+            this.segmentationPromise
+          );
+        }
+        async waitForSegmentation() {
+          if (!this.segmentationPromise) return null;
+          const e = await Promise.race([
+            this.segmentationPromise,
+            new Promise((e) => setTimeout(() => e(null), 1e3)),
+          ]);
+          return (
+            null != (null == e ? void 0 : e.clustersData) &&
+              (this.lastClustersData = e.clustersData),
+            e
+          );
+        }
+        async applySegmentationContext() {
+          let e =
+            arguments.length > 0 && void 0 !== arguments[0]
+              ? arguments[0]
+              : this.lastAccessData;
+          return (this.applyClusterContext(), this.applyExSubscriberContext(e));
+        }
+        applyClusterContext() {
+          var e;
+          null !== (e = this.piano) &&
+            void 0 !== e &&
+            e.setCustomVariable &&
+            (0, H.tS)(this.piano, this.lastClustersData);
+        }
+        async initGloboIdLib() {
+          const e = performance.now();
+          try {
+            var t;
+            const o =
+                null === (t = this.userData) || void 0 === t
+                  ? void 0
+                  : t.product,
+              n = !1,
+              i = Boolean(null == o ? void 0 : o.initializeLib) || n;
+            (performance.now(),
+              await qe.A.waitForGloboIdClientMap(o, this.piano),
+              performance.now(),
+              q("globoid_clientmap_ready_at", performance.now(), "millisecond"),
+              performance.now(),
+              await qe.A.initializeGloboIdClient(o, i),
+              performance.now(),
+              q("user_module_load", performance.now() - e, "millisecond"));
+          } catch (e) {
+            return (
+              W("globoid_wait_timeout", "true"),
+              this.logger.error("Failed to initialize GloboId Lib", {
+                errorMessage: null == e ? void 0 : e.message,
+                errorName: null == e ? void 0 : e.name,
+                error: e instanceof Error ? e.stack || e.message : e,
+              }),
+              null
+            );
+          }
+        }
+        async initAuthModule() {
+          const e = performance.now();
+          try {
+            var t, o, n, i, r, a;
+            let s;
+            if ((0, Ve.l)()) {
+              performance.now();
+              const { default: e } = await (0, Ve.d)();
+              ((this.auth = new e(
+                this.userData,
+                this.piano,
+                We.Ay,
+                Ye.A,
+                this.brandDomainConfig.auth ?? {},
+                {
+                  endpoint: this.config.piano.endpoint,
+                  pianoIdUrl: $e.pianoIdUrl,
+                },
+              )),
+                (s = await this.auth.init()),
+                performance.now());
+            } else
+              (this._applyAnonymousHygiene(),
+                (s = {
+                  logado: !1,
+                  autorizado: !1,
+                  motivo: "Not authenticated (OIDC)",
+                }),
+                this._pushUserContextToPiano(!1, s));
+            const l = this._resolveUserCase(s);
+            return (
+              (this.lastAccessData = s),
+              (function (e) {
+                xe = e || null;
+              })(s),
+              W("user_case", l),
+              W(
+                "barramento_cached",
+                !0 === (null === (t = s) || void 0 === t ? void 0 : t.fromCache)
+                  ? "true"
+                  : "false",
+              ),
+              W(
+                "motivo_autorizado",
+                null === (o = s) || void 0 === o ? void 0 : o.motivo,
+              ),
+              null !== (n = s) &&
+                void 0 !== n &&
+                n.motivo &&
+                W("barramento_motivo", String(s.motivo).toLowerCase()),
+              null !== (i = s) &&
+                void 0 !== i &&
+                i.motivoAutorizado &&
+                W(
+                  "barramento_motivo_autorizado",
+                  String(s.motivoAutorizado).toLowerCase(),
+                ),
+              null !== (r = s) &&
+                void 0 !== r &&
+                r.situacaoPagamento &&
+                W(
+                  "situacao_pagamento",
+                  String(s.situacaoPagamento).toLowerCase(),
+                ),
+              W(
+                "produto",
+                (null === (a = window) || void 0 === a
+                  ? void 0
+                  : a.nomeProdutoPiano) || this.productName,
+              ),
+              q("islogged_load", performance.now() - e, "millisecond"),
+              queueMicrotask(() =>
+                (function (e) {
+                  Z(
+                    e,
+                    arguments.length > 1 && void 0 !== arguments[1]
+                      ? arguments[1]
+                      : {},
+                  );
+                })(),
+              ),
+              s
+            );
+          } catch (e) {
+            throw (
+              this.logger.error("Failed to initialize Auth Module", {
+                error: e,
+              }),
+              e
+            );
+          }
+        }
+        _applyAnonymousHygiene() {
+          var e, t;
+          (null === (e = We.Ay.deleteCookie) ||
+            void 0 === e ||
+            e.call(We.Ay, "_utp"),
+            null === (t = We.Ay.deleteCookie) ||
+              void 0 === t ||
+              t.call(We.Ay, "_ash"));
+          try {
+            window.localStorage.getItem("_skz") &&
+              window.localStorage.removeItem("_skz");
+          } catch {}
+          ((this.userData.utp = ""), (this.userData.ash = ""));
+        }
+        _pushUserContextToPiano(e, t) {
+          const o = {
+            logado: e,
+            autorizado: t.autorizado,
+            motivo: t.motivo,
+            motivoAutorizado: t.motivoAutorizado,
+            situacaoPagamento: t.situacaoPagamento,
+          };
+          Object.entries(o).forEach((e) => {
+            let [t, o] = e;
+            if (void 0 !== o) {
+              var n, i;
+              const e = "string" == typeof o ? o.toLowerCase() : o;
+              null === (n = this.piano) ||
+                void 0 === n ||
+                null === (i = n.setCustomVariable) ||
+                void 0 === i ||
+                i.call(n, t, e);
+            }
+          });
+        }
+        async loadScriptPiano() {
+          performance.now();
+          try {
+            const e = performance.now();
+            await this.piano.loadScriptPiano();
+            (q("tiny_load", performance.now() - e, "millisecond"),
+              performance.now());
+          } catch (e) {
+            throw (
+              this.logger.error("Failed to load Piano Script", { error: e }),
+              e
+            );
+          }
+        }
+        async getPianoConfig() {
+          var e, t, o;
+          const {
+              cleanUrl: n,
+              encodedHref: i,
+              referrer: r,
+            } = this.getEffectiveLocationData(),
+            a = await Ee.A.getGiftUrl(),
+            s = {
+              setCustomVariable: {
+                emailNewswall: !!Ee.A.isEmailNewswall(),
+                nomePlano: Ee.A.getNomePlano(),
+                nomeProduto: Ee.A.getNomeProduto(),
+                nomeEditoriaPiano: Ee.A.getNomeEditoria(),
+                nomeSubeditoriaPiano: Ee.A.getNomeSubeditoriaPiano(),
+                semPaywall: Ee.A.getSemPaywall(),
+                giftUrl: a,
+                conteudoExclusivo: !!Ee.A.isConteudoExclusivo(),
+                currentUrl: i,
+                referrer: r,
+                buscador: !!Ee.A.isOrigemBuscador(),
+                utm: "",
+                campanha: "",
+              },
+              addHandler: {
+                meterActive: Ee.A.callbackMeter,
+                meterExpired: Ee.A.callbackMeterExpired,
+                setResponseVariable:
+                  null === (e = this.pianoTemplate) || void 0 === e
+                    ? void 0
+                    : e.callbackResponseVariable,
+                checkoutCustomEvent:
+                  null === (t = this.pianoTemplate) || void 0 === t
+                    ? void 0
+                    : t.callbackCheckoutCustomEvent.bind(this.pianoTemplate),
+              },
+              setTags: Ee.A.getTipoConteudoPiano(),
+              setAid: this.config.piano.aid,
+              setSandbox: this.config.piano.sandbox,
+              setDebug: Ee.A.isDebug(),
+              setPageURL: n,
+              setZone: Ee.A.getNomeProduto(),
+            };
+          if (!s.setCustomVariable.buscador) {
+            const { utm: e, campanha: t } =
+              Ee.A.extraiParametrosCampanhaDaUrl();
+            ((s.setCustomVariable.utm = e), (s.setCustomVariable.campanha = t));
+          }
+          return (
+            Ee.A.isConteudoExclusivo() ||
+              (s.setCustomVariable.publicacaoFechada =
+                !!Ee.A.isPublicacaoFechada()),
+            null !== (o = this.customizations.hooks) &&
+            void 0 !== o &&
+            o.customizePianoConfig
+              ? this.customizations.hooks.customizePianoConfig(s)
+              : s
+          );
+        }
+        getEffectiveLocationData() {
+          const { href: e, origin: t, pathname: o } = this.getSimulatedUrl(),
+            n = this.getSimulatedReferrer();
+          return {
+            href: e,
+            origin: t,
+            pathname: o,
+            cleanUrl: t + o,
+            encodedHref: encodeURIComponent(e),
+            referrer: n,
+          };
+        }
+        getSimulatedUrl() {
+          const e = this.getOverrideUrlRaw();
+          if (e)
+            try {
+              return new URL(e);
+            } catch (n) {
+              var t, o;
+              null === (t = this.logger) ||
+                void 0 === t ||
+                null === (o = t.warn) ||
+                void 0 === o ||
+                o.call(
+                  t,
+                  "Invalid __PAYWALL_OVERRIDE_URL provided, falling back to window.location",
+                  { overrideRaw: e, error: n },
+                );
+            }
+          return new URL(window.location.href);
+        }
+        getSimulatedReferrer() {
+          return (
+            window.__PAYWALL_OVERRIDE_REFERRER ||
+            this.getQueryStringParam("paywallRef") ||
+            this.getQueryStringParam("paywallReferrer") ||
+            document.referrer
+          );
+        }
+        getOverrideUrlRaw() {
+          return (
+            window.__PAYWALL_OVERRIDE_URL ||
+            window.__PAYWALL_SIMULATED_URL ||
+            this.getQueryStringParam("paywallUrl") ||
+            this.getQueryStringParam("paywallOverrideUrl") ||
+            null
+          );
+        }
+        getQueryStringParam(e) {
+          try {
+            return new URLSearchParams(window.location.search).get(e);
+          } catch {
+            return null;
+          }
+        }
+        _resolveUserCase(e) {
+          return e
+            ? e.autorizado
+              ? "Assinante"
+              : !1 === e.autorizado && !1 === e.logado
+                ? "Não Assinante | Deslogado"
+                : !1 === e.autorizado && e.logado
+                  ? "Não Assinante | Logado"
+                  : "unknown"
+            : "unknown";
+        }
+        _isExSubscriber(e) {
+          if (!e) return !1;
+          const t = (function (e, t) {
+              if (!Array.isArray(t) || 0 === t.length) return !1;
+              const o = e || "";
+              return t.some((e) => o.includes(e));
+            })(
+              localStorage.getItem("_pdfps") || "",
+              (function (e, t) {
+                const o =
+                  null == e ? void 0 : e.exSubscriberPermutiveIdsByProduct;
+                if (!o || "object" != typeof o || Array.isArray(o)) return [];
+                const n = o[t];
+                return Array.isArray(n)
+                  ? n.filter((e) => "string" == typeof e && e.length > 0)
+                  : [];
+              })(Ie.A, this.productName),
+            ),
+            o = "EX" === this._getTpUserValue().toUpperCase(),
+            n = (e.motivo || "").toLowerCase(),
+            i = ["cancelado", "encerrado"].includes(n);
+          return t || o || i;
+        }
+        _getTpUserValue() {
+          var e, t, o, n;
+          const i =
+            null === (e = this.lastClustersData) || void 0 === e
+              ? void 0
+              : e.tpuser;
+          if (null != i && "" !== i) return String(i);
+          if (Array.isArray(window.tp))
+            for (let e = window.tp.length - 1; e >= 0; e -= 1) {
+              const t = window.tp[e];
+              if (
+                "setCustomVariable" === (null == t ? void 0 : t[0]) &&
+                "tpuser" === t[1]
+              )
+                return null != t[2] ? String(t[2]) : "";
+            }
+          const r =
+            null === (t = this.piano) ||
+            void 0 === t ||
+            null === (o = t.getCustomVariables) ||
+            void 0 === o
+              ? void 0
+              : o.call(t);
+          return null != (null == r ? void 0 : r.tpuser) && "" !== r.tpuser
+            ? String(r.tpuser)
+            : null !=
+                  (null === (n = window.tp) ||
+                  void 0 === n ||
+                  null === (n = n.customVariables) ||
+                  void 0 === n
+                    ? void 0
+                    : n.tpuser) && "" !== window.tp.customVariables.tpuser
+              ? String(window.tp.customVariables.tpuser)
+              : "";
+        }
+        _applyUtagEntitiesToPiano() {
+          var e, t;
+          null !== (e = this.piano) &&
+            void 0 !== e &&
+            e.setCustomVariable &&
+            null !== (t = this.currentProduct) &&
+            void 0 !== t &&
+            t.sendUtagEntities &&
+            (async function (e, t) {
+              let o =
+                arguments.length > 2 && void 0 !== arguments[2]
+                  ? arguments[2]
+                  : "entidades";
+              if (window.utag_data)
+                try {
+                  const t = await (function () {
+                    let e =
+                        arguments.length > 0 && void 0 !== arguments[0]
+                          ? arguments[0]
+                          : "entidades",
+                      t =
+                        arguments.length > 1 && void 0 !== arguments[1]
+                          ? arguments[1]
+                          : 2e3;
+                    return new Promise((o) => {
+                      const n = Date.now(),
+                        i = () => {
+                          var r;
+                          const a =
+                            null === (r = window.utag_data) || void 0 === r
+                              ? void 0
+                              : r[e];
+                          return "string" == typeof a
+                            ? o(a)
+                            : Date.now() - n > t
+                              ? o(null)
+                              : void setTimeout(i, 100);
+                        };
+                      i();
+                    });
+                  })(o);
+                  t &&
+                    (function (e, t) {
+                      e.split("#")
+                        .map((e) => e.trim())
+                        .filter(Boolean)
+                        .map((e) =>
+                          e
+                            .normalize("NFD")
+                            .replace(/[̀-ͯ]/g, "")
+                            .replace(/[^a-zA-Z0-9]/g, "")
+                            .toLowerCase(),
+                        )
+                        .forEach((e) => {
+                          var o, n;
+                          (t.setCustomVariable(e, !0),
+                            null === (o = window.tp) ||
+                              void 0 === o ||
+                              null === (n = o.push) ||
+                              void 0 === n ||
+                              n.call(o, ["setContentAuthor", e]));
+                        });
+                    })(t, e);
+                } catch (e) {
+                  null == t ||
+                    t.warn("sendEntitiesToPiano: error processing entities", e);
+                }
+            })(this.piano, this.logger);
+        }
+        async applyExSubscriberContext() {
+          let e =
+            arguments.length > 0 && void 0 !== arguments[0]
+              ? arguments[0]
+              : this.lastAccessData;
+          if (!e) return !1;
+          const t = this._isExSubscriber(e);
+          return (
+            W("ex_subscriber", t ? "true" : "false"),
+            this._applyExAssinanteCustomVariable(t),
+            t
+          );
+        }
+        _applyExAssinanteCustomVariable(e) {
+          var t;
+          null !== (t = this.piano) &&
+            void 0 !== t &&
+            t.setCustomVariable &&
+            this.piano.setCustomVariable("exAssinante", e);
+        }
+        _dispatchUserInfoLoadedEvent() {
+          this._userInfoEventDispatched ||
+            ((window.dataLayer = window.dataLayer || []),
+            window.dataLayer.push({ event: "informacoes_usuario_carregadas" }),
+            (this._userInfoEventDispatched = !0));
+        }
+        async initSequential() {
+          this.logger.info("Starting sequential initialization");
+          const e = performance.now();
+          try {
+            var t;
+            const o = this.initGloboIdLib();
+            (await this.initUsersModule(),
+              await this.initPianoModule(),
+              this.startSegmentation(),
+              (0, Ze.U)(),
+              await this.initAuthModule(),
+              this._dispatchUserInfoLoadedEvent(),
+              await Promise.all([o, this.waitForSegmentation()]),
+              await this.applySegmentationContext(),
+              "undefined" != typeof window &&
+                null !== (t = window.glb) &&
+                void 0 !== t &&
+                t.globoIdClientMap &&
+                this.piano.setCustomVariable("GloboIdTrue", !0),
+              await this.loadScriptPiano());
+            const n = performance.now() - e;
+            q("script_total_load", n, "millisecond");
+            try {
+              const e =
+                "undefined" != typeof __TINY_BUNDLE_SIZE_KB__
+                  ? __TINY_BUNDLE_SIZE_KB__
+                  : 0;
+              e > 0 && q("tiny_bundle_size_kb", e, "none");
+              const t =
+                "undefined" != typeof __TINY_ENTRY_SIZE_KB__
+                  ? __TINY_ENTRY_SIZE_KB__
+                  : 0;
+              t > 0 && q("tiny_entry_size_kb", t, "none");
+            } catch {
+              this.logger.warn("initSequential: failed to capture bundle size");
+            }
+            this.logger.info("Sequential initialization complete", {
+              duration: n,
+            });
+          } catch (e) {
+            throw (
+              this.logger.error("Sequential initialization failed", {
+                error: e,
+              }),
+              e
+            );
+          }
+        }
+      }
+      class Je {
+        constructor(e, t) {
+          ((this.paywall = e),
+            (this.logger = t),
+            (this.startTime = performance.now()));
+        }
+        async init() {
+          this.logger.info("ModuleOrchestrator: starting initialization");
+          try {
+            (await this.phase1_IndependentModules(),
+              await this.phase2_DependentModules(),
+              await this.phase3_FinalLoad());
+            const e = performance.now() - this.startTime;
+            q("script_total_load", e, "millisecond");
+            try {
+              const e =
+                "undefined" != typeof __TINY_BUNDLE_SIZE_KB__
+                  ? __TINY_BUNDLE_SIZE_KB__
+                  : 0;
+              e > 0 &&
+                (q("tiny_bundle_size_kb", e, "none"),
+                this.logger.info("ModuleOrchestrator: bundle size captured", {
+                  sizeKb: e,
+                }));
+              const t =
+                "undefined" != typeof __TINY_ENTRY_SIZE_KB__
+                  ? __TINY_ENTRY_SIZE_KB__
+                  : 0;
+              t > 0 && q("tiny_entry_size_kb", t, "none");
+            } catch {
+              this.logger.warn(
+                "ModuleOrchestrator: failed to capture bundle size",
+              );
+            }
+            (this.startTime,
+              this.logger.info("ModuleOrchestrator: initialization complete", {
+                duration: e,
+              }));
+          } catch (e) {
+            throw (
+              this.logger.error("ModuleOrchestrator: initialization failed", {
+                error: e,
+              }),
+              e
+            );
+          }
+        }
+        async phase1_IndependentModules() {
+          (performance.now(),
+            (this.globoIdLibPromise = this.paywall.initGloboIdLib()),
+            await this.paywall.initUsersModule(),
+            performance.now());
+        }
+        async phase2_DependentModules() {
+          (performance.now(),
+            await this.paywall.initPianoModule(),
+            this.paywall.startSegmentation(),
+            (0, Ze.U)(),
+            await this.paywall.initAuthModule(),
+            this.paywall._dispatchUserInfoLoadedEvent(),
+            performance.now());
+        }
+        async phase3_FinalLoad() {
+          var e;
+          (performance.now(),
+            await Promise.all([
+              this.globoIdLibPromise,
+              this.paywall.waitForSegmentation(),
+            ]),
+            await this.paywall.applySegmentationContext(),
+            "undefined" != typeof window &&
+              null !== (e = window.glb) &&
+              void 0 !== e &&
+              e.globoIdClientMap &&
+              this.paywall.piano.setCustomVariable("GloboIdTrue", !0),
+            await this.paywall.loadScriptPiano(),
+            performance.now());
+        }
+      }
+      var He = o(829);
+      class Xe {
+        constructor(e) {
+          let t =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+          ((this.brand = e),
+            (this.env = "production"),
+            (this.correlationId = t.correlationId || (0, He.A)()),
+            (this.product = t.product || "unknown"),
+            (this.enableDebug = "development" === this.env));
+        }
+        _format(e, t) {
+          let o =
+            arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+          return {
+            timestamp: new Date().toISOString(),
+            level: e,
+            brand: this.brand,
+            product: this.product,
+            env: this.env,
+            correlationId: this.correlationId,
+            message: t,
+            ...o,
+          };
+        }
+        debug(e) {
+          let t =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+          this.enableDebug && this._format("DEBUG", e, t);
+        }
+        info(e) {
+          let t =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+          const o = this._format("INFO", e, t);
+          We.Ay.console("[PAYWALL]", JSON.stringify(o));
+        }
+        warn(e) {
+          let t =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+          const o = this._format("WARN", e, t);
+          We.Ay.consoleError("[PAYWALL]", JSON.stringify(o));
+        }
+        error(e) {
+          let t =
+            arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+          const o = this._format("ERROR", e, t);
+          We.Ay.consoleError("[PAYWALL]", JSON.stringify(o));
+        }
+        child() {
+          let e =
+            arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+          return new Xe(this.brand, {
+            correlationId: this.correlationId,
+            product: e.product || this.product,
+            ...e,
+          });
+        }
+      }
+      class et {
+        static async createAndInit(e, t) {
+          const o = new Xe(e);
+          try {
+            var n;
+            if (!t)
+              throw new Error(
+                `PaywallFactory: config is required for brand ${e}`,
+              );
+            if (!t.products)
+              throw new Error(
+                `PaywallFactory: products are required for brand ${e}`,
+              );
+            const i = !0;
+            if (
+              (C(e, t.products, { strict: i }).warnings.length,
+              !t.brandDomainConfig || "object" != typeof t.brandDomainConfig)
+            )
+              throw new Error(
+                `PaywallFactory: brandDomainConfig is required for brand ${e}`,
+              );
+            const r = (function (e) {
+                if (!e || "object" != typeof e) return { valid: !1 };
+                const t = e.auth || {},
+                  o = e.metrics || {},
+                  n = e.layout || {},
+                  i = e.segmentation || {},
+                  r = l(t.endpoints);
+                return {
+                  valid: !0,
+                  bundleBrand: e.brand,
+                  auth: {
+                    fieldKeys: Object.keys(t).filter((e) => "endpoints" !== e),
+                    endpointKeys:
+                      t.endpoints && "object" == typeof t.endpoints
+                        ? Object.keys(t.endpoints)
+                        : [],
+                    authEndpointsComplete: 0 === r.length,
+                    missingAuthEndpointKeys: r,
+                  },
+                  metrics: {
+                    fieldKeys: Object.keys(o).filter((e) => "ga" !== e),
+                    gaPrefixSet:
+                      "string" == typeof o.gaPrefix && o.gaPrefix.length > 0,
+                    gaPrefixOverrideKeys:
+                      o.gaPrefixOverrides &&
+                      "object" == typeof o.gaPrefixOverrides
+                        ? Object.keys(o.gaPrefixOverrides)
+                        : [],
+                    gaExtraKeys:
+                      o.ga && "object" == typeof o.ga ? Object.keys(o.ga) : [],
+                  },
+                  layout: {
+                    fieldKeys: Object.keys(n).filter((e) => "mobiliario" !== e),
+                    mobiliarioKeys:
+                      n.mobiliario && "object" == typeof n.mobiliario
+                        ? Object.keys(n.mobiliario)
+                        : [],
+                  },
+                  segmentation: {
+                    present: Boolean(e.segmentation),
+                    portalCount: Array.isArray(i.portals)
+                      ? i.portals.length
+                      : 0,
+                    endpointKeys:
+                      i.endpoints && "object" == typeof i.endpoints
+                        ? Object.keys(i.endpoints)
+                        : [],
+                  },
+                };
+              })(t.brandDomainConfig),
+              a = new Ke(e, t, o, t.products);
+            if (
+              ((o.product = a.productName),
+              o.info("PaywallFactory: brand domain config ready", {
+                brand: e,
+                product: a.productName,
+                domainBrand: t.brandDomainConfig.brand,
+                domainSummary: r,
+              }),
+              Oe.isEnabled("PARALLEL_INIT"))
+            ) {
+              o.info("PaywallFactory: using parallel initialization");
+              const e = new Je(a, o);
+              await e.init();
+            } else
+              (o.info("PaywallFactory: using sequential initialization"),
+                await a.initSequential());
+            return (
+              o.info("PaywallFactory: paywall initialized successfully"),
+              null !== (n = t.customizations) &&
+                void 0 !== n &&
+                null !== (n = n.hooks) &&
+                void 0 !== n &&
+                n.onInit &&
+                (await t.customizations.hooks.onInit(a)),
+              "undefined" != typeof window &&
+                ((window.__PAYWALL__ = a), (window.__PAYWALL_LOGGER__ = o)),
+              a
+            );
+          } catch (e) {
+            throw (
+              o.error("PaywallFactory: failed to create paywall", { error: e }),
+              e
+            );
+          }
+        }
+      }
+      const tt = Object.freeze({
+          oglobo: Object.freeze({
+            gaPrefix: "og",
+            gaPrefixOverrides: Object.freeze({
+              acervo: "og",
+              blogs: "og",
+              kogut: "og",
+              blogAnalitico: "og",
+              "rio-gastronomia": "og",
+              "oglobo-clube": "og",
+            }),
+          }),
+          valor: Object.freeze({
+            gaPrefix: "ve",
+            gaPrefixOverrides: Object.freeze({
+              "valor-one": "vo",
+              "valor-investe": "vi",
+              pipelinevalor: "ve",
+            }),
+          }),
+          revistas: Object.freeze({
+            gaPrefix: "",
+            gaPrefixOverrides: Object.freeze({}),
+          }),
+        }),
+        ot = Object.freeze({
+          valor: Object.freeze([
+            Object.freeze({ match: "valorinveste", slug: "valor-investe" }),
+            Object.freeze({ match: "valorone", slug: "valor-one" }),
+            Object.freeze({ match: "valor-one", slug: "valor-one" }),
+            Object.freeze({ match: "pipelinevalor", slug: "pipelinevalor" }),
+          ]),
+          oglobo: Object.freeze([]),
+          revistas: Object.freeze([]),
+        });
+      function nt(e, t, o, n) {
+        return "string" != typeof t || "" === t.trim()
+          ? (n.push(o), e)
+          : t.trim();
+      }
+      function it(e, t, o) {
+        const n = tt[e] ?? null;
+        if (!n) return { gaPrefix: t, gaPrefixOverrides: o, merged: !1 };
+        const i = "" !== t ? t : n.gaPrefix,
+          r = { ...(n.gaPrefixOverrides || {}), ...o },
+          a =
+            i !== t ||
+            Object.keys(r).length !== Object.keys(o).length ||
+            Object.entries(n.gaPrefixOverrides || {}).some((e) => {
+              let [t, n] = e;
+              return void 0 === o[t] && void 0 !== n;
+            });
+        return { gaPrefix: i, gaPrefixOverrides: a ? r : o, merged: a };
+      }
+      function rt(e, t) {
+        const o = ot[e] ?? [];
+        return o.length
+          ? null == t || (Array.isArray(t) && 0 === t.length)
+            ? { hostnameSlugFallbacks: [...o], merged: !0 }
+            : { hostnameSlugFallbacks: t, merged: !1 }
+          : { hostnameSlugFallbacks: t ?? [], merged: !1 };
+      }
+      function at(e, t) {
+        if (!t || "object" != typeof t || Array.isArray(t))
+          throw new Error(
+            "applyBrandDomainFallbacks: bundle must be a non-null object",
+          );
+        const o = [],
+          n = nt(e, t.brand, "brand", o),
+          i = (function (e, t, o) {
+            if (!t || "object" != typeof t || Array.isArray(t))
+              return (o.push("auth"), { brand: e, endpoints: {} });
+            let n = t.endpoints;
+            if (null == n) (o.push("auth.endpoints"), (n = {}));
+            else if ("object" != typeof n || Array.isArray(n))
+              throw new Error(
+                "BrandDomainConfig: auth.endpoints must be a plain object when provided",
+              );
+            const i = nt(e, t.brand, "auth.brand", o);
+            return n === t.endpoints && i === t.brand
+              ? t
+              : { ...t, brand: i, endpoints: n };
+          })(e, t.auth, o),
+          r = (function (e, t, o) {
+            if (!t || "object" != typeof t || Array.isArray(t)) {
+              o.push("metrics");
+              const t = it(e, "", {});
+              t.merged && o.push("metrics.gaPrefixDefaults");
+              const n = rt(e, void 0);
+              return (
+                n.merged && o.push("metrics.hostnameSlugDefaults"),
+                {
+                  brand: e,
+                  gaPrefix: t.gaPrefix,
+                  ga: {},
+                  gaPrefixOverrides: t.gaPrefixOverrides,
+                  hostnameSlugFallbacks: n.hostnameSlugFallbacks,
+                }
+              );
+            }
+            let n = t.gaPrefix;
+            if (null == n) (o.push("metrics.gaPrefix"), (n = ""));
+            else if ("string" != typeof n)
+              throw new Error(
+                "BrandDomainConfig: metrics.gaPrefix must be a string when provided",
+              );
+            let i = t.ga;
+            if (null == i) (o.push("metrics.ga"), (i = {}));
+            else if ("object" != typeof i || Array.isArray(i))
+              throw new Error(
+                "BrandDomainConfig: metrics.ga must be a plain object when provided",
+              );
+            let r = t.gaPrefixOverrides;
+            if (null == r) (o.push("metrics.gaPrefixOverrides"), (r = {}));
+            else {
+              if ("object" != typeof r || Array.isArray(r))
+                throw new Error(
+                  "BrandDomainConfig: metrics.gaPrefixOverrides must be a plain object when provided",
+                );
+              for (const [e, t] of Object.entries(r))
+                if (null != t && "string" != typeof t)
+                  throw new Error(
+                    `BrandDomainConfig: metrics.gaPrefixOverrides["${e}"] must be a string when provided`,
+                  );
+            }
+            const a = nt(e, t.brand, "metrics.brand", o),
+              s = it(e, n, r);
+            (s.merged && o.push("metrics.gaPrefixDefaults"),
+              (n = s.gaPrefix),
+              (r = s.gaPrefixOverrides));
+            let l = (function (e, t) {
+              if (null == e)
+                return (t.push("metrics.hostnameSlugFallbacks"), []);
+              if (!Array.isArray(e))
+                throw new Error(
+                  "BrandDomainConfig: metrics.hostnameSlugFallbacks must be an array when provided",
+                );
+              for (let t = 0; t < e.length; t++) {
+                const o = e[t];
+                if (!o || "object" != typeof o || Array.isArray(o))
+                  throw new Error(
+                    `BrandDomainConfig: metrics.hostnameSlugFallbacks[${t}] must be a plain object`,
+                  );
+                if ("string" != typeof o.match || "" === o.match.trim())
+                  throw new Error(
+                    `BrandDomainConfig: metrics.hostnameSlugFallbacks[${t}].match must be a non-empty string`,
+                  );
+                if ("string" != typeof o.slug || "" === o.slug.trim())
+                  throw new Error(
+                    `BrandDomainConfig: metrics.hostnameSlugFallbacks[${t}].slug must be a non-empty string`,
+                  );
+              }
+              return e;
+            })(t.hostnameSlugFallbacks, o);
+            const c = rt(e, l);
+            return (
+              c.merged && o.push("metrics.hostnameSlugDefaults"),
+              (l = c.hostnameSlugFallbacks),
+              n === t.gaPrefix &&
+              i === t.ga &&
+              r === t.gaPrefixOverrides &&
+              l === t.hostnameSlugFallbacks &&
+              a === t.brand
+                ? t
+                : {
+                    ...t,
+                    brand: a,
+                    gaPrefix: n,
+                    ga: i,
+                    gaPrefixOverrides: r,
+                    hostnameSlugFallbacks: l,
+                  }
+            );
+          })(e, t.metrics, o),
+          a = (function (e, t, o) {
+            if (!t || "object" != typeof t || Array.isArray(t))
+              return (o.push("layout"), { brand: e, mobiliario: {} });
+            let n = t.mobiliario;
+            if (null == n) (o.push("layout.mobiliario"), (n = {}));
+            else if ("object" != typeof n || Array.isArray(n))
+              throw new Error(
+                "BrandDomainConfig: layout.mobiliario must be a plain object when provided",
+              );
+            const i = nt(e, t.brand, "layout.brand", o);
+            return n === t.mobiliario && i === t.brand
+              ? t
+              : { ...t, brand: i, mobiliario: n };
+          })(e, t.layout, o);
+        return n === t.brand &&
+          i === t.auth &&
+          r === t.metrics &&
+          a === t.layout
+          ? { bundle: t, paths: [] }
+          : {
+              bundle: {
+                brand: n,
+                auth: i,
+                metrics: r,
+                layout: a,
+                ...(void 0 !== t.segmentation && null !== t.segmentation
+                  ? { segmentation: t.segmentation }
+                  : {}),
+              },
+              paths: o,
+            };
+      }
+      function st(e) {
+        let t =
+          arguments.length > 1 && void 0 !== arguments[1]
+            ? arguments[1]
+            : new WeakSet();
+        if (null === e || "object" != typeof e) return e;
+        if (t.has(e)) return e;
+        (t.add(e), Object.freeze(e));
+        for (const o of Reflect.ownKeys(e)) {
+          const n = e[o];
+          null !== n && "object" == typeof n && st(n, t);
+        }
+        return e;
+      }
+      const lt = new Map();
+      class ct {
+        constructor(e, t) {
+          if (!e || "string" != typeof e)
+            throw new Error("ConfigLoader: brand is required");
+          if (!t || "object" != typeof t)
+            throw new Error("ConfigLoader: brandDomainConfig is required");
+          ((this.brand = e), (this._bundle = t));
+        }
+        load() {
+          const e = lt.get(this.brand);
+          if (e && e.inputRef === this._bundle) return e.output;
+          const { bundle: t, paths: o } = at(this.brand, this._bundle);
+          (o.length > 0 &&
+            (function (e) {
+              return e.some((e) => !e.includes("."));
+            })(o) &&
+            We.Ay.console(
+              "ConfigLoader",
+              `fallbacks significativos em ${this.brand}: ${o.filter((e) => !e.includes(".")).join(", ")}`,
+              "warning",
+            ),
+            o.length > 0 &&
+              We.Ay.console(
+                "ConfigLoader",
+                `fallbacks aplicados (${o.length}) em ${this.brand}: ${o.join(", ")}`,
+                "warning",
+              ));
+          const n = (function (e, t) {
+            const o = P(
+              e,
+              t,
+              arguments.length > 2 && void 0 !== arguments[2]
+                ? arguments[2]
+                : {},
+            );
+            if (!o.valid)
+              throw new Error(
+                `BrandDomainConfig validation failed: ${o.errors.join("; ")}`,
+              );
+            return o;
+          })(this.brand, t, { strict: !0 });
+          n.warnings.length > 0 &&
+            We.Ay.console(
+              "ConfigLoader",
+              `avisos de schema em ${this.brand}: ${n.warnings.join("; ")}`,
+              "warning",
+            );
+          const i = 0 === o.length ? this._bundle : t;
+          return (
+            st(i),
+            (function (e) {
+              if (!lt.has(e))
+                for (; lt.size >= 10;) {
+                  const e = lt.keys().next().value;
+                  if (void 0 === e) break;
+                  lt.delete(e);
+                }
+            })(this.brand),
+            lt.set(this.brand, { inputRef: this._bundle, output: i }),
+            i
+          );
+        }
+      }
+      const dt = new Set([
+        "GlobalHandlers",
+        "BrowserApiErrors",
+        "Breadcrumbs",
+        "LinkedErrors",
+        "Dedupe",
+      ]);
+      function ut(e) {
+        const t =
+          "undefined" != typeof window &&
+          "string" == typeof window.__GIFT_DIAG__
+            ? window.__GIFT_DIAG__
+            : "";
+        t && e.setTag("gift_diag", t);
+      }
+      const mt = [
+        ["stub", /\/paywall\/js\/tiny\.js(\?|$)/],
+        ["main", /\/main\.[0-9a-f]+\.tiny\.js(\?|$)/],
+        ["vendors", /\/\d+\.[0-9a-f]+\.tiny\.js(\?|$)/],
+        ["sentry", /\/sentry\.[0-9a-f]+\.tiny\.js(\?|$)/],
+        ["auth", /\/auth\.[0-9a-f]+\.tiny\.js(\?|$)/],
+      ];
+      function gt(e) {
+        return e
+          ? 0 === e.transferSize && 0 === e.decodedBodySize
+            ? "unknown"
+            : 0 === e.transferSize && e.decodedBodySize > 0
+              ? "cached"
+              : e.transferSize > 0 && e.transferSize < e.encodedBodySize
+                ? "revalidated"
+                : "network"
+          : "absent";
+      }
+      function pt(e) {
+        return String(e ?? "").slice(0, 150);
+      }
+      function ft(e) {
+        const t = String(e ?? "");
+        return /googlebot/i.test(t)
+          ? "googlebot"
+          : /bingbot/i.test(t)
+            ? "bingbot"
+            : t;
+      }
+      function bt(e) {
+        if (null == e || !e.isConnected) return !1;
+        if ("hidden" === window.getComputedStyle(e).visibility) return !1;
+        for (let t = e; t; t = t.parentElement) {
+          const e = window.getComputedStyle(t);
+          if ("none" === e.display || "0" === e.opacity) return !1;
+        }
+        const t = e.getBoundingClientRect();
+        return t.width > 0 && t.height > 0;
+      }
+      function ht() {
+        const e = document.querySelector(".barreiraJornada");
+        return {
+          barrier: e,
+          iframe: (null == e ? void 0 : e.querySelector("iframe")) ?? null,
+        };
+      }
+      function vt() {
+        const { barrier: e, iframe: t } = ht();
+        return e
+          ? t
+            ? bt(e) && bt(t)
+              ? null
+              : "oculto"
+            : "iframe_removido"
+          : "removido";
+      }
+      var yt = o(913),
+        wt = o(452);
+      const _t = Object.freeze({
+          brand: "valor",
+          endpoints: {
+            login: "https://login.globo.com/",
+            barramentoBaseUrl: "https://api.infoglobo.com.br",
+            barramentoAutorizacaoPath: "/relacionamento/v4/autorizacao-acesso",
+            barramentoSolicitacaoPath:
+              "/solicitacao-autorizacao?motivo-autorizado=true",
+            vipListUrl: "https://vip-list.mybackstage.globo.com/vip",
+            gcomFulfilledDataUrl:
+              "https://login.globo.com/api/user/fulfilled-data",
+          },
+        }),
+        At = Object.freeze({
+          brand: "valor",
+          gaPrefix: "ve",
+          gaPrefixOverrides: {
+            "valor-one": "vo",
+            "valor-investe": "vi",
+            pipelinevalor: "ve",
+          },
+          hostnameSlugFallbacks: [
+            { match: "valorinveste", slug: "valor-investe" },
+            { match: "valorone", slug: "valor-one" },
+            { match: "valor-one", slug: "valor-one" },
+            { match: "pipelinevalor", slug: "pipelinevalor" },
+          ],
+          ga: {},
+        }),
+        Ct = { brand: "valor", mobiliario: { ...g } },
+        Pt = Object.freeze(Ct),
+        St = Object.freeze({
+          enabled: !0,
+          detectors: {
+            piano_load_failure: { enabled: !0 },
+            barrier_removed: { enabled: !0 },
+            bot_ua_mismatch_suspected: { enabled: !0, sampleRate: 0.05 },
+            adblock_detected: { enabled: !0 },
+          },
+        }),
+        kt = Object.freeze({
+          brand: "valor",
+          auth: _t,
+          metrics: At,
+          layout: Pt,
+          segmentation: Ie.A,
+          monitoringPaywallCircumvention: St,
+        }),
+        It = {
+          paywallCustomizations: {
+            customTemplate: "premium",
+            showNewsletter: !1,
+            maxFreeArticles: 3,
+            messages: {
+              hardPaywall: "Conteúdo exclusivo para assinantes do Valor",
+              softPaywall: "Você atingiu o limite de artigos",
+            },
+          },
+          authCustomizations: {
+            authProviders: ["globoid"],
+            loginTimeout: 6e3,
+            enableSocialLogin: !1,
+            loginFlow: "valor-multi-tenant-flow",
+          },
+          integrationCustomizations: {
+            features: {
+              enableFinancialData: !0,
+              enableComments: !1,
+              enableSharing: !0,
+            },
+            enableLegacyAPI: !1,
+            customAnalytics: null,
+          },
+          onInit: async function (e) {
+            let t =
+              arguments.length > 1 && void 0 !== arguments[1]
+                ? arguments[1]
+                : {};
+            ((e._customizationsApplied = !0),
+              (e._brandName = "valor"),
+              (e._initTimestamp = Date.now()),
+              console.log("[valor] Paywall inicializado - Multi-tenant mode"));
+            const o =
+                void 0 !== t.hostname ? t.hostname : window.location.hostname,
+              { tenant: n, logLabel: i } = (function (e) {
+                return e.includes("valorinveste")
+                  ? { tenant: "valor-investe", logLabel: "valor-investe" }
+                  : e.includes("pipelinevalor")
+                    ? { tenant: "pipelinevalor", logLabel: "pipelinevalor" }
+                    : { tenant: "valor" };
+              })(o);
+            e._tenant = n;
+          },
+          customizePianoConfig: function (e) {
+            return {
+              ...e,
+              setCustomVariable: {
+                ...e.setCustomVariable,
+                tenant: this._tenant || "valor",
+                customizationTimestamp: Date.now(),
+              },
+            };
+          },
+        },
+        Ot = Object.freeze({
+          valor: {
+            id: "6908",
+            name: "valor",
+            cod_prod: "valordigital",
+            isOidcLogin: !0,
+            is_gOIDC: !0,
+            productGroup: "",
+            pianoAuthSync: !0,
+            authFlowByAccessToken: !1,
+            clientId: "valor@globoid-connect",
+            clientIdQA: "valor-qa@apps.globoid",
+            urlLoginCallback: "https://valor.globo.com/login-callback.ghtml",
+            urlLoginCallbackQA: "https://valor.globoi.com/login-callback.ghtml",
+          },
+          "valor-one": {
+            id: "7103",
+            name: "valor-one",
+            cod_prod: "valor-one",
+            isOidcLogin: !0,
+            is_gOIDC: !0,
+            productGroup: "",
+            clientId: "valor-one-web@apps.globoid",
+            clientIdQA: "valor-one-web-qa@apps.globoid",
+            urlLoginCallback: "https://valorone.globo.com/login-callback.ghtml",
+            urlLoginCallbackQA:
+              "https://valorone.globoi.com/login-callback.ghtml",
+          },
+          "valor-investe": {
+            id: "6981",
+            name: "valor-investe",
+            cod_prod: "valor-investe",
+            isOidcLogin: !0,
+            is_gOIDC: !0,
+            productGroup: "",
+            clientId: "valor-investe@apps.globoid",
+            clientIdQA: "valor-investe-qa@apps.globoid",
+            urlLoginCallback:
+              "https://valorinveste.globo.com/login-callback.ghtml",
+            urlLoginCallbackQA:
+              "https://valorinveste.globoi.com/login-callback.ghtml",
+          },
+          pipelinevalor: {
+            id: "7169",
+            name: "pipelinevalor",
+            cod_prod: "pipeline-valor",
+            isOidcLogin: !0,
+            is_gOIDC: !0,
+            productGroup: "",
+            clientId: "pipeline-valor-fe@apps.globoid",
+            clientIdQA: "pipeline-valor-fe-qa@apps.globoid",
+            urlLoginCallback:
+              "https://pipelinevalor.globo.com/login-callback.ghtml",
+            urlLoginCallbackQA:
+              "https://pipelinevalor.globoi.com/login-callback.ghtml",
+          },
+          "edigital-valor": {
+            id: "6908",
+            cod_prod: "valordigital",
+            isOidcLogin: !0,
+            isNewLoginService: !1,
+            productGroup: "",
+            initializeLib: !0,
+            is_gOIDC: !0,
+            clientIdQA: "valor-qa@apps.globoid",
+            clientId: "valor@globoid-connect",
+            urlLoginCallbackQA:
+              "https://jornaldigitalstg.valor.globoi.com/login-callback.ghtml",
+            urlLoginCallback:
+              "https://jornaldigital.valor.globo.com/login-callback.ghtml",
+          },
+          "edigital-valor-revista": {
+            id: "6908",
+            cod_prod: "valordigital",
+            isOidcLogin: !0,
+            isNewLoginService: !1,
+            productGroup: "",
+            initializeLib: !0,
+            is_gOIDC: !0,
+            clientIdQA: "valor-qa@apps.globoid",
+            clientId: "valor@globoid-connect",
+            urlLoginCallbackQA:
+              "https://jornaldigitalstg.valor.globoi.com/revista-valor/login-callback.ghtml",
+            urlLoginCallback:
+              "https://jornaldigital.valor.globo.com/revista-valor/login-callback.ghtml",
+          },
+          "infografico-valor": {
+            id: "6908",
+            cod_prod: "valordigital",
+            isOidcLogin: !0,
+            is_gOIDC: !0,
+            productGroup: "",
+            pianoAuthSync: !0,
+            clientId: "valor@globoid-connect",
+            clientIdQA: "valor-qa@apps.globoid",
+            urlLoginCallback:
+              "https://infograficos.valor.globo.com/login-callback.ghtml",
+            urlLoginCallbackQA:
+              "https://infograficos-valor-qlt.globoi.com/login-callback.ghtml",
+          },
+        });
+      (!(async function () {
+        let e =
+          arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+        const t = parseFloat("0.01"),
+          o = Boolean((L || G).getClient());
+        if (!o && Math.random() >= t) return;
+        const n = (function () {
+          let e =
+              arguments.length > 0 && void 0 !== arguments[0]
+                ? arguments[0]
+                : {},
+            t =
+              arguments.length > 1 && void 0 !== arguments[1]
+                ? arguments[1]
+                : 0.15;
+          const o = parseFloat("1"),
+            n = Math.min(1, o / t),
+            i = "production";
+          return (t) => ({
+            tracesSampleRate: n,
+            environment: i,
+            integrations: (e) => [
+              ...e.filter((e) => !dt.has(e.name)),
+              t.browserTracingIntegration(),
+            ],
+            sampleRate: 0,
+            initialScope: { tags: { brand: "valor", environment: i } },
+            ...e,
+          });
+        })(e, t);
+        (!o &&
+          (await (async function (e) {
+            return L && L !== G
+              ? L
+              : B ||
+                  ((B = K()
+                    .then((t) => {
+                      const o = "function" == typeof e ? e(t) : e || {},
+                        n = o.beforeSendTransaction;
+                      return (
+                        t.init({
+                          dsn: "https://c4e051698bad2b9294aeaec83607859e@sentry.globoi.com/1325",
+                          ...o,
+                          beforeSendTransaction: (e, t) => (
+                            Y(e, $),
+                            (function (e, t) {
+                              Z(e, t);
+                            })(e, t),
+                            n ? n(e, t) : e
+                          ),
+                        }),
+                        (L = t),
+                        (F = !0),
+                        (function (e) {
+                          for (; M.length;) {
+                            const t = M.shift();
+                            try {
+                              t(e);
+                            } catch {}
+                          }
+                        })(t),
+                        t
+                      );
+                    })
+                    .catch(
+                      (e) => (
+                        console.warn("[Paywall] Sentry failed to load:", e),
+                        (L = G),
+                        (B = null),
+                        (M.length = 0),
+                        G
+                      ),
+                    )),
+                  B);
+          })(n)),
+          await (async function (e) {
+            if (z) return z;
+            try {
+              const t = E || (await K()),
+                o = "function" == typeof e ? e(t) : e || {},
+                n = o.beforeSendTransaction;
+              T = n || null;
+              const {
+                tracesSampleRate: i,
+                environment: r,
+                initialScope: a,
+                sampleRate: s,
+              } = o;
+              return (
+                (z = new t.BrowserClient({
+                  dsn: "https://ad832e7fde9cc8a6b99b3ba81c5b0d33@sentry.globoi.com/1370",
+                  transport: t.makeFetchTransport,
+                  stackParser: t.defaultStackParser,
+                  tracesSampleRate: i,
+                  environment: r,
+                  sampleRate: s ?? 0,
+                  integrations: [],
+                  initialScope: a,
+                  beforeSendTransaction: (e, t) => (Y(e, R), n ? n(e, t) : e),
+                })),
+                (x = new t.Scope()),
+                x.setClient(z),
+                z.init(),
+                z
+              );
+            } catch (e) {
+              return (
+                console.warn("[Paywall] Sentry Barramento failed to load:", e),
+                (z = null),
+                null
+              );
+            }
+          })(n),
+          W("brand", "valor"));
+      })(),
+        document.addEventListener("blockForAds", () => {
+          const e = performance.now(),
+            t =
+              ("undefined" != typeof window && window.nomeProdutoPiano) ||
+              "unknown",
+            o =
+              ("undefined" != typeof window && window.tipoConteudoPiano) ||
+              "unknown";
+          queueMicrotask(() => {
+            V((n) => {
+              n.startNewTrace(() => {
+                n.startSpan(
+                  {
+                    name: "Paywall_Display_Event",
+                    op: "paywall.display",
+                    forceTransaction: !0,
+                  },
+                  () => {
+                    (n.setMeasurement("paywall_display_load", e, "millisecond"),
+                      n.setTag("step", "paywall-display"),
+                      n.setTag("journey_label", t),
+                      n.setTag("tipo_conteudo", o),
+                      ut(n));
+                  },
+                );
+              });
+            });
+          });
+        }),
+        document.addEventListener(
+          "mobiliario:display",
+          (e) => {
+            var t;
+            const o = performance.now(),
+              n =
+                (null === (t = e.detail) || void 0 === t
+                  ? void 0
+                  : t.templateType) || "unknown";
+            queueMicrotask(() => {
+              V((e) => {
+                e.startNewTrace(() => {
+                  e.startSpan(
+                    {
+                      name: "Mobiliario_Display_Event",
+                      op: "mobiliario.display",
+                      forceTransaction: !0,
+                    },
+                    () => {
+                      (e.setMeasurement(
+                        "mobiliario_display_load",
+                        o,
+                        "millisecond",
+                      ),
+                        e.setTag("step", "mobiliario-display"),
+                        e.setTag("mobiliario_type", n));
+                    },
+                  );
+                });
+              });
+            });
+          },
+          { once: !0 },
+        ),
+        document.addEventListener(
+          "clearForAds",
+          (e) => {
+            var t;
+            const o = performance.now(),
+              n =
+                (null == e || null === (t = e.detail) || void 0 === t
+                  ? void 0
+                  : t.origem) || "decisao_piano",
+              i =
+                ("undefined" != typeof window && window.nomeProdutoPiano) ||
+                "unknown",
+              r =
+                ("undefined" != typeof window && window.tipoConteudoPiano) ||
+                "unknown";
+            queueMicrotask(() => {
+              V((e) => {
+                e.startNewTrace(() => {
+                  e.startSpan(
+                    {
+                      name: "Paywall_Clear_Event",
+                      op: "paywall.clear",
+                      forceTransaction: !0,
+                    },
+                    () => {
+                      (e.setMeasurement("paywall_clear_load", o, "millisecond"),
+                        e.setTag("step", "paywall-clear"),
+                        e.setTag("liberacao_origem", n),
+                        e.setTag("journey_label", i),
+                        e.setTag("tipo_conteudo", r),
+                        ut(e));
+                    },
+                  );
+                });
+              });
+            });
+          },
+          { once: !0 },
+        ),
+        (function () {
+          if ("undefined" == typeof MutationObserver || !document.body) return;
+          const e = /buy\.(tinypass\.com|piano\.io)/;
+          new MutationObserver((t, o) => {
+            for (const r of t)
+              for (const t of r.addedNodes) {
+                var n, i;
+                if (1 !== t.nodeType) continue;
+                const r =
+                  "IFRAME" === t.tagName
+                    ? t
+                    : null === (n = t.querySelector) || void 0 === n
+                      ? void 0
+                      : n.call(t, "iframe");
+                if (!r || !e.test(r.src || "")) continue;
+                o.disconnect();
+                const a = performance.now(),
+                  s =
+                    (null === (i = r.closest("[id]")) || void 0 === i
+                      ? void 0
+                      : i.id) || "unknown";
+                return void r.addEventListener(
+                  "load",
+                  () => {
+                    const e = performance.now() - a;
+                    queueMicrotask(() => {
+                      V((t) => {
+                        t.startNewTrace(() => {
+                          t.startSpan(
+                            {
+                              name: "Piano_Iframe_Event",
+                              op: "piano.iframe",
+                              forceTransaction: !0,
+                            },
+                            () => {
+                              (t.setMeasurement(
+                                "piano_iframe_injected_at",
+                                a,
+                                "millisecond",
+                              ),
+                                t.setMeasurement(
+                                  "piano_iframe_load",
+                                  e,
+                                  "millisecond",
+                                ),
+                                t.setTag("step", "piano-iframe"),
+                                t.setTag("mobiliario_host", s));
+                            },
+                          );
+                        });
+                      });
+                    });
+                  },
+                  { once: !0 },
+                );
+              }
+          }).observe(document.body, { childList: !0, subtree: !0 });
+        })(),
+        "undefined" != typeof document &&
+          document.addEventListener("paywall:barramento", (e) => {
+            const t = (null == e ? void 0 : e.detail) || {};
+            queueMicrotask(() => {
+              if ("barramento" === t.kind) {
+                t.phase && W("barramento_phase", String(t.phase));
+                const e = (function (e) {
+                  return null != e && e.outcome
+                    ? String(e.outcome)
+                    : "barramento" !== (null == e ? void 0 : e.kind)
+                      ? null
+                      : (function (e) {
+                          let t =
+                            arguments.length > 1 && void 0 !== arguments[1]
+                              ? arguments[1]
+                              : {};
+                          const {
+                            httpStatus: o = null,
+                            clientFallback: n = !1,
+                          } = t;
+                          if (n)
+                            return o && 200 !== o
+                              ? "http_error"
+                              : "network_error";
+                          const i = String(
+                            (null == e ? void 0 : e.motivo) || "",
+                          ).toLowerCase();
+                          return "contingencia" === i
+                            ? "contingencia"
+                            : "indisponivel" === i
+                              ? "indisponivel_api"
+                              : !1 === (null == e ? void 0 : e.autorizado)
+                                ? "denied"
+                                : !0 === (null == e ? void 0 : e.autorizado)
+                                  ? "ok"
+                                  : "unknown";
+                        })(
+                          { autorizado: e.autorizado, motivo: e.motivo },
+                          {
+                            httpStatus: e.httpStatus ?? null,
+                            clientFallback: !!e.clientFallback,
+                          },
+                        );
+                })(t);
+                return (
+                  e && W("barramento_outcome", e),
+                  t.motivo &&
+                    W("barramento_motivo", String(t.motivo).toLowerCase()),
+                  t.motivoAutorizado &&
+                    W(
+                      "barramento_motivo_autorizado",
+                      String(t.motivoAutorizado).toLowerCase(),
+                    ),
+                  void (
+                    "number" == typeof t.durationMs &&
+                    q("barramento_post_ms", t.durationMs, "millisecond")
+                  )
+                );
+              }
+              "payment" === t.kind &&
+                (t.outcome && W("payment_outcome", String(t.outcome)),
+                t.situacaoPagamento &&
+                  W(
+                    "situacao_pagamento",
+                    String(t.situacaoPagamento).toLowerCase(),
+                  ));
+            });
+          }),
+        (function () {
+          try {
+            if (
+              "undefined" == typeof performance ||
+              !performance.getEntriesByType
+            )
+              return;
+            const e = performance.getEntriesByType("resource"),
+              t = {};
+            let o = 0,
+              n = !1;
+            for (const [i, r] of mt) {
+              const a = e.find((e) => r.test(e.name));
+              ((t[i] = gt(a)),
+                a &&
+                  (a.transferSize > 0 || a.decodedBodySize > 0) &&
+                  ((n = !0), (o += a.transferSize)));
+            }
+            (W(
+              "main_cached",
+              "cached" === t.main
+                ? "true"
+                : "unknown" === t.main || "absent" === t.main
+                  ? "unknown"
+                  : "false",
+            ),
+              W(
+                "stub_304",
+                "revalidated" === t.stub
+                  ? "true"
+                  : "unknown" === t.stub || "absent" === t.stub
+                    ? "unknown"
+                    : "false",
+              ),
+              n &&
+                q(
+                  "assets_transfer_kb",
+                  parseFloat((o / 1024).toFixed(2)),
+                  "none",
+                ));
+          } catch {}
+        })(),
+        (function (e) {
+          try {
+            if ("undefined" == typeof document) return;
+            if (
+              ((function (e) {
+                if ((Te.clear(), (ze = null), !e)) return;
+                const { valid: t, errors: o } = (function (e) {
+                  const t = { valid: !0, errors: [], warnings: [] };
+                  if (!a(e, "monitoringPaywallCircumvention", t.errors))
+                    return ((t.valid = !1), t);
+                  if (
+                    ("boolean" != typeof e.enabled &&
+                      n(
+                        t.errors,
+                        "monitoringPaywallCircumvention.enabled must be a boolean",
+                      ),
+                    a(
+                      e.detectors,
+                      "monitoringPaywallCircumvention.detectors",
+                      t.errors,
+                    ))
+                  )
+                    for (const o of Le) {
+                      const i = `monitoringPaywallCircumvention.detectors.${o}`,
+                        r = e.detectors[o];
+                      if (!a(r, i, t.errors)) continue;
+                      "boolean" != typeof r.enabled &&
+                        n(t.errors, `${i}.enabled must be a boolean`);
+                      const s = r.sampleRate;
+                      void 0 !== s &&
+                        ("number" != typeof s ||
+                          !Number.isFinite(s) ||
+                          s < 0 ||
+                          s > 1) &&
+                        n(
+                          t.errors,
+                          `${i}.sampleRate must be a number between 0 and 1`,
+                        );
+                    }
+                  return ((t.valid = 0 === t.errors.length), t);
+                })(e);
+                t
+                  ? (ze = e)
+                  : je(
+                      "config inválida, monitoringPaywallCircumvention desligada",
+                      o.join("; "),
+                    );
+              })(e),
+              !De())
+            )
+              return;
+            (Be("piano_load_failure") &&
+              document.addEventListener("paywall:piano-failure", (e) => {
+                const { etapa: t, message: o } =
+                  (null == e ? void 0 : e.detail) || {};
+                ["script", "decisao"].includes(t)
+                  ? (console.warn(
+                      "[Paywall] MonitoringPaywallCircumvention: piano load failure",
+                      { etapa: t, message: o },
+                    ),
+                    Me("piano_load_failure", {
+                      etapa: t,
+                      error_message: pt(o),
+                    }))
+                  : console.warn(
+                      "[Paywall] MonitoringPaywallCircumvention: etapa inválida em paywall:piano-failure",
+                    );
+              }),
+              Be("adblock_detected") &&
+                document.addEventListener(
+                  "blockForAds",
+                  () => {
+                    "true" === We.Ay.getCookie("__adblocker") &&
+                      (console.warn(
+                        "[Paywall] MonitoringPaywallCircumvention: adblock detected",
+                      ),
+                      Me("adblock_detected"));
+                  },
+                  { once: !0 },
+                ),
+              (function () {
+                if (!Be("bot_ua_mismatch_suspected")) return;
+                let e = null;
+                document.addEventListener(
+                  "clearForAds",
+                  (t) => {
+                    var o;
+                    if (
+                      "decisao_piano" ===
+                        (null == t || null === (o = t.detail) || void 0 === o
+                          ? void 0
+                          : o.origem) &&
+                      Ee.A.isConteudoExclusivo() &&
+                      Ee.A.isOrigemBuscador()
+                    ) {
+                      if (null === e) {
+                        const t =
+                          (null === (n = ze) ||
+                          void 0 === n ||
+                          null === (n = n.detectors) ||
+                          void 0 === n ||
+                          null === (n = n.bot_ua_mismatch_suspected) ||
+                          void 0 === n
+                            ? void 0
+                            : n.sampleRate) ?? 1;
+                        e = t >= 1 || Math.random() < t;
+                      }
+                      var n;
+                      e &&
+                        (console.warn(
+                          "[Paywall] MonitoringPaywallCircumvention: bot UA mismatch suspected",
+                        ),
+                        Me("bot_ua_mismatch_suspected", {
+                          user_agent_raw: navigator.userAgent,
+                          bot_family: ft(navigator.userAgent),
+                        }));
+                    }
+                  },
+                  { once: !0 },
+                );
+              })(),
+              Be("barrier_removed") &&
+                document.addEventListener(
+                  "blockForAds",
+                  () => {
+                    !(function (e) {
+                      const t = () => {
+                        const { barrier: e, iframe: t } = ht();
+                        return t ? { barrier: e, iframe: t } : null;
+                      };
+                      if (t()) return void e();
+                      if (
+                        "undefined" == typeof MutationObserver ||
+                        !document.body
+                      )
+                        return;
+                      const o = new MutationObserver(() => {
+                          t() && (o.disconnect(), clearTimeout(n), e());
+                        }),
+                        n = setTimeout(() => o.disconnect(), 2e4);
+                      o.observe(document.body, { childList: !0, subtree: !0 });
+                    })(() => {
+                      setTimeout(() => {
+                        null === vt() &&
+                          (function () {
+                            let e = !1,
+                              t = null;
+                            const o = window.scrollY,
+                              n = (t) => {
+                                e ||
+                                  ((e = !0),
+                                  window.removeEventListener("scroll", i),
+                                  clearInterval(r),
+                                  console.warn(
+                                    "[Paywall] MonitoringPaywallCircumvention: barrier removed",
+                                    { alteracao: t },
+                                  ),
+                                  Me("barrier_removed", { alteracao: t }));
+                              };
+                            function i() {
+                              Math.abs(window.scrollY - o) > 150 &&
+                                null === vt() &&
+                                n("scroll_livre");
+                            }
+                            const r = setInterval(() => {
+                              const e = vt();
+                              e
+                                ? (t ?? (t = Date.now()),
+                                  Date.now() - t >= 4e3 && n(e))
+                                : (t = null);
+                            }, 1e3);
+                            window.addEventListener("scroll", i, {
+                              passive: !0,
+                            });
+                          })();
+                      }, 3e3);
+                    });
+                  },
+                  { once: !0 },
+                ));
+          } catch (e) {
+            console.warn(
+              "[Paywall] MonitoringPaywallCircumvention: falha ao armar detectores",
+              e,
+            );
+          }
+        })(kt.monitoringPaywallCircumvention));
+      const Et = "valor";
+      if (!Et) throw new Error("BRAND environment variable is required");
+      const Lt =
+          String(Et)
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]/g, "")
+            .slice(0, 32) || "unknown",
+        zt = wt[`${Et}BaseConfig`];
+      if (!zt) throw new Error(`Failed to load base config for brand: ${Et}`);
+      const xt = new (class {
+          constructor() {
+            var e, t, o, n, i, r, a, s, l, c, d, u, m;
+            let g =
+              arguments.length > 0 && void 0 !== arguments[0]
+                ? arguments[0]
+                : {};
+            ((this.config = {
+              paywall: {
+                templateType:
+                  (null === (e = g.paywallCustomizations) || void 0 === e
+                    ? void 0
+                    : e.customTemplate) || "default",
+                showNewsletter:
+                  (null === (t = g.paywallCustomizations) || void 0 === t
+                    ? void 0
+                    : t.showNewsletter) || !1,
+                maxFreeArticles:
+                  (null === (o = g.paywallCustomizations) || void 0 === o
+                    ? void 0
+                    : o.maxFreeArticles) || 3,
+                messages:
+                  (null === (n = g.paywallCustomizations) || void 0 === n
+                    ? void 0
+                    : n.messages) || {},
+              },
+              auth: {
+                providers: (null === (i = g.authCustomizations) || void 0 === i
+                  ? void 0
+                  : i.authProviders) || ["globoid"],
+                loginTimeout:
+                  (null === (r = g.authCustomizations) || void 0 === r
+                    ? void 0
+                    : r.loginTimeout) || 5e3,
+                enableSocialLogin:
+                  (null === (a = g.authCustomizations) || void 0 === a
+                    ? void 0
+                    : a.enableSocialLogin) || !1,
+                loginFlow:
+                  (null === (s = g.authCustomizations) || void 0 === s
+                    ? void 0
+                    : s.loginFlow) || "default",
+              },
+              integration: {
+                features:
+                  (null === (l = g.integrationCustomizations) || void 0 === l
+                    ? void 0
+                    : l.features) || {},
+                enableLegacyAPI:
+                  (null === (c = g.integrationCustomizations) || void 0 === c
+                    ? void 0
+                    : c.enableLegacyAPI) || !1,
+                customAnalytics:
+                  (null === (d = g.integrationCustomizations) || void 0 === d
+                    ? void 0
+                    : d.customAnalytics) || null,
+              },
+            }),
+              (this.hooks = {
+                onInit: g.onInit || (async () => {}),
+                customizePianoConfig: g.customizePianoConfig || ((e) => e),
+                onPaywallShow: g.onPaywallShow || (() => {}),
+                onLoginSuccess:
+                  (null === (u = g.authCustomizations) || void 0 === u
+                    ? void 0
+                    : u.onLoginSuccess) || (() => {}),
+                onLoginError:
+                  (null === (m = g.authCustomizations) || void 0 === m
+                    ? void 0
+                    : m.onLoginError) || (() => {}),
+              }),
+              (this.utils = g.utils || {}),
+              (this._raw = g));
+          }
+          validate() {
+            const e = [],
+              t = ["default", "premium", "minimal"];
+            t.includes(this.config.paywall.templateType) ||
+              e.push(
+                `Invalid templateType: "${this.config.paywall.templateType}". Valid: ${t.join(", ")}`,
+              );
+            const o = ["globoid", "google", "facebook"];
+            return (
+              this.config.auth.providers.forEach((t) => {
+                o.includes(t) ||
+                  e.push(
+                    `Invalid auth provider: "${t}". Valid: ${o.join(", ")}`,
+                  );
+              }),
+              ("number" != typeof this.config.paywall.maxFreeArticles ||
+                this.config.paywall.maxFreeArticles < 0) &&
+                e.push(
+                  `maxFreeArticles must be a positive number, got: ${this.config.paywall.maxFreeArticles}`,
+                ),
+              ("number" != typeof this.config.auth.loginTimeout ||
+                this.config.auth.loginTimeout < 1e3) &&
+                e.push(
+                  `loginTimeout must be >= 1000ms, got: ${this.config.auth.loginTimeout}`,
+                ),
+              Object.entries(this.hooks).forEach((t) => {
+                let [o, n] = t;
+                "function" != typeof n &&
+                  e.push(`Hook "${o}" must be a function, got: ${typeof n}`);
+              }),
+              { valid: 0 === e.length, errors: e }
+            );
+          }
+          getSummary() {
+            return {
+              paywall: {
+                templateType: this.config.paywall.templateType,
+                showNewsletter: this.config.paywall.showNewsletter,
+                maxFreeArticles: this.config.paywall.maxFreeArticles,
+                hasMessages:
+                  Object.keys(this.config.paywall.messages).length > 0,
+              },
+              auth: {
+                providers: this.config.auth.providers,
+                enableSocialLogin: this.config.auth.enableSocialLogin,
+              },
+              hooks: {
+                onInit: "function" == typeof this.hooks.onInit,
+                customizePianoConfig:
+                  "function" == typeof this.hooks.customizePianoConfig,
+                onPaywallShow: "function" == typeof this.hooks.onPaywallShow,
+              },
+            };
+          }
+        })(It),
+        Tt = xt.validate();
+      Tt.valid ||
+        We.Ay.consoleError(`[${Lt}] Invalid customizations:`, Tt.errors);
+      const {
+          pianoAid: jt,
+          isSandbox: Dt,
+          pianoScriptUrl: Bt,
+        } = (0, yt.Qy)(zt),
+        Nt = new (class {
+          constructor(e) {
+            (this.validate(e), Object.assign(this, e));
+          }
+          validate(e) {
+            const t = ["name", "displayName", "piano", "api", "urls"];
+            for (const o of t)
+              if (!e[o]) throw new Error(`BrandConfig: ${o} is required`);
+            if (e.multiTenant && !e.tenants)
+              throw new Error(
+                "BrandConfig: tenants required when multiTenant = true",
+              );
+            if (!e.piano.aid)
+              throw new Error("BrandConfig: piano.aid is required");
+            if (!e.piano.scriptUrl)
+              throw new Error("BrandConfig: piano.scriptUrl is required");
+            if (!e.piano.endpoint)
+              throw new Error("BrandConfig: piano.endpoint is required");
+            if (!e.api.relacionamento)
+              throw new Error("BrandConfig: api.relacionamento is required");
+          }
+          isMultiTenant() {
+            return !0 === this.multiTenant;
+          }
+          isValidTenant(e) {
+            return this.isMultiTenant()
+              ? this.tenants.includes(e)
+              : e === this.name;
+          }
+        })({
+          ...zt,
+          piano: {
+            aid: jt,
+            sandbox: Dt,
+            endpoint: "https://buy.piano.io/api/v3",
+            scriptUrl: Bt,
+          },
+          api: {
+            relacionamento: "https://api.infoglobo.com.br/relacionamento/v3",
+            relacionamentoV4: "https://api.infoglobo.com.br/relacionamento/v4",
+          },
+          urls: { dominioPaywall: "https://assinatura.valor.globo.com/" },
+          customizations: xt,
+        });
+      async function Ft() {
+        try {
+          const e = new ct(Et, kt).load();
+          return await et.createAndInit(Et, {
+            ...Nt,
+            products: Ot,
+            brandDomainConfig: e,
+          });
+        } catch (e) {
+          throw (
+            We.Ay.consoleError("[PAYWALL] Failed to start paywall:", e),
+            e
+          );
+        }
+      }
+      Ft();
+    },
+  },
+]);

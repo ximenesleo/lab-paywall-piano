@@ -1,0 +1,10 @@
+# Riscos de segurança: uso interno, fora do git (ver docs/decisoes.md)
+restrito/
+
+node_modules/
+
+# Exportações brutas do coletor antes da revisão de dados pessoais
+*.bruto.json
+
+# Configurações pessoais do Claude Code
+.claude/settings.local.json
