@@ -12,7 +12,7 @@ O front não carrega o Composer. Usa só o Cxense (`cx.cce.js`), em `app/utils/l
 
 ## Proposta de solução (ainda não validada)
 
-Componentes: SDK web, motor de decisão, medidor, templates em CDN, painel, testes A/B e métricas. O mais difícil é o painel.
+Componentes: SDK web, motor de decisão, medidor, templates em CDN, painel, testes A/B e métricas. O mais difícil é o painel. O desenho completo, com diagramas e contratos, está em `arquitetura.md`.
 
 Diretrizes sugeridas:
 - Motor multimarca desde o início, com a marca como parâmetro
