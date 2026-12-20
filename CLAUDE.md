@@ -35,6 +35,7 @@ Engenharia reversa da integração atual com o Piano Composer (paywall, mobiliá
 | `docs/piano.md` | Endpoints, formato do `execute`, tipos de evento, conta do O Globo |
 | `docs/coletas/` | Observações por cenário (deslogado, logado, ex-assinante, autorizado…) |
 | `docs/solucao.md` | Proposta de solução e restrições |
+| `docs/arquitetura.md` | System design da solução da casa: admin, publicações, serviço de decisão, SDK, métricas |
 | `docs/etapas/` | Especificação de cada etapa da POC |
 | `evidencias/` | Respostas do Piano e registros do coletor, sem dado pessoal (ver `evidencias/README.md`) |
 | `fontes/tiny/<data>/<marca>/` | Cópias formatadas do tiny.js + `SHA1SUMS` |
