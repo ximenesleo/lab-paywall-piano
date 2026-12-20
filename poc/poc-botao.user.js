@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POC Botão Assine (sem Piano)
-// @description  Exibe o botão "Assine" do O Globo com motor, medidor e métricas próprios, sem depender do Piano nem do tiny
-// @version      0.4.3
+// @description  POC da solução da casa: experiências publicadas (botão "Assine", barreira do conteúdo poroso), motor, medidores e métricas próprios, sem depender do Piano nem do tiny
+// @version      0.5.0
 // @match        https://oglobo.globo.com/*
 // @run-at       document-idle
 // @grant        none
@@ -59,11 +59,15 @@
     mobiliarioChamadaDeCapa: "Chamada de Capa"
   };
   function acaoExibicao(container, tipoMobiliario) {
-    return `Exibicao Mobiliario ${NOME_CONTAINER[container]} ${TIPOS_MOBILIARIO[tipoMobiliario] || "Venda"}`;
+    const tipo = TIPOS_MOBILIARIO[tipoMobiliario] || "Venda";
+    if (container === "barreiraJornada") return `Exibicao Barreira ${tipo}`;
+    return `Exibicao Mobiliario ${NOME_CONTAINER[container]} ${tipo}`;
   }
   function acaoClique(container, tipoMobiliario) {
+    const tipo = TIPOS_MOBILIARIO[tipoMobiliario] || "Venda";
+    if (container === "barreiraJornada") return `Clique Barreira ${tipo}`;
     const nome = container === "mobiliarioBotao" ? "Botao" : NOME_CONTAINER[container];
-    return `Clique Mobiliario ${nome} ${TIPOS_MOBILIARIO[tipoMobiliario] || "Venda"}`;
+    return `Clique Mobiliario ${nome} ${tipo}`;
   }
   function criarMetricas({ enviar, dataLayer, log = () => {
   }, aoRegistrar = () => {
@@ -71,10 +75,17 @@
     const eventos = [];
     return {
       eventos,
-      registrar(acao, rotulo) {
+      /**
+       * @param {string} acao   eventoGAAcao
+       * @param {string} rotulo eventoGARotulo
+       * @param {{experiencia?: string, versao?: number, execucaoId?: string|null}} [origem]
+       *   dados da execução (base do equivalente ao logExecutionStats); ficam no registro, não vão ao GA
+       */
+      registrar(acao, rotulo, origem = {}) {
         const ev = { event: "EventoGAPiano", eventoGACategoria: "Piano", eventoGAAcao: acao, eventoGARotulo: rotulo };
         const enviado = enviar();
-        eventos.push({ ...ev, enviado, em: (/* @__PURE__ */ new Date()).toISOString() });
+        const execucao = { experiencia: origem.experiencia ?? null, versao: origem.versao ?? null, execucaoId: origem.execucaoId ?? null };
+        eventos.push({ ...ev, execucao, enviado, em: (/* @__PURE__ */ new Date()).toISOString() });
         if (enviado) dataLayer().push(ev);
         log(`GA ${enviado ? "enviado" : "simulado"}: ${acao}`, ev);
         aoRegistrar();
@@ -82,8 +93,31 @@
     };
   }
 
-  // src/renderizadores/botao-assine.js
+  // src/renderizadores/barreira.js
   var CSS = `
+  :host { all: initial; position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; }
+  .fundo { position: fixed; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.95) 45%); pointer-events: none; }
+  .painel {
+    position: relative; box-sizing: border-box; margin: 0 auto; max-width: 720px;
+    background: #fff; border-top: 4px solid #FFC700; box-shadow: 0 -4px 24px rgba(0,0,0,.15);
+    font-family: 'Open Sans', Arial, sans-serif; color: #111; text-align: center; padding: 28px 24px 32px;
+  }
+  .mobi.painel { padding: 20px 16px 24px; }
+  h2 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; font-weight: 700; }
+  .mobi h2 { font-size: 18px; }
+  p { font-size: 15px; line-height: 1.4; margin: 0 0 18px; color: #333; }
+  button {
+    font: inherit; font-weight: 700; font-size: 16px; color: #000; background: #FFC700;
+    border: 0; border-radius: 5px; padding: 12px 32px; cursor: pointer;
+  }
+`;
+  function renderizarBarreira(raiz, { dispositivo, aoClicar }) {
+    raiz.innerHTML = `<style>${CSS}</style><div class="fundo"></div><div class="painel ${dispositivo}" role="dialog" aria-modal="true" aria-labelledby="poc-barreira-titulo"><h2 id="poc-barreira-titulo">Você leu as 3 matérias gratuitas de hoje</h2><p>Assine O Globo para continuar lendo sem limites.</p><button type="button">Assine por R$1,90/mês</button></div>`;
+    raiz.querySelector("button").addEventListener("click", aoClicar);
+  }
+
+  // src/renderizadores/botao-assine.js
+  var CSS2 = `
   :host { all: initial; display: flex; align-items: center; height: max-content; z-index: 10; flex-shrink: 0; width: max-content; }
   button {
     font-family: 'Open Sans', Arial, sans-serif; font-weight: 600; color: #000;
@@ -97,21 +131,38 @@
   .pequeno { font-size: 10px; font-weight: 400; }
 `;
   function renderizarBotaoAssine(raiz, { dispositivo, aoClicar }) {
-    raiz.innerHTML = `<style>${CSS}</style>` + (dispositivo === "mobi" ? '<button class="mobi" type="button">Assine</button>' : '<button class="desk" type="button">Assine por <span class="pequeno">R$</span>1,90<span class="pequeno">/mês</span></button>');
+    raiz.innerHTML = `<style>${CSS2}</style>` + (dispositivo === "mobi" ? '<button class="mobi" type="button">Assine</button>' : '<button class="desk" type="button">Assine por <span class="pequeno">R$</span>1,90<span class="pequeno">/mês</span></button>');
     raiz.querySelector("button").addEventListener("click", aoClicar);
   }
 
   // src/aplicador.js
   var CONTAINERS = {
-    mobiliarioBotao: { pai: "#custom_subscribe_button", classe: "poc-mobiliarioBotao" }
+    mobiliarioBotao: { pai: "#custom_subscribe_button", classe: "poc-mobiliarioBotao" },
+    barreiraJornada: { pai: "body", classe: "poc-barreiraJornada", bloqueia: true }
   };
   var TEMPLATES = {
-    botaoAssine: renderizarBotaoAssine
+    botaoAssine: renderizarBotaoAssine,
+    barreira: renderizarBarreira
   };
+  var SELETOR_PARAGRAFOS = "#mc-article-body .content-text";
   function montarDestino(urlOferta, rotulo, urlAtual) {
     const destino = new URL(urlOferta + encodeURIComponent(rotulo));
     destino.searchParams.set("url_retorno", urlAtual);
     return destino.href;
+  }
+  function sinalizarPublicidade(doc, comBarreira, origem = "decisao_poc") {
+    const win = doc.defaultView;
+    win.hasPaywall = comBarreira;
+    doc.dispatchEvent(comBarreira ? new win.CustomEvent("blockForAds") : new win.CustomEvent("clearForAds", { detail: { origem } }));
+  }
+  function bloquearConteudo(doc) {
+    const paragrafos = [...doc.querySelectorAll(SELETOR_PARAGRAFOS)];
+    for (const p of paragrafos.slice(1)) {
+      p.setAttribute("data-poc-oculto", "");
+      p.style.setProperty("display", "none", "important");
+    }
+    doc.documentElement.style.setProperty("overflow", "hidden", "important");
+    return paragrafos.length;
   }
   async function aplicarAcao(acao, { doc, ctx, config, metricas, navegar, log = () => {
   } }) {
@@ -125,17 +176,23 @@
     const rotulo = montarRotulo(ctx, acao.container, acao.respostas.rotuloGa);
     const box = doc.createElement("div");
     box.className = container.classe;
+    box.dataset.experiencia = acao.experiencia ?? "";
     renderizar(box.attachShadow({ mode: "open" }), {
       dispositivo: ctx.dispositivo,
       aoClicar() {
-        metricas.registrar(acaoClique(acao.container, acao.tipoMobiliario), rotulo);
+        metricas.registrar(acaoClique(acao.container, acao.tipoMobiliario), rotulo, acao);
         const destino = montarDestino(config().urlOferta, rotulo, ctx.url);
         log(`clique: ${config().navegar ? "indo para" : "navegação desligada,"} ${destino}`);
         if (config().navegar) setTimeout(() => navegar(destino), 300);
       }
     });
     pai.appendChild(box);
-    metricas.registrar(acaoExibicao(acao.container, acao.tipoMobiliario), rotulo);
+    if (container.bloqueia) {
+      const n = bloquearConteudo(doc);
+      log(`barreira: ${n ? `${n - 1} parágrafo(s) escondido(s)` : "nenhum parágrafo de matéria encontrado"}; rolagem travada`);
+      sinalizarPublicidade(doc, true);
+    }
+    metricas.registrar(acaoExibicao(acao.container, acao.tipoMobiliario), rotulo, acao);
     doc.dispatchEvent(
       new doc.defaultView.CustomEvent("mobiliario:display", { detail: { templateType: acao.container, origem: "poc" } })
     );
@@ -254,15 +311,11 @@
   // src/configuracao.js
   var CHAVE_CONFIG = "poc_botao_config";
   var PADRAO = Object.freeze({
-    // Regra de exibição: o botão aparece quando a contagem do dia fica entre os limites.
-    // 1 e null = sempre aparece.
-    exibirAPartirDe: 1,
-    exibirAte: null,
-    atrasoMs: 3e3,
-    // timer observado na experiência EXG8E6EYZ2JG
-    // Dados que hoje vêm do setResponseVariable do painel do Piano.
-    rotuloGa: "semcookie_dm_pd_jantiga",
-    tipo: "venda",
+    // Substitui a publicação embutida (publicacao.json) por outra, para testar regras sem rebuild.
+    // null = usa a embutida. Veja pocBotao.publicacao().
+    publicacao: null,
+    // Depuração: força o atraso de todas as ações. null = usa o atrasoMs de cada ação publicada.
+    atrasoMs: null,
     urlOferta: "https://ofertasglobo14.oglobo.globo.com/?campanha=sim&interno_origem=siteoglobo&interno_midia=display&interno_campanha=",
     // Segurança da POC: por padrão não envia nada ao GA de produção.
     enviarGA: false,
@@ -314,6 +367,16 @@
     const toque = "ontouchstart" in win || win.navigator.maxTouchPoints > 0;
     return toque && win.matchMedia("(max-width: 768px)").matches;
   }
+  function variaveisDoContexto(ctx) {
+    return {
+      tipoConteudoPiano: ctx.tipoConteudo,
+      conteudoExclusivo: ctx.conteudoExclusivo,
+      nomeEditoriaPiano: ctx.editoria,
+      dispositivo: ctx.dispositivo,
+      logado: ctx.logado,
+      autorizado: ctx.autorizado
+    };
+  }
   function coletarContexto(win) {
     const exclusivo = win.conteudoExclusivo === true || win.conteudoExclusivo === "true";
     return {
@@ -345,14 +408,20 @@
       nao_autorizado: "não autorizado",
       erro: "não confirmada"
     }[estado.autorizacao.status];
+    const situacao = { atendida: "✓", nao_atendida: "✗", nao_avaliada: "–" };
+    const experiencias = estado.decisao.avaliacao.map(
+      (a) => `  ${situacao[a.situacao]} ${a.experiencia}${a.parou ? " (parar)" : ""}${a.situacao === "nao_atendida" ? ": " + a.motivos.join("; ") : ""}`
+    );
+    const ctx = estado.ctx;
     return [
-      "POC botão (sem Piano)",
+      "POC editora (sem Piano)",
       `Piano/tiny: ${p.ativo ? "ATIVO ⚠" + (p.tinyGlobal ? " tiny" : "") + (p.sdkGlobal ? " sdk" : "") : "não executou ✓"}` + (p.urls.length ? ` (${p.urls.length} tentativa(s) de carga)` : ""),
+      `publicação: ${estado.publicacao.marca} v${estado.publicacao.versao}${estado.publicacao.propria ? " (config local)" : ""}`,
       `autorização: ${autorizacao}`,
-      `pageviews hoje: ${estado.medidor.views} (total ${estado.medidor.total})`,
-      `contexto: ${estado.ctx.tipoConteudo || "?"} | ${estado.ctx.logado ? "logado" : "deslogado"} | ${estado.ctx.dispositivo}`,
-      `decisão: ${estado.decisao.acoes.length ? "exibir botão" : "não exibir"} (${estado.decisao.motivo})`,
-      estado.exibido ? "botão exibido ✓" : "",
+      `medidores hoje: ${Object.entries(estado.medidores).map(([id, n]) => `${id}=${n}${estado.contou.includes(id) ? "" : " (não contou)"}`).join(", ")}`,
+      `contexto: ${ctx.tipoConteudo || "?"}${ctx.conteudoExclusivo ? " exclusivo" : ""} | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.dispositivo}`,
+      experiencias.length ? "experiências:\n" + experiencias.join("\n") : `decisão: ${estado.decisao.motivo}`,
+      estado.exibidos.length ? `exibido: ${estado.exibidos.join(", ")} ✓` : "",
       estado.erro ? "erro: " + estado.erro : "",
       `GA: ${eventos.length} evento(s)${cfg.enviarGA ? "" : " simulado(s)"}`
     ].filter(Boolean).join("\n");
@@ -404,8 +473,92 @@
     };
   }
 
+  // src/motor.js
+  var OPERADORES = {
+    "=": (atual, valor) => atual === valor,
+    "!=": (atual, valor) => atual !== valor,
+    ">=": (atual, valor) => typeof atual === "number" && atual >= valor,
+    "<=": (atual, valor) => typeof atual === "number" && atual <= valor,
+    em: (atual, valor) => Array.isArray(valor) && valor.includes(atual)
+  };
+  var TIPOS = { texto: "string", booleano: "boolean", numero: "number" };
+  function confereTipo(tipo, valor, op) {
+    const esperado = TIPOS[tipo];
+    if (!esperado) return false;
+    if (op === "em") return Array.isArray(valor) && valor.every((v) => typeof v === esperado);
+    return typeof valor === esperado;
+  }
+  function validarPublicacao(pub) {
+    const erros = [];
+    if (!pub || typeof pub !== "object") return ["publicação ausente"];
+    const variaveis = pub.variaveis || {};
+    const medidores = pub.medidores || {};
+    const validarCondicao = (c, onde) => {
+      if (!OPERADORES[c.op]) erros.push(`${onde}: operador desconhecido "${c.op}"`);
+      if ("variavel" in c) {
+        const def = variaveis[c.variavel];
+        if (!def) erros.push(`${onde}: variável fora do catálogo "${c.variavel}"`);
+        else if (OPERADORES[c.op] && !confereTipo(def.tipo, c.valor, c.op))
+          erros.push(`${onde}: valor de "${c.variavel}" não é do tipo ${def.tipo}`);
+      } else if ("medidor" in c) {
+        if (!medidores[c.medidor]) erros.push(`${onde}: medidor desconhecido "${c.medidor}"`);
+        else if (typeof c.valor !== "number") erros.push(`${onde}: valor do medidor "${c.medidor}" não é número`);
+      } else {
+        erros.push(`${onde}: condição sem "variavel" nem "medidor"`);
+      }
+    };
+    for (const [id, m] of Object.entries(medidores)) {
+      if (m.janela !== "dia") erros.push(`medidor ${id}: janela "${m.janela}" não suportada`);
+      for (const c of m.conta || []) {
+        if ("medidor" in c) erros.push(`medidor ${id}: a contagem não pode depender de outro medidor`);
+        else validarCondicao(c, `medidor ${id}`);
+      }
+    }
+    const ids = /* @__PURE__ */ new Set();
+    for (const exp of pub.experiencias || []) {
+      if (ids.has(exp.id)) erros.push(`experiência repetida "${exp.id}"`);
+      ids.add(exp.id);
+      for (const c of exp.condicoes || []) validarCondicao(c, `experiência ${exp.id}`);
+    }
+    return erros;
+  }
+  function avaliarCondicao(c, entrada) {
+    const operador = OPERADORES[c.op];
+    if (!operador) return `operador desconhecido: ${c.op}`;
+    const nome = "medidor" in c ? `medidor ${c.medidor}` : c.variavel;
+    const atual = "medidor" in c ? entrada.medidores?.[c.medidor] : entrada.variaveis?.[c.variavel];
+    if (operador(atual, c.valor)) return null;
+    return `${nome} ${JSON.stringify(atual ?? null)} não ${c.op} ${JSON.stringify(c.valor)}`;
+  }
+  function avaliarCondicoes(condicoes, entrada) {
+    return (condicoes || []).map((c) => avaliarCondicao(c, entrada)).filter(Boolean);
+  }
+  function decidir(pub, entrada, { execucaoId = null } = {}) {
+    const erros = validarPublicacao(pub);
+    if (erros.length) {
+      return { acoes: [], avaliacao: [], motivo: `publicação inválida: ${erros.join("; ")}`, erros, versao: pub?.versao ?? null, execucaoId };
+    }
+    const acoes = [];
+    const avaliacao = [];
+    let paradaPor = null;
+    for (const exp of pub.experiencias) {
+      if (paradaPor) {
+        avaliacao.push({ experiencia: exp.id, situacao: "nao_avaliada", motivos: [`parada por ${paradaPor}`] });
+        continue;
+      }
+      const motivos = avaliarCondicoes(exp.condicoes, entrada);
+      const atendida = motivos.length === 0;
+      avaliacao.push({ experiencia: exp.id, situacao: atendida ? "atendida" : "nao_atendida", motivos, parou: atendida && Boolean(exp.parar) });
+      if (!atendida) continue;
+      for (const acao of exp.acoes || []) acoes.push({ ...acao, experiencia: exp.id, versao: pub.versao, execucaoId });
+      if (exp.parar) paradaPor = exp.id;
+    }
+    const motivo = avaliacao.map((a) => `${a.experiencia}: ${a.situacao === "atendida" ? "atendida" + (a.parou ? " (parar)" : "") : a.motivos.join("; ")}`).join(" | ");
+    return { acoes, avaliacao, motivo, erros: [], versao: pub.versao, execucaoId };
+  }
+
   // src/medidor.js
-  var CHAVE_MEDIDOR = "poc_medidor_v1";
+  var CHAVE_MEDIDORES = "poc_medidores_v1";
   function diaLocal(data) {
     const p = (n) => String(n).padStart(2, "0");
     return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}`;
@@ -418,56 +571,112 @@
       total: (anterior?.total || 0) + 1
     };
   }
-  function criarMedidor(armazenamento, agora = () => /* @__PURE__ */ new Date()) {
+  function viewsDoDia(estado, data) {
+    return estado?.dia === diaLocal(data) ? estado.views || 0 : 0;
+  }
+  function contarMedidores(definicoes, anteriores, variaveis, data) {
+    const estado = { ...anteriores || {} };
+    const contagens = {};
+    const contou = [];
+    for (const [id, def] of Object.entries(definicoes || {})) {
+      if (avaliarCondicoes(def.conta, { variaveis }).length === 0) {
+        estado[id] = somarPageview(estado[id], data);
+        contou.push(id);
+      }
+      contagens[id] = viewsDoDia(estado[id], data);
+    }
+    return { estado, contagens, contou };
+  }
+  function criarMedidores(armazenamento, agora = () => /* @__PURE__ */ new Date()) {
     return {
-      contarPageview() {
-        const novo = somarPageview(armazenamento.ler(CHAVE_MEDIDOR, null), agora());
-        armazenamento.gravar(CHAVE_MEDIDOR, novo);
-        return novo;
+      contar(definicoes, variaveis) {
+        const r = contarMedidores(definicoes, armazenamento.ler(CHAVE_MEDIDORES, {}), variaveis, agora());
+        armazenamento.gravar(CHAVE_MEDIDORES, r.estado);
+        return r;
       },
       zerar() {
-        armazenamento.remover(CHAVE_MEDIDOR);
+        armazenamento.remover(CHAVE_MEDIDORES);
       }
     };
   }
 
-  // src/motor.js
-  var CONDICOES = {
-    autorizado: (v, ctx) => ctx.autorizado === v ? null : `autorizado ${ctx.autorizado} != ${v}`,
-    viewsMin: (v, _ctx, med) => med.views >= v ? null : `views ${med.views} < ${v}`,
-    viewsMax: (v, _ctx, med) => v == null || med.views <= v ? null : `views ${med.views} > ${v}`
-  };
-  function decidir(contexto, medidor, regras) {
-    const avaliacao = regras.map((regra) => {
-      const motivos = Object.entries(regra.condicoes).map(([nome, valor]) => {
-        const condicao = CONDICOES[nome];
-        if (!condicao) return `condição desconhecida: ${nome}`;
-        return condicao(valor, contexto, medidor);
-      }).filter(Boolean);
-      return { regra: regra.id, atendida: motivos.length === 0, motivos };
-    });
-    const acoes = regras.filter((_, i) => avaliacao[i].atendida).map((r) => r.acao);
-    const motivo = avaliacao.map((a) => `${a.regra}: ${a.atendida ? "regra atendida" : a.motivos.join("; ")}`).join(" | ");
-    return { acoes, avaliacao, motivo };
-  }
-  function regrasDaConfiguracao(cfg) {
-    return [
+  // src/publicacao.json
+  var publicacao_default = {
+    marca: "oglobo",
+    versao: 1,
+    variaveis: {
+      tipoConteudoPiano: { tipo: "texto", fonte: "pagina" },
+      conteudoExclusivo: { tipo: "booleano", fonte: "pagina" },
+      nomeEditoriaPiano: { tipo: "texto", fonte: "pagina" },
+      dispositivo: { tipo: "texto", fonte: "navegador" },
+      logado: { tipo: "booleano", fonte: "cookie" },
+      autorizado: { tipo: "booleano", fonte: "barramento" }
+    },
+    medidores: {
+      pageviews_diario: { janela: "dia", conta: [] },
+      porosas_diario: {
+        janela: "dia",
+        conta: [
+          { variavel: "tipoConteudoPiano", op: "=", valor: "materia" },
+          { variavel: "conteudoExclusivo", op: "=", valor: false }
+        ]
+      }
+    },
+    experiencias: [
+      {
+        id: "assinante-sem-intervencao",
+        nome: "Assinante não vê barreira nem mobiliário",
+        condicoes: [{ variavel: "autorizado", op: "=", valor: true }],
+        acoes: [],
+        parar: true
+      },
+      {
+        id: "barreira-poroso",
+        nome: "Conteúdo poroso: 3 matérias livres por dia, barreira a partir da 4ª",
+        condicoes: [
+          { variavel: "autorizado", op: "=", valor: false },
+          { variavel: "tipoConteudoPiano", op: "=", valor: "materia" },
+          { variavel: "conteudoExclusivo", op: "=", valor: false },
+          { medidor: "porosas_diario", op: ">=", valor: 4 }
+        ],
+        acoes: [
+          {
+            tipo: "exibirTemplate",
+            template: "barreira",
+            container: "barreiraJornada",
+            atrasoMs: 0,
+            respostas: { template: "barreiraJornada", acaoGa: "", rotuloGa: "semcookie_dm_pd_jantiga" },
+            tipoMobiliario: "venda"
+          }
+        ],
+        parar: true
+      },
       {
         id: "botao-assine",
-        condicoes: { autorizado: false, viewsMin: cfg.exibirAPartirDe, viewsMax: cfg.exibirAte },
-        acao: {
-          tipo: "exibirTemplate",
-          template: "botaoAssine",
-          container: "mobiliarioBotao",
-          atrasoMs: cfg.atrasoMs,
-          respostas: { template: "mobiliarioBotao", acaoGa: "", rotuloGa: cfg.rotuloGa },
-          tipoMobiliario: cfg.tipo
-        }
+        nome: "Botão Assine no topo para quem não é assinante",
+        condicoes: [
+          { variavel: "autorizado", op: "=", valor: false },
+          { medidor: "pageviews_diario", op: ">=", valor: 1 }
+        ],
+        acoes: [
+          {
+            tipo: "exibirTemplate",
+            template: "botaoAssine",
+            container: "mobiliarioBotao",
+            atrasoMs: 3e3,
+            respostas: { template: "mobiliarioBotao", acaoGa: "", rotuloGa: "semcookie_dm_pd_jantiga" },
+            tipoMobiliario: "venda"
+          }
+        ],
+        parar: false
       }
-    ];
-  }
+    ]
+  };
 
   // src/main.js
+  function novoExecucaoId(win) {
+    return win.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
   function iniciar(win) {
     if (win.pocBotao) return win.pocBotao;
     const doc = win.document;
@@ -475,17 +684,20 @@
     const inicioMs = Date.now();
     const armazenamento = criarArmazenamento(win.localStorage);
     const configuracao = criarConfiguracao(armazenamento);
-    const medidorStore = criarMedidor(armazenamento);
+    const medidoresStore = criarMedidores(armazenamento);
     const painel = criarPainel(doc);
+    const publicacao = configuracao.get().publicacao ?? publicacao_default;
     const ctx = coletarContexto(win);
-    const medidor = medidorStore.contarPageview();
+    const medidores = medidoresStore.contar(publicacao.medidores, variaveisDoContexto(ctx));
     const estado = {
       ctx,
-      medidor,
-      decisao: { acoes: [], avaliacao: [], motivo: "aguardando autorização" },
+      publicacao: { marca: publicacao.marca, versao: publicacao.versao, propria: publicacao !== publicacao_default },
+      medidores: medidores.contagens,
+      contou: medidores.contou,
+      decisao: { acoes: [], avaliacao: [], motivo: "aguardando autorização", erros: [], versao: publicacao.versao, execucaoId: null },
       autorizacao: { status: "pendente", autorizado: null, motivo: "" },
       piano: detectarPiano(win),
-      exibido: false,
+      exibidos: [],
       erro: null
     };
     const atualizarPainel = () => painel.atualizar(textoPainel(estado, metricas.eventos, configuracao.get()), configuracao.get().mostrarPainel);
@@ -497,13 +709,22 @@
     });
     if (estado.piano.ativo) log.aviso("Piano/tiny parece ativo nesta página", estado.piano);
     const aplicarDecisao = () => {
-      estado.decisao = decidir(ctx, medidor, regrasDaConfiguracao(configuracao.get()));
+      const entrada = { variaveis: variaveisDoContexto(ctx), medidores: medidores.contagens };
+      estado.decisao = decidir(publicacao, entrada, { execucaoId: novoExecucaoId(win) });
+      const { acoes } = estado.decisao;
+      if (estado.decisao.erros.length) {
+        estado.erro = `publicação inválida (${estado.decisao.erros.length} erro(s))`;
+        log.erro(estado.decisao.motivo);
+      }
       log.info(
-        `decisão: ${estado.decisao.acoes.length ? estado.decisao.acoes.map((a) => a.template).join(", ") : "nenhuma ação"} | pageview ${medidor.views} do dia | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.tipoConteudo ?? "?"}`,
-        { contexto: ctx, medidor, decisao: estado.decisao, autorizacao: estado.autorizacao }
+        `decisão v${publicacao.versao}: ${acoes.length ? acoes.map((a) => `${a.template} (${a.experiencia})`).join(", ") : "nenhuma ação"} | ${Object.entries(medidores.contagens).map(([id, n]) => `${id}=${n}`).join(" ")} | ${ctx.logado ? "logado" : "deslogado"} | ${ctx.tipoConteudo ?? "?"}`,
+        { entrada, decisao: estado.decisao, autorizacao: estado.autorizacao }
       );
-      for (const acao of estado.decisao.acoes) {
-        const atrasoRestante = Math.max(0, acao.atrasoMs - (Date.now() - inicioMs));
+      if (!acoes.some((a) => CONTAINERS[a.container]?.bloqueia)) sinalizarPublicidade(doc, false);
+      const atrasoForcado = configuracao.get().atrasoMs;
+      for (const acao of acoes) {
+        const atraso = atrasoForcado ?? acao.atrasoMs ?? 0;
+        const atrasoRestante = Math.max(0, atraso - (Date.now() - inicioMs));
         setTimeout(async () => {
           const r = await aplicarAcao(acao, {
             doc,
@@ -513,7 +734,7 @@
             navegar: (url) => win.location.href = url,
             log: log.info
           });
-          if (r.ok) estado.exibido = true;
+          if (r.ok) estado.exibidos.push(acao.template);
           else {
             estado.erro = r.erro;
             log.erro(`não aplicou ${acao.template}: ${r.erro}`);
@@ -551,8 +772,9 @@
       } catch (error) {
         estado.autorizacao.status = "erro";
         estado.erro = error instanceof Error ? error.message : "falha desconhecida no Barramento";
-        estado.decisao = { acoes: [], avaliacao: [], motivo: "autorização não confirmada; botão omitido" };
-        log.erro(`Barramento indisponível; botão omitido: ${estado.erro}`);
+        estado.decisao = { ...estado.decisao, motivo: "autorização não confirmada; nada exibido" };
+        sinalizarPublicidade(doc, false, "fail_open");
+        log.erro(`Barramento indisponível; nada exibido: ${estado.erro}`);
         atualizarPainel();
       }
     };
@@ -560,14 +782,17 @@
       estado.piano = detectarPiano(win);
       atualizarPainel();
     }, 6e3);
+    const zerarMedidores = () => {
+      medidoresStore.zerar();
+      return "medidores zerados; recarregue a página";
+    };
     win.pocBotao = {
       estado: () => JSON.parse(JSON.stringify({ ...estado, eventos: metricas.eventos })),
+      publicacao: () => JSON.parse(JSON.stringify(publicacao)),
       config: (novo) => novo ? configuracao.alterar(novo) : configuracao.get(),
       resetConfig: () => configuracao.restaurar(),
-      zerarMedidor() {
-        medidorStore.zerar();
-        return "medidor zerado; recarregue a página";
-      }
+      zerarMedidores,
+      zerarMedidor: zerarMedidores
     };
     void resolverAutorizacao();
     return win.pocBotao;

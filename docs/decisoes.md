@@ -2,6 +2,15 @@
 
 Decisões já tomadas. Não reabrir sem falar com o responsável pelo projeto. Mais recente primeiro.
 
+## 19/12/2026: duas experiências validam o mecanismo
+
+As experiências reais do painel não são relevantes para a POC, por enquanto. O objetivo é reproduzir o mecanismo: configuração publicada → variáveis → motor → ações → métricas. Duas experiências validam isso:
+
+1. **Conteúdo poroso:** `tipoConteudoPiano = materia` e `conteudoExclusivo = false`. Os 3 primeiros pageviews porosos do dia são livres; do 4º em diante, aparece a **barreira**. O medidor conta só matérias porosas, com janela diária.
+2. **Assinante** (autorizado pelo Barramento): não vê barreira nem mobiliário.
+
+As regras passam a ser dados (JSON no formato do que o admin publicaria), com catálogo de variáveis, medidores e experiências em ordem. As custom variables mantêm os nomes do Piano. Especificação: `etapas/etapa-3-experiencias.md`. O LTS continua fora.
+
 ## 18/12/2026: tentar novamente uma vez após falha de rede
 
 Após o `NetworkError` observado no primeiro pageview após autenticação, fazer uma nova tentativa após 500 ms, somente para falha de rede. O prazo total continua limitado a 15 s. Não repetir respostas HTTP de erro nem respostas válidas com `autorizado=false`; se a segunda tentativa falhar, manter fail-closed. Esta decisão substitui a decisão anterior de não fazer retry.

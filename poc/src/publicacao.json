@@ -1,0 +1,71 @@
+{
+  "marca": "oglobo",
+  "versao": 1,
+  "variaveis": {
+    "tipoConteudoPiano": { "tipo": "texto", "fonte": "pagina" },
+    "conteudoExclusivo": { "tipo": "booleano", "fonte": "pagina" },
+    "nomeEditoriaPiano": { "tipo": "texto", "fonte": "pagina" },
+    "dispositivo": { "tipo": "texto", "fonte": "navegador" },
+    "logado": { "tipo": "booleano", "fonte": "cookie" },
+    "autorizado": { "tipo": "booleano", "fonte": "barramento" }
+  },
+  "medidores": {
+    "pageviews_diario": { "janela": "dia", "conta": [] },
+    "porosas_diario": {
+      "janela": "dia",
+      "conta": [
+        { "variavel": "tipoConteudoPiano", "op": "=", "valor": "materia" },
+        { "variavel": "conteudoExclusivo", "op": "=", "valor": false }
+      ]
+    }
+  },
+  "experiencias": [
+    {
+      "id": "assinante-sem-intervencao",
+      "nome": "Assinante não vê barreira nem mobiliário",
+      "condicoes": [{ "variavel": "autorizado", "op": "=", "valor": true }],
+      "acoes": [],
+      "parar": true
+    },
+    {
+      "id": "barreira-poroso",
+      "nome": "Conteúdo poroso: 3 matérias livres por dia, barreira a partir da 4ª",
+      "condicoes": [
+        { "variavel": "autorizado", "op": "=", "valor": false },
+        { "variavel": "tipoConteudoPiano", "op": "=", "valor": "materia" },
+        { "variavel": "conteudoExclusivo", "op": "=", "valor": false },
+        { "medidor": "porosas_diario", "op": ">=", "valor": 4 }
+      ],
+      "acoes": [
+        {
+          "tipo": "exibirTemplate",
+          "template": "barreira",
+          "container": "barreiraJornada",
+          "atrasoMs": 0,
+          "respostas": { "template": "barreiraJornada", "acaoGa": "", "rotuloGa": "semcookie_dm_pd_jantiga" },
+          "tipoMobiliario": "venda"
+        }
+      ],
+      "parar": true
+    },
+    {
+      "id": "botao-assine",
+      "nome": "Botão Assine no topo para quem não é assinante",
+      "condicoes": [
+        { "variavel": "autorizado", "op": "=", "valor": false },
+        { "medidor": "pageviews_diario", "op": ">=", "valor": 1 }
+      ],
+      "acoes": [
+        {
+          "tipo": "exibirTemplate",
+          "template": "botaoAssine",
+          "container": "mobiliarioBotao",
+          "atrasoMs": 3000,
+          "respostas": { "template": "mobiliarioBotao", "acaoGa": "", "rotuloGa": "semcookie_dm_pd_jantiga" },
+          "tipoMobiliario": "venda"
+        }
+      ],
+      "parar": false
+    }
+  ]
+}

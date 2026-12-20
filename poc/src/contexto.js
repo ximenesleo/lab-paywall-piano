@@ -48,6 +48,22 @@ export function ehMobile(win) {
   return toque && win.matchMedia('(max-width: 768px)').matches
 }
 
+/**
+ * Variáveis que o motor enxerga, com os nomes das custom variables do Piano (catálogo da publicação).
+ * Só entra aqui o que a publicação pode citar; o resto do contexto é de uso interno (rótulo de GA, URL).
+ * @param {Contexto} ctx
+ */
+export function variaveisDoContexto(ctx) {
+  return {
+    tipoConteudoPiano: ctx.tipoConteudo,
+    conteudoExclusivo: ctx.conteudoExclusivo,
+    nomeEditoriaPiano: ctx.editoria,
+    dispositivo: ctx.dispositivo,
+    logado: ctx.logado,
+    autorizado: ctx.autorizado,
+  }
+}
+
 /** @returns {Contexto} */
 export function coletarContexto(win) {
   const exclusivo = win.conteudoExclusivo === true || win.conteudoExclusivo === 'true'

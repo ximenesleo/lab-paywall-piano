@@ -10,7 +10,7 @@ const { version } = JSON.parse(readFileSync(join(aqui, 'package.json'), 'utf8'))
 
 const cabecalho = `// ==UserScript==
 // @name         POC Botão Assine (sem Piano)
-// @description  Exibe o botão "Assine" do O Globo com motor, medidor e métricas próprios, sem depender do Piano nem do tiny
+// @description  POC da solução da casa: experiências publicadas (botão "Assine", barreira do conteúdo poroso), motor, medidores e métricas próprios, sem depender do Piano nem do tiny
 // @version      ${version}
 // @match        https://oglobo.globo.com/*
 // @run-at       document-idle

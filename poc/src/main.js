@@ -1,16 +1,21 @@
 // Ponto de entrada da POC no navegador: monta as peças e expõe window.pocBotao.
-// Fluxo: contexto + medidor -> motor -> aplicador (template + métricas).
+// Fluxo: publicação + contexto + medidores -> motor -> aplicador (templates, publicidade, métricas).
 
-import { aplicarAcao } from './aplicador.js'
+import { aplicarAcao, CONTAINERS, sinalizarPublicidade } from './aplicador.js'
 import { consultarAutorizacao } from './autorizacao.js'
 import { criarArmazenamento } from './armazenamento.js'
 import { criarConfiguracao } from './configuracao.js'
-import { coletarContexto, extrairGloboId, lerCookie } from './contexto.js'
+import { coletarContexto, extrairGloboId, lerCookie, variaveisDoContexto } from './contexto.js'
 import { criarPainel, detectarPiano, textoPainel } from './diagnostico.js'
 import { criarLog } from './log.js'
-import { criarMedidor } from './medidor.js'
+import { criarMedidores } from './medidor.js'
 import { criarMetricas } from './metricas.js'
-import { decidir, regrasDaConfiguracao } from './motor.js'
+import { decidir } from './motor.js'
+import PUBLICACAO_EMBUTIDA from './publicacao.json' with { type: 'json' }
+
+function novoExecucaoId(win) {
+  return win.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+}
 
 export function iniciar(win) {
   if (win.pocBotao) return win.pocBotao
@@ -20,18 +25,22 @@ export function iniciar(win) {
 
   const armazenamento = criarArmazenamento(win.localStorage)
   const configuracao = criarConfiguracao(armazenamento)
-  const medidorStore = criarMedidor(armazenamento)
+  const medidoresStore = criarMedidores(armazenamento)
   const painel = criarPainel(doc)
+  const publicacao = configuracao.get().publicacao ?? PUBLICACAO_EMBUTIDA
 
   const ctx = coletarContexto(win)
-  const medidor = medidorStore.contarPageview()
+  // Os medidores contam só com variáveis da página: a autorização ainda não chegou neste ponto.
+  const medidores = medidoresStore.contar(publicacao.medidores, variaveisDoContexto(ctx))
   const estado = {
     ctx,
-    medidor,
-    decisao: { acoes: [], avaliacao: [], motivo: 'aguardando autorização' },
+    publicacao: { marca: publicacao.marca, versao: publicacao.versao, propria: publicacao !== PUBLICACAO_EMBUTIDA },
+    medidores: medidores.contagens,
+    contou: medidores.contou,
+    decisao: { acoes: [], avaliacao: [], motivo: 'aguardando autorização', erros: [], versao: publicacao.versao, execucaoId: null },
     autorizacao: { status: 'pendente', autorizado: null, motivo: '' },
     piano: detectarPiano(win),
-    exibido: false,
+    exibidos: [],
     erro: null,
   }
 
@@ -48,15 +57,27 @@ export function iniciar(win) {
   if (estado.piano.ativo) log.aviso('Piano/tiny parece ativo nesta página', estado.piano)
 
   const aplicarDecisao = () => {
-    estado.decisao = decidir(ctx, medidor, regrasDaConfiguracao(configuracao.get()))
+    const entrada = { variaveis: variaveisDoContexto(ctx), medidores: medidores.contagens }
+    estado.decisao = decidir(publicacao, entrada, { execucaoId: novoExecucaoId(win) })
+    const { acoes } = estado.decisao
+    if (estado.decisao.erros.length) {
+      estado.erro = `publicação inválida (${estado.decisao.erros.length} erro(s))`
+      log.erro(estado.decisao.motivo)
+    }
     log.info(
-      `decisão: ${estado.decisao.acoes.length ? estado.decisao.acoes.map((a) => a.template).join(', ') : 'nenhuma ação'} | ` +
-        `pageview ${medidor.views} do dia | ${ctx.logado ? 'logado' : 'deslogado'} | ${ctx.tipoConteudo ?? '?'}`,
-      { contexto: ctx, medidor, decisao: estado.decisao, autorizacao: estado.autorizacao },
+      `decisão v${publicacao.versao}: ${acoes.length ? acoes.map((a) => `${a.template} (${a.experiencia})`).join(', ') : 'nenhuma ação'} | ` +
+        `${Object.entries(medidores.contagens).map(([id, n]) => `${id}=${n}`).join(' ')} | ` +
+        `${ctx.logado ? 'logado' : 'deslogado'} | ${ctx.tipoConteudo ?? '?'}`,
+      { entrada, decisao: estado.decisao, autorizacao: estado.autorizacao },
     )
 
-    for (const acao of estado.decisao.acoes) {
-      const atrasoRestante = Math.max(0, acao.atrasoMs - (Date.now() - inicioMs))
+    // Sem barreira na decisão, libera a publicidade já; com barreira, o aplicador avisa ao exibir.
+    if (!acoes.some((a) => CONTAINERS[a.container]?.bloqueia)) sinalizarPublicidade(doc, false)
+
+    const atrasoForcado = configuracao.get().atrasoMs
+    for (const acao of acoes) {
+      const atraso = atrasoForcado ?? acao.atrasoMs ?? 0
+      const atrasoRestante = Math.max(0, atraso - (Date.now() - inicioMs))
       setTimeout(async () => {
         const r = await aplicarAcao(acao, {
           doc,
@@ -66,7 +87,7 @@ export function iniciar(win) {
           navegar: (url) => (win.location.href = url),
           log: log.info,
         })
-        if (r.ok) estado.exibido = true
+        if (r.ok) estado.exibidos.push(acao.template)
         else {
           estado.erro = r.erro
           log.erro(`não aplicou ${acao.template}: ${r.erro}`)
@@ -105,10 +126,13 @@ export function iniciar(win) {
       }
       aplicarDecisao()
     } catch (error) {
+      // Sem autorização confirmada, nada é exibido: nem barreira (o assinante nunca é bloqueado por erro)
+      // nem mobiliário. A matéria fica aberta e a publicidade é liberada, como o fail_open do tiny.
       estado.autorizacao.status = 'erro'
       estado.erro = error instanceof Error ? error.message : 'falha desconhecida no Barramento'
-      estado.decisao = { acoes: [], avaliacao: [], motivo: 'autorização não confirmada; botão omitido' }
-      log.erro(`Barramento indisponível; botão omitido: ${estado.erro}`)
+      estado.decisao = { ...estado.decisao, motivo: 'autorização não confirmada; nada exibido' }
+      sinalizarPublicidade(doc, false, 'fail_open')
+      log.erro(`Barramento indisponível; nada exibido: ${estado.erro}`)
       atualizarPainel()
     }
   }
@@ -119,14 +143,17 @@ export function iniciar(win) {
     atualizarPainel()
   }, 6000)
 
+  const zerarMedidores = () => {
+    medidoresStore.zerar()
+    return 'medidores zerados; recarregue a página'
+  }
   win.pocBotao = {
     estado: () => JSON.parse(JSON.stringify({ ...estado, eventos: metricas.eventos })),
+    publicacao: () => JSON.parse(JSON.stringify(publicacao)),
     config: (novo) => (novo ? configuracao.alterar(novo) : configuracao.get()),
     resetConfig: () => configuracao.restaurar(),
-    zerarMedidor() {
-      medidorStore.zerar()
-      return 'medidor zerado; recarregue a página'
-    },
+    zerarMedidores,
+    zerarMedidor: zerarMedidores,
   }
   void resolverAutorizacao()
   return win.pocBotao

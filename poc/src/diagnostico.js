@@ -26,15 +26,21 @@ export function textoPainel(estado, eventos, cfg) {
     nao_autorizado: 'não autorizado',
     erro: 'não confirmada',
   }[estado.autorizacao.status]
+  const situacao = { atendida: '✓', nao_atendida: '✗', nao_avaliada: '–' }
+  const experiencias = estado.decisao.avaliacao.map(
+    (a) => `  ${situacao[a.situacao]} ${a.experiencia}${a.parou ? ' (parar)' : ''}${a.situacao === 'nao_atendida' ? ': ' + a.motivos.join('; ') : ''}`,
+  )
+  const ctx = estado.ctx
   return [
-    'POC botão (sem Piano)',
+    'POC editora (sem Piano)',
     `Piano/tiny: ${p.ativo ? 'ATIVO ⚠' + (p.tinyGlobal ? ' tiny' : '') + (p.sdkGlobal ? ' sdk' : '') : 'não executou ✓'}` +
       (p.urls.length ? ` (${p.urls.length} tentativa(s) de carga)` : ''),
+    `publicação: ${estado.publicacao.marca} v${estado.publicacao.versao}${estado.publicacao.propria ? ' (config local)' : ''}`,
     `autorização: ${autorizacao}`,
-    `pageviews hoje: ${estado.medidor.views} (total ${estado.medidor.total})`,
-    `contexto: ${estado.ctx.tipoConteudo || '?'} | ${estado.ctx.logado ? 'logado' : 'deslogado'} | ${estado.ctx.dispositivo}`,
-    `decisão: ${estado.decisao.acoes.length ? 'exibir botão' : 'não exibir'} (${estado.decisao.motivo})`,
-    estado.exibido ? 'botão exibido ✓' : '',
+    `medidores hoje: ${Object.entries(estado.medidores).map(([id, n]) => `${id}=${n}${estado.contou.includes(id) ? '' : ' (não contou)'}`).join(', ')}`,
+    `contexto: ${ctx.tipoConteudo || '?'}${ctx.conteudoExclusivo ? ' exclusivo' : ''} | ${ctx.logado ? 'logado' : 'deslogado'} | ${ctx.dispositivo}`,
+    experiencias.length ? 'experiências:\n' + experiencias.join('\n') : `decisão: ${estado.decisao.motivo}`,
+    estado.exibidos.length ? `exibido: ${estado.exibidos.join(', ')} ✓` : '',
     estado.erro ? 'erro: ' + estado.erro : '',
     `GA: ${eventos.length} evento(s)${cfg.enviarGA ? '' : ' simulado(s)'}`,
   ]

@@ -1,12 +1,15 @@
-// Medidor próprio: pageviews por navegador, com janela diária (data local).
+// Medidores próprios: pageviews por navegador, com janela diária (data local).
+// Cada medidor da publicação conta só os pageviews que atendem ao seu "conta".
 
-export const CHAVE_MEDIDOR = 'poc_medidor_v1'
+import { avaliarCondicoes } from './motor.js'
+
+export const CHAVE_MEDIDORES = 'poc_medidores_v1'
 
 /**
- * @typedef {object} Medidor
+ * @typedef {object} EstadoMedidor
  * @property {string} dia    AAAA-MM-DD da contagem atual
- * @property {number} views  pageviews no dia, incluindo o atual
- * @property {number} total  pageviews desde a criação
+ * @property {number} views  pageviews contados no dia, incluindo o atual (se ele contou)
+ * @property {number} total  pageviews contados desde a criação
  */
 
 export function diaLocal(data) {
@@ -14,7 +17,7 @@ export function diaLocal(data) {
   return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}`
 }
 
-/** Soma um pageview. Função pura: recebe o estado anterior e a data. @returns {Medidor} */
+/** Soma um pageview. Função pura: recebe o estado anterior e a data. @returns {EstadoMedidor} */
 export function somarPageview(anterior, data) {
   const dia = diaLocal(data)
   return {
@@ -24,15 +27,42 @@ export function somarPageview(anterior, data) {
   }
 }
 
-export function criarMedidor(armazenamento, agora = () => new Date()) {
+/** Contagem do dia: um estado de outro dia vale 0. */
+export function viewsDoDia(estado, data) {
+  return estado?.dia === diaLocal(data) ? estado.views || 0 : 0
+}
+
+/**
+ * Conta o pageview atual em cada medidor cuja regra ele atende. Função pura.
+ * @param {Record<string, {janela: string, conta: any[]}>} definicoes  medidores da publicação
+ * @param {Record<string, EstadoMedidor>} anteriores
+ * @param {Record<string, any>} variaveis  variáveis da página (o "conta" não usa medidores)
+ * @returns {{estado: Record<string, EstadoMedidor>, contagens: Record<string, number>, contou: string[]}}
+ */
+export function contarMedidores(definicoes, anteriores, variaveis, data) {
+  const estado = { ...(anteriores || {}) }
+  const contagens = {}
+  const contou = []
+  for (const [id, def] of Object.entries(definicoes || {})) {
+    if (avaliarCondicoes(def.conta, { variaveis }).length === 0) {
+      estado[id] = somarPageview(estado[id], data)
+      contou.push(id)
+    }
+    contagens[id] = viewsDoDia(estado[id], data)
+  }
+  return { estado, contagens, contou }
+}
+
+/** @param {ReturnType<import('./armazenamento.js').criarArmazenamento>} armazenamento */
+export function criarMedidores(armazenamento, agora = () => new Date()) {
   return {
-    contarPageview() {
-      const novo = somarPageview(armazenamento.ler(CHAVE_MEDIDOR, null), agora())
-      armazenamento.gravar(CHAVE_MEDIDOR, novo)
-      return novo
+    contar(definicoes, variaveis) {
+      const r = contarMedidores(definicoes, armazenamento.ler(CHAVE_MEDIDORES, {}), variaveis, agora())
+      armazenamento.gravar(CHAVE_MEDIDORES, r.estado)
+      return r
     },
     zerar() {
-      armazenamento.remover(CHAVE_MEDIDOR)
+      armazenamento.remover(CHAVE_MEDIDORES)
     },
   }
 }

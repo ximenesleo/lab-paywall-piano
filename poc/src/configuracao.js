@@ -1,17 +1,15 @@
-// Configuração da POC. Pode ser alterada no console com pocBotao.config({ ... });
-// vale a partir do próximo carregamento, porque a decisão é tomada quando a página abre.
+// Configuração local da POC (não é a publicação: as regras ficam em publicacao.json).
+// Pode ser alterada no console com pocBotao.config({ ... }); vale a partir do próximo carregamento,
+// porque a decisão é tomada quando a página abre.
 
 export const CHAVE_CONFIG = 'poc_botao_config'
 
 export const PADRAO = Object.freeze({
-  // Regra de exibição: o botão aparece quando a contagem do dia fica entre os limites.
-  // 1 e null = sempre aparece.
-  exibirAPartirDe: 1,
-  exibirAte: null,
-  atrasoMs: 3000, // timer observado na experiência EXG8E6EYZ2JG
-  // Dados que hoje vêm do setResponseVariable do painel do Piano.
-  rotuloGa: 'semcookie_dm_pd_jantiga',
-  tipo: 'venda',
+  // Substitui a publicação embutida (publicacao.json) por outra, para testar regras sem rebuild.
+  // null = usa a embutida. Veja pocBotao.publicacao().
+  publicacao: null,
+  // Depuração: força o atraso de todas as ações. null = usa o atrasoMs de cada ação publicada.
+  atrasoMs: null,
   urlOferta:
     'https://ofertasglobo14.oglobo.globo.com/?campanha=sim&interno_origem=siteoglobo&interno_midia=display&interno_campanha=',
   // Segurança da POC: por padrão não envia nada ao GA de produção.
